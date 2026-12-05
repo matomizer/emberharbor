@@ -4,8 +4,8 @@ Home-screen web app for a museum catalog (search, filters, catalog view). Design
 
 Live: https://bsa-museum-inventory.surge.sh
 
-`data/inventory_public.json` in this public copy is sample data only (10 fictional rows, same schema as the real public export). It is enough for the app to run. Do not copy real collection records into this repo.
+`data/inventory_public.json` is the same public catalog the live site serves (1,896 items). It does not include private cost or acquisition fields.
 
 Deploy: copy this folder to `/tmp/museum-app`, then `cd /tmp && npx surge /tmp/museum-app bsa-museum-inventory.surge.sh`.
 
-Redeploying this copy would replace the live catalog with the sample rows. Use a local full public export if you need to update the live site.
+A redeploy from this folder matches the live catalog.
