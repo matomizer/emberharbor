@@ -10,6 +10,12 @@ Open it from anywhere: [github.com/matomizer/emberharbor](https://github.com/mat
 | --- | --- |
 | `projects/` | Apps, scripts, experiments — one folder per thing |
 | `notes/` | Ideas, how-tos, and scratch writing |
+| `pappy/` | Pappy the Grok bot — lives here and knows this workshop |
+
+## Pappy
+
+Pappy is the workshop caretaker bot. His Agent SDK project is in `pappy/`.
+He can list the workshop and read notes/projects from his home mirror.
 
 ## How to add new work
 
