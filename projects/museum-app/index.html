@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BSA Museum Inventory</title><meta name="theme-color" content="#1f4d2b">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BSA Museum"><link rel="stylesheet" href="styles.css"></head>
+<body class="admin-off">
+<header class="top"><h1>⚜ BSA Museum</h1><div class="actions"><label class="toggle"><input type="checkbox" id="admin"><span>Private</span></label></div></header>
+<nav class="tabs"><button class="tab active" data-v="inv">Inventory</button><button class="tab" data-v="cat">Catalog</button><button class="tab" data-v="tools">Tools</button></nav>
+<main>
+<section id="v-inv"><input id="search" type="search" placeholder="Search title, description, ID…" autocomplete="off">
+<div class="filters"><select id="fCat"><option value="">All categories</option></select><select id="fYear"><option value="">All years</option></select>
+<select id="fCond"><option value="">Any condition</option></select><select id="sort"><option value="id">Sort: ID</option><option value="title">Sort: Title</option><option value="year">Sort: Year ↑</option><option value="-year">Sort: Year ↓</option><option value="-updated">Recently edited</option></select></div>
+<div class="count" id="count"></div><ul class="list" id="list"></ul><button class="btn ghost" id="more" hidden>Show more</button></section>
+<section id="v-cat" hidden><input id="csearch" type="search" placeholder="Search catalog…"><label class="toggle"><input type="checkbox" id="saleOnly"><span>For sale only</span></label><div class="count" id="ccount"></div><div class="catalog" id="catalog"></div><button class="btn ghost" id="cmore" hidden>Show more</button></section>
+<section id="v-tools" hidden><div class="body">
+<h2>Export</h2><p>Full export includes private fields only when Private mode is on.</p>
+<button class="btn primary" id="exJson">Export JSON</button> <button class="btn primary" id="exCsv">Export CSV</button> <button class="btn" id="exPub">Export public catalog CSV</button>
+<h2>Import</h2><p>Import a JSON or CSV export (or the private cost file). Matching IDs are updated, new IDs are added.</p>
+<label class="btn">Choose file…<input type="file" id="imp" accept=".json,.csv,application/json,text/csv" hidden></label>
+<h2>Reset</h2><button class="btn danger" id="reset">Reload seed data (keeps photos)</button>
+<p class="count" id="stats"></p></div></section>
+</main>
+<button class="fab" id="add" aria-label="Add item">+</button>
+<div class="sheet" id="sheet" hidden><header><button class="btn ghost" id="back">‹ Back</button><h2 id="stitle"></h2></header><div class="body" id="sbody"></div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script></body></html>

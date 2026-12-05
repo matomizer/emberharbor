@@ -1,0 +1,118 @@
+# AB-731 review: `review/ab731-review-input.md`
+
+I read both files without modifying them. The review file has 9 notes, 3 cheat sheets, 28 flashcards and 66 questions. Domain split is d1 26, d2 24, d3 16, which fits the 35-40 / 35-40 / 20-25 weighting.
+
+**Dashes (check 6):** I grepped both files for U+2014 and U+2013 and found none. The `35-40%` ranges in the skills file use ASCII hyphens, which is fine.
+
+## 1. Factual errors and risky claims
+
+- **q028 / m5 (highest risk):** The text implies Copilot Chat has no work-data grounding and no in-app presence, and that only the license adds both. The stem says "on its own", and option D is "adds grounding in work data and Copilot inside the apps". Microsoft's Copilot Chat offering has changed several times, and the guide does not define the boundary.
+  - The question depends on a version-specific claim that may be out of date.
+  - The note's hedge ("confirm current licensing details") is a sign the claim is unverified.
+  - Fix: either quote the exact official wording or reframe the stem. For example: "Which capability is part of the Microsoft 365 Copilot license rather than the free chat experience?" Add a source line.
+- **q027, q047, m5:** These use "Microsoft 365 Copilot" in stems about everyday use, not licensing. That contradicts the rename note in m5 and q048.
+  - Fix: use "Copilot in Outlook" or "Microsoft Copilot" in q027 and q047.
+  - q047 also says "Office apps". Use "Microsoft 365 apps".
+- **q042:** The stem scans invoices and reads text. Invoice extraction is typically Document Intelligence or Content Understanding territory. Azure Vision OCR is defensible, but an informed candidate may hesitate.
+  - Fix: use "photos of street signs" or "scanned pages" instead of invoices.
+- **m6 "Build: ... using Microsoft Foundry" and q041:** The guide does not say that build equals Foundry. Copilot Studio agents are also a build or extend path, and Copilot Studio also lets makers pick models.
+  - q041's "its own model choices and full control" leans on Foundry only because of the distractors.
+  - Fix: state in the note that Foundry is for pro-code, full-control builds and Copilot Studio is low-code. Make q041's stem explicitly pro-code ("developers need to...").
+- **m8 heading "(as listed in the study guide)":** The guide lists eight terms: fairness, reliability, safety, privacy, security, inclusiveness, transparency, accountability. The note presents six principles with paired names, which is Microsoft's own Responsible AI grouping and not the guide's grouping.
+  - Fix: reword to "Microsoft's six responsible AI principles (the guide lists the component terms)".
+- **m1 "Traditional machine learning usually predicts or classifies":** The guide bullet is "other types of AI", which is broader (computer vision, NLP, anomaly detection, conversational AI). Generative AI is also built on machine learning.
+  - Fix: say "predictive/discriminative ML" and mention other AI types.
+
+## 2. Ambiguous stems and multiple defensible options
+
+- **q015 vs q016:** "Answers based only on HR policy documents" has the answer "grounding". RAG is the standard way to do that, and it is not an option here.
+  - It works only because of the distractors.
+  - Fix: add "Which concept describes..." or ask which term names tying answers to trusted data.
+- **q002:** The stem says "only needs to sort into five fixed categories". A generative model with a prompt can also do this, so the stem should say "most cost-effective". The same goes for the correct option, which should read "enough" and not imply generative AI cannot do it.
+- **q037 (Researcher, "combines work files and web"):** The web and work-files detail is not in the guide, so the question tests product detail beyond the outline. Marked "hard", but it is a recall item.
+- **q038:** "Step by step" echoes the prompt technique in q014 and could pull candidates toward Researcher. Fix: drop "step by step".
+- **q039 vs q049 vs q033:** An agent built in Copilot Studio can be an extension of Copilot. q039's option D, "adding an agent", overlaps with q033 and q049 (Copilot Studio). Fix: in q039 say "connect CRM data through connectors" and drop "or adding an agent", or note the overlap in the WHY.
+- **q066:** The stem says "try Copilot agents without buying seats". Monthly billing could also be read as avoiding long commitment. "Copilot agents" and pay-as-you-go is not in the guide. Fix: use "Copilot" generally, or say "metered by usage with no per-user purchase".
+- **q065:** "Predictable spending" with a commitment tier is plausible. The note never says what commitment tiers are, so the answer rests on outside knowledge. Add one line to the note.
+- **q005:** Options B, C and D all describe cost-reducing changes. A candidate can answer by elimination without knowing tokens. Fix: make the distractors plausible (for example, "switching to a different language").
+- **q006:** The stem says "Which approach is best" with three throwaway distractors. Make at least one plausible (for example "compare licence price to a competitor's").
+- **Difficulty labels:** These are miscalibrated.
+  - q037, q038, q045, q060 and q065 are marked hard but are simple recall.
+  - q017 is hard but easy.
+  - q026 is genuinely harder than its peers.
+- **Silly distractors (systemic):** Printer, Paint, lunch menus, "buy a printer" and "wait three years" appear in q027, q031, q032, q039, q041, q042, q043, q053 and others.
+  - Many items are solvable by elimination without knowledge, which inflates apparent readiness.
+  - Fix: replace at least one distractor per item with a plausible near-miss (another Copilot app, another Foundry tool).
+
+## 3. Weak or misleading explanations
+
+- **q034:** The WHY omits the "within user permissions" part that is in the answer option.
+- **q046 and q050:** These WHY texts are circular ("managed platforms offer scale, security controls and governance"; "fewer tools means consistent controls"). They do not name the specific mechanism.
+- **q042:** The WHY says Azure Vision "suits document and image processing". That is vague, and it does not say why Azure AI Search is wrong.
+- **Systemic:** Almost no WHY explains why the distractors are wrong. For a study aid, add a "common trap" line for the hard items (q017, q026, q037, q038, q039, q045, q064, q065).
+- **q024:** The WHY uses "drift", but drift is never defined in m4 or the cheat sheet. Add it to m4 (a note, not a new fact beyond the lifecycle's "monitor and improve").
+- **q048:** This tests test-taking policy, not a skill. It is fine as a flashcard but low value as a scored question. Mark it as an exam-meta item.
+- **m2 "Short, clear prompts... save money":** True for token billing, but misleading if read as "shortest prompt is best" (see q008 option C). Add "while still giving enough context".
+
+## 4. Claims beyond the official guide (possible fabrication)
+
+The guide only names topics, so every definition below is the author's, and each should be tagged "author explanation" or checked against Microsoft Learn.
+
+- **q054 and m8:** The council composition "business, IT, security, legal, HR" is not in the guide. The "such as" hedge helps, but the note states it flatly.
+- **m9 "Adoption team: plans rollout, training, support and measurement" and the champions definition:** These are plausible, but not from the guide.
+- **m6 Researcher "multi-source" and Analyst "reasoning over data":** These descriptions are fair, but the guide gives no definitions.
+- **m7 "with a choice of models, security and scale":** The guide says only "scalability and security".
+- **m3 "Fine-tuning changes how the model behaves or writes":** This is reasonable, but it is an author claim.
+- **m9 impacts:** "Tighten oversharing" and "Copilot works within permissions" are well supported elsewhere, but not by this guide.
+- **m4 security bullets:** "Authentication: users sign in" is simplistic, so check the wording.
+- **m5 "Copilot Chat is a chat experience on web and mobile":** This is supported by the guide, but the license-boundary claims beyond it are not (see q028).
+
+## 5. Coverage gaps and thin spots against the skills-measured outline
+
+**Domain 1**
+
+- **Generative AI vs other types of AI:** Only generative vs predictive ML is covered (q001, q002, f1, f2). Add other AI types (vision, NLP, conversational, anomaly detection).
+- **Select a solution for a business need:** q002 and q025 cover it, but there is no question picking between several solution types (generative AI, classification, RAG, rule-based) in one scenario.
+- **Cost drivers beyond tokens:** Thin. The notes mention only tokens, licences and ROI. Missing are input vs output tokens, model choice, call volume, retrieval and hosting costs, and fine-tuning cost. q004 and q005 are near-duplicates.
+- **Business requirements for grounding:** Thin. Only definition questions (q015, q016) exist. There is nothing on requirements such as data availability, freshness, access control or citation.
+- **Importance of secure AI:** Thin. There is no standalone note on why it matters (data leakage, prompt injection, misuse). It is covered only indirectly by q020 and q021.
+- **Data type:** The structured/unstructured split is in m4, but no question tests it.
+- **Prompt techniques:** Only few-shot and step-by-step (q013, q014). There is no question on specificity, context, audience or format, which are in m3.
+
+**Domain 2**
+
+- **Differences between Copilot versions:** One question (q028). No note comparing Microsoft Copilot, Copilot Chat, Microsoft 365 Copilot and Copilot Studio agents.
+- **Copilot Chat web and mobile capabilities:** One question (q028), thin.
+- **Integrated solution risk mitigation and safety benefits:** q036 and q050 only. "Safety" (content filtering, responsible AI tooling) is not discussed.
+- **Map processes to Foundry Tools:** q042, q043 and q045. Thin on the Foundry Tools catalogue (the note only lists three items, one of which is Foundry itself).
+- **Foundry scalability and security benefits:** Only q046, with a circular explanation.
+- **Researcher vs Analyst:** Two questions, both recall.
+
+**Domain 3**
+
+- **Ensure AI meets responsible AI standards:** Only definition matching (q055 to q060). There are no scenario items (for example, "a model performs worse for one group: which principle and what action?") and nothing on assessment, testing or review.
+- **Governance principles:** Only q052.
+- **Impacts to data, security, privacy and cost:** q064 covers data and security. There is no question on privacy and none on cost impacts of rollout.
+- **Copilot license types:** One question (q066), and the notes never explain what each type means.
+- **Foundry subscription models:** One question (q065), and the notes never explain what commitment tiers mean.
+- **Adoption team and barriers:** One question each (q061, q062).
+
+## 6. Duplication
+
+- q020 and q035 test the same permission-awareness idea.
+- q033 and q049 are both Copilot Studio.
+- q041 and q044 both test Foundry basics.
+- f13 and f14 are good, but nothing tests Researcher vs Analyst at scenario depth.
+
+## Top 10 fixes
+
+1. **q028 (and m5/f-sheet claims about the Copilot Chat vs license boundary):** Verify against current Microsoft documentation and quote it. Otherwise reword the question. This is the most likely factual error.
+2. **q027, q047, m5:** Replace "Microsoft 365 Copilot" with "Copilot in Outlook" or "Microsoft Copilot" in non-licensing stems, to match the rename note and q048.
+3. **Distractor quality (q005, q006, q027, q031, q032, q039, q041 to q044, q053):** Replace joke options with plausible near-misses, and fix the difficulty labels (q037, q038, q045, q060, q065 are not hard).
+4. **Add a Copilot versions comparison note and 2 or 3 questions:** This covers the differences between versions, and Copilot Chat on web and mobile.
+5. **Add cost-driver content beyond tokens:** Cover input vs output tokens, model choice, volume and retrieval. Replace the near-duplicate q004 or q005 with a cost-driver scenario.
+6. **Add scenario-based responsible AI questions:** Cover how to ensure solutions meet the standards, in place of some pure definition matches. Fix the m8 heading wording about "as listed in the study guide".
+7. **Add questions and note text for the thin d3 bullets:** Cover privacy and cost impacts of rollout, what each Copilot license type means, and what commitment tiers mean. Make q065 and q066 self-contained.
+8. **Tag author-written definitions (council composition, Researcher/Analyst, adoption team, champions) as "not stated in the guide":** Soften q054 and q037 if a source cannot be found.
+9. **Rework q015 (grounding vs RAG), q039 (extend vs Copilot Studio agent), q038 ("step by step"), q042 (invoices) and q041 (Foundry vs Studio):** Remove the ambiguity. Make the pro-code vs low-code distinction explicit in m6 and q041.
+10. **Strengthen explanations:** Fix the circular WHY texts (q046, q050), add the permissions point to q034, define "drift" in m4, and add a "why the distractor is wrong" line for every hard item.

@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lift Log</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Lift Log"><meta name="theme-color" content="#0d0f14">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><b>Lift Log</b><button onclick="shift(-1)">‹</button><span id="wk"></span><button onclick="shift(1)">›</button></header>
+<nav id="tabs"></nav><main id="main"></main>
+<footer><button id="vt" onclick="view=view==='log'?'cmp':'log';render()"></button><button onclick="exp()">Export</button><label class="b">Import<input type="file" accept=".json" hidden onchange="imp(this.files[0])"></label></footer>
+<script src="visuals.js"></script><script src="app.js"></script></body></html>

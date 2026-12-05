@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Training">
+<meta name="theme-color" content="#0b1020"><meta name="color-scheme" content="dark"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Tech Training</title>
+<style>
+:root{--bg:#0b1020;--fg:#ffffff;--mut:#a9b0c7;--line:#2a3356;--acc:#8b5cf6;--soft:#1c2547;--ok:#2ee6a6;--card:#141b36}
+html{background:#0b1020;color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 16px 80px}
+main{max-width:640px;margin:0 auto}
+h1{font-size:28px;margin:24px 0 4px}
+.sub{color:var(--mut);margin:0 0 16px;font-size:15px}
+nav{display:flex;gap:8px;margin-bottom:16px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+nav button{flex:1;padding:12px 4px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;font:inherit;font-size:15px}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+section{display:none}section.on{display:block}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:24px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.card h3{margin:0 0 2px;font-size:18px}
+.goal{color:var(--mut);font-size:15px;margin:0 0 8px}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ok);width:0}
+.pct{font-size:13px;color:var(--mut)}
+.btn{display:block;width:100%;padding:14px;border:0;background:var(--acc);color:#fff;border-radius:12px;font:inherit;font-weight:600;margin:0 0 16px}
+.tog{width:100%;text-align:left;background:none;border:0;font:inherit;padding:0;color:inherit}
+.body{display:none;margin-top:10px}
+.card.open .body{display:block}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+li input{margin-top:5px;width:22px;height:22px;accent-color:var(--ok);flex:none}
+li.done span{text-decoration:line-through;color:var(--mut)}.done-btn{display:block;width:100%;margin-top:14px;padding:14px;border:2px solid var(--ok);background:transparent;color:var(--ok);border-radius:12px;font:inherit;font-weight:700}.done-btn.on{background:var(--ok);color:#0b1020}
+small{display:block;color:var(--mut);font-size:13px}
+a{color:#c4b5fd}
+.links a{display:block;padding:6px 0;font-size:15px}
+.kp{font-size:15px;margin:6px 0 0;padding-left:18px}
+form{display:flex;gap:8px;margin-top:12px}
+form input{flex:1;padding:12px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;font:inherit}
+form button{padding:12px 16px;border:0;background:var(--acc);color:#fff;border-radius:10px;font:inherit}
+.note{font-size:14px;color:var(--mut);margin-top:24px}
+
+.sec{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:16px 0 6px}
+.ref{background:var(--soft);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:15px;white-space:pre-line}
+.ref b{display:block;margin-bottom:2px}
+.q{border-top:1px solid var(--line);padding:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.ch{display:block;width:100%;text-align:left;padding:12px;margin:6px 0;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;font:inherit;font-size:16px}
+.ch.ok{background:#0f3d33;border-color:var(--ok)}.ch.no{background:#4a1a2a;border-color:#ff5d7a}
+.why{font-size:14px;color:var(--mut);margin-top:6px;display:none}
+.weak{font-size:14px;color:#ff8fa3;margin:4px 0}
+.gt{background:none;border:0;padding:4px 0;font:inherit;color:#c4b5fd;text-align:left;font-weight:600;min-height:44px}
+.guide{display:none;margin-top:8px;font-size:15px}li.gopen .guide{display:block}li.done .guide{text-decoration:none;color:var(--fg)}li span{flex:1;min-width:0}
+.guide p{margin:0 0 4px}.guide ol{padding-left:20px;margin:0}.guide ol li{display:list-item;border:0;padding:3px 0}
+.tag{display:inline-block;font-size:12px;background:var(--soft);color:var(--ok);border-radius:6px;padding:2px 8px;margin-bottom:4px}
+</style></head><body><main>
+<h1>Tech Training</h1>
+<p class="sub">Updated Nov 1, 2026. Tap a title to open it. Tap to check off. Saved on this device. Every exam is a target, nothing is booked or earned.</p>
+<nav><button class="on" data-t="bits">Outstanding</button><button data-t="mods">Modules</button><button data-t="app">Appendix</button></nav>
+<section id="bits" class="on"></section>
+<section id="mods"></section>
+<section id="app"></section>
+<p class="note">Built from Dawn's AI roadmap (updated Oct 29). Tell Pappy what to add, fix or drop.</p>
+</main>
+<script>
+const BITS=[
+ {g:"Study items still open",items:[
+  ["Finish Azure free account + $5 budget alert","Do this first; the Entra lab needs it"],
+  ["AB-731 practice assessment, taken cold","Note weak areas"],
+  ["AB-731 Learn modules 1-2",""],
+  ["NIST AI RMF overview","Open since Oct 25; feeds AIGP"],
+  ["Entra lab: 5 test users + 2 groups","Staff, AI-Pilot"],
+  ["Retake SC-300 practice test","It doesn't save progress"],
+  ["Get study plans from Dawn","Check nothing was dropped"]]},
+ {g:"Coming up",items:[
+  ["Wed Nov 4: AB-731 checkpoint","85% or higher keeps the exam Nov 6-8; below moves it to Nov 13-15"],
+  ["Mon Nov 2: start Entra ID P2 trial","Runs about 30 days"]]},
+ {g:"Other follow-ups",items:[
+  ["Add a follow-up here","Personal items were removed from this public copy"]]},
+ {g:"Job applications waiting on Matt",items:[
+  ["Add an application follow-up here","Job-application details were removed from this public copy"]]}
+];
+const MODS=[
+ {id:"ab731",t:"1. AB-731 AI Transformation Leader",goal:"Pass the exam, target Nov 6-8.",
+  kp:["Take the practice test cold first, then drill weak areas","Checkpoint Wed Nov 4: 85% or higher to keep the date"],
+  tasks:["Practice assessment (cold)","Learn path modules 1-2","Learn path modules 3-4","Drill weak areas, retake practice","Checkpoint Nov 4","Final review","Exam Nov 6-8"],
+  links:[]},
+ {id:"m365",t:"2. Microsoft 365 and Entra",goal:"SC-300 (Jan 11-16, 2027), then MS-102 (Jun 7-12, 2027).",
+  kp:["Every concept gets a hands-on lab","Entra identity labs in a free tenant, Azure budget alert first","Passing both earns M365 Administrator Expert; until then say in progress"],
+  tasks:["Azure free account + $5 budget alert","Entra lab: 5 users + 2 groups","Start Entra ID P2 trial (Nov 2)","Group-based licensing lab","Access review + Conditional Access lab","SC-300 study guide skim","SC-300 practice test, retake","SC-300 exam prep and exam","MS-102: tenant, Exchange, SharePoint, Teams","MS-102: Defender XDR, Intune, Purview","MS-102 practice test at 85% or higher, exam"],
+  links:[["SC-300 study guide","https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-300"],["SC-300 practice assessment","https://learn.microsoft.com/en-us/credentials/certifications/identity-and-access-administrator/practice/assessment?assessment-type=practice&assessmentId=60&practice-assessment-type=certification"],["Azure free services","https://azure.microsoft.com/en-us/pricing/free-services"],["Azure budget alert how-to","https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets"]]},
+ {id:"claude",t:"3. Claude",goal:"Use Claude daily and learn it for school and work settings.",
+  kp:["Daily use: Projects, Artifacts, Learning Mode","Claude Code and Cowork are awareness only; don't claim hands-on use"],
+  tasks:["AI Fluency: Framework & Foundations, part 1","AI Fluency: finish","AI Fluency for Educators","Claude for Education overview + admin docs","List 10 university use cases (Project 1)","Read about Claude Code and Cowork (awareness)"],
+  links:[["AI Fluency: Foundations","https://anthropic.skilljar.com/ai-fluency-framework-foundations"],["AI Fluency for Educators","https://anthropic.skilljar.com/ai-fluency-for-educators"],["Claude for Education","https://www.anthropic.com/education"],["Claude Code","https://www.anthropic.com/claude-code"],["Claude Cowork","https://support.claude.com/en/articles/13345190-getting-started-with-cowork"]]},
+ {id:"gov",t:"4. AI governance",goal:"AIGP (Apr 5-10, 2027) and practical policy fluency.",
+  kp:["NIST AI RMF: Govern, Map, Measure, Manage","Also ISO/IEC 42001 and EU AI Act basics"],
+  tasks:["NIST AI RMF overview","AI RMF: Govern","AI RMF: Map","AI RMF: Measure and Manage","NIST AI 600-1 GenAI profile","ISO/IEC 42001 overview","EU AI Act basics","AIGP prep and exam"],
+  links:[]},
+ {id:"sec",t:"5. Security+ and other certs",goal:"Security+ (Feb 22-27, 2027), AI-901 (May 3-8, 2027).",
+  kp:["Professor Messer free SY0-701 videos plus objectives PDF","Optional, no date: Google Gen AI Leader, AWS AI Business Strategist, ITIL 4"],
+  tasks:["Messer 1.1-1.2 (done)","Messer Domains 1-5","Security+ practice tests","Security+ exam","AI-901 Azure AI Fundamentals prep and exam"],
+  links:[],pre:{"Messer 1.1-1.2 (done)":true}}
+];
+const APP=[
+ {g:"Practice artifacts (label all as practice or sample)",items:[
+  ["A. Access lifecycle workflow for Claude for Education","Request, approval, provisioning, quarterly review, offboarding"],
+  ["B. Service catalog entry + 3 help articles","Access, responsible use, which tool for what"],
+  ["C. Metrics dashboard with example data","Clearly labeled as not real data"],
+  ["D. One-page sketch of how I'd run Claude access","Combines A to C"],
+  ["Portfolio page, Jun 14-20","Projects, artifacts, lab notes"]]},
+ {g:"Reference",items:[
+  ["Free resources","Microsoft Learn, free practice assessments, Messer, NIST AI RMF"],
+  ["Exam fees","SC-300 $165, MS-102 $165, Security+ about $425 list"],
+  ["Lab guardrails","Free tiers only, delete resource groups after each lab"],
+  ["Wording","Say practice in progress; never claim prior or hands-on experience"]]},
+ {g:"Overflow (loose material goes here first)",items:[]}
+];
+const CONTENT={"ab731": {"cards": [{"title": "What AB-731 covers", "text": "Microsoft AI Transformation Leader: for business leaders, no coding.\nPass score: 700. Skills measured as of Jul 22, 2026."}, {"title": "Three skill areas", "text": "Business value of generative AI: 35-40%\nMicrosoft AI apps & services (Copilot, Foundry): 35-40%\nImplementation & adoption strategy: 20-25%"}, {"title": "Gen AI foundations", "text": "Pretrained vs fine-tuned models; tokens drive cost.\nRisks: fabrications, reliability, bias.\nGrounding + RAG tie answers to your own data."}, {"title": "Responsible AI principles", "text": "Fairness, reliability & safety, privacy & security,\ninclusiveness, transparency, accountability.\nSet up an AI council + adoption team + champions program."}, {"title": "Your plan (targets only, nothing booked)", "text": "1) Practice assessment cold, note weak spots\n2) Learn path modules 1-4\n3) Wed Nov 4 checkpoint: 85%+ keeps Nov 6-8, else Nov 13-15"}], "questions": [{"q": "What score is needed to pass AB-731?", "choices": ["500", "600", "700", "800"], "answer": 2, "why": "Microsoft's study guide says a score of 700 or greater is required."}, {"q": "Which AB-731 area carries the least weight?", "choices": ["Business value of gen AI", "Microsoft AI apps and services", "Implementation and adoption strategy", "They are equal"], "answer": 2, "why": "Implementation and adoption strategy is 20-25%; the other two are 35-40% each."}, {"q": "What does retrieval-augmented generation (RAG) do?", "choices": ["Trains a new model from scratch", "Pulls in relevant data to ground answers", "Reduces licence cost to zero", "Removes all bias"], "answer": 1, "why": "RAG retrieves relevant content so responses are grounded in your data."}, {"q": "Which is a key cost driver in generative AI usage?", "choices": ["Screen resolution", "Tokens", "Number of browser tabs", "Font size"], "answer": 1, "why": "The study guide lists tokens as a cost driver alongside ROI."}, {"q": "If the Nov 4 practice score is below 85%, the AB-731 target moves to:", "choices": ["Nov 6-8", "Nov 13-15", "Dec 1-3", "Jan 11-16"], "answer": 1, "why": "The roadmap rule: below 85% at the checkpoint shifts the target to Nov 13-15."}]}, "m365": {"cards": [{"title": "Step one: budget alert", "text": "Finish the Azure free account, then before anything else:\nCost Management budget $5/month, email alerts at 50% and 100%."}, {"title": "Free-tier guardrails", "text": "Use free/small SKUs only; check cost daily at first.\nWhen a lab ends, delete its resource group so nothing keeps billing."}, {"title": "Entra lab: users & groups", "text": "Create 5 test users and 2 groups.\nPractice groups: EDU-Claude-Standard / EDU-Claude-Premium."}, {"title": "Group-based licensing", "text": "Assign a licence to a group, not each person.\nJoin the group = get the licence; leave it = licence reclaimed."}, {"title": "Access reviews, CA, PIM (P2 trial)", "text": "Access reviews: owners re-confirm who still needs access.\nConditional Access: e.g. require MFA; start in report-only.\nPIM: just-in-time admin roles instead of standing access."}, {"title": "Copilot basics", "text": "Microsoft 365 Copilot works in Word, Excel, PowerPoint, Outlook, Teams\nand uses Microsoft Graph for work data. Copilot Chat is the web/mobile chat."}], "questions": [{"q": "What should you do right after creating the Azure free account?", "choices": ["Build a VM", "Set a $5/month budget alert at 50% and 100%", "Buy a support plan", "Start an M365 trial"], "answer": 1, "why": "The budget alert comes first so surprise charges get caught early."}, {"q": "Quickest way to stop all charges from a finished lab?", "choices": ["Log out", "Delete its resource group", "Rename the subscription", "Close the browser"], "answer": 1, "why": "Deleting the resource group removes every resource inside it."}, {"q": "Which feature gives admins time-limited, just-in-time role activation?", "choices": ["Access reviews", "Privileged Identity Management (PIM)", "Group-based licensing", "Copilot Chat"], "answer": 1, "why": "PIM provides just-in-time, time-bound privileged role activation."}, {"q": "Why start a Conditional Access policy in report-only mode?", "choices": ["It is cheaper", "To see the impact without blocking anyone", "It skips MFA", "It is required by law"], "answer": 1, "why": "Report-only logs what would happen so you can check before enforcing."}, {"q": "With group-based licensing, how does a user get a licence?", "choices": ["Admin emails Microsoft", "By being added to the licensed group", "By buying it personally", "Automatically at sign-up"], "answer": 1, "why": "Licences assigned to a group flow to its members."}]}, "claude": {"cards": [{"title": "AI Fluency: the 4Ds", "text": "Delegation: what AI does vs you\nDescription: communicate clearly\nDiscernment: judge outputs | Diligence: own the result"}, {"title": "Three ways to work with AI", "text": "Automation: AI does a set task\nAugmentation: you and AI collaborate\nAgency: you set AI up to work on its own"}, {"title": "Description-Discernment loop", "text": "Describe (product, process, performance), check the result, refine.\nDelegation + Diligence guide the bigger when-and-how decisions."}, {"title": "Projects, Artifacts, Learning Mode", "text": "Projects: chats with shared files + instructions.\nArtifacts: standalone docs/code in a side panel.\nLearning Mode: guides you to reason, not just answers (unverified detail)."}, {"title": "Claude for Education admin", "text": "Seats/licences, SSO and SCIM provisioning, member roles,\nand usage analytics for admins (unverified: confirm in Anthropic admin docs)."}, {"title": "AI Fluency for Educators", "text": "Anthropic Academy course applying the 4Ds to teaching (unverified details).\nRoadmap: start in Phase 2, finish over the holidays."}], "questions": [{"q": "Which D is about evaluating AI output critically?", "choices": ["Delegation", "Description", "Discernment", "Diligence"], "answer": 2, "why": "Discernment means assessing quality, accuracy, and appropriateness of AI work."}, {"q": "Taking responsibility for verifying what you share is part of:", "choices": ["Delegation", "Description", "Discernment", "Diligence"], "answer": 3, "why": "Deployment Diligence means vouching for outputs you use or share."}, {"q": "You and Claude brainstorm together as thinking partners. Which mode?", "choices": ["Automation", "Augmentation", "Agency", "Delegation"], "answer": 1, "why": "Augmentation is human-AI collaboration as partners."}, {"q": "Which Claude feature keeps files and instructions across related chats?", "choices": ["Artifacts", "Projects", "Learning Mode", "Usage analytics"], "answer": 1, "why": "Projects hold shared knowledge and custom instructions."}, {"q": "SCIM is used for:", "choices": ["Writing prompts", "Automatic user provisioning and deprovisioning", "Making charts", "Exam scoring"], "answer": 1, "why": "SCIM syncs users from an identity provider so accounts are created and removed automatically."}], "comparisonProject": "Practice only: load a Claude Project with NIST AI RMF notes, have it draft an AI acceptable-use policy plus a risk assessment, run the same prompt in Copilot and ChatGPT, then compare the three on one page (quality, accuracy, tone, gaps). Planned for Dec 28-Jan 3.", "toolForWhat": "Emory's OIT AI catalog lists three tools. Claude for Education: a generative AI platform for teaching, learning, research, writing, analysis and content creation. Copilot Chat: Emory's secure Microsoft chat (Bing plus OpenAI GPT-4). Copilot Premium: Microsoft 365 Copilot that works with your data via Microsoft Graph inside Word, Excel, PowerPoint, Outlook and Teams. Launch Oct 19 2026, access by request, free standard licences and $50/month premium paid by departments: (unverified, not on the catalog page; from roadmap notes)."}, "gov": {"cards": [{"title": "Status: study in progress", "text": "Studying AI governance only; no earned credential.\nAIGP target Apr 5-10 2027 (target, not booked)."}, {"title": "NIST AI RMF: 4 functions", "text": "Govern: culture, policies, accountability (cross-cutting)\nMap: context and risks | Measure: assess and track\nManage: prioritize and act on risks"}, {"title": "NIST AI 600-1", "text": "Generative AI Profile of the AI RMF (July 2024).\nLists gen-AI risks like confabulation and suggests actions."}, {"title": "EU AI Act basics", "text": "Risk-based: unacceptable (banned), high-risk (strict duties),\nlimited risk (transparency), minimal risk."}, {"title": "AIGP prep", "text": "IAPP AI Governance Professional.\nPlan: Body of Knowledge domains + practice exam cold, then weak areas."}], "questions": [{"q": "Which NIST AI RMF function is cross-cutting, about culture and policy?", "choices": ["Govern", "Map", "Measure", "Manage"], "answer": 0, "why": "Govern runs across the other three functions."}, {"q": "NIST AI 600-1 is:", "choices": ["A Security+ objective", "The Generative AI Profile for the AI RMF", "An EU law", "A Microsoft exam"], "answer": 1, "why": "NIST AI 600-1 is the AI RMF Generative AI Profile."}, {"q": "Under the EU AI Act, social scoring by governments falls into which tier?", "choices": ["Minimal risk", "Limited risk", "High risk", "Unacceptable risk (banned)"], "answer": 3, "why": "Social scoring is listed among prohibited practices."}, {"q": "Which RMF function identifies context and risks?", "choices": ["Govern", "Map", "Measure", "Manage"], "answer": 1, "why": "Map establishes context and identifies risks."}]}, "sec": {"cards": [{"title": "Security+ SY0-701 domains", "text": "1 General Security Concepts 12%\n2 Threats, Vulnerabilities & Mitigations 22%\n3 Security Architecture 18%"}, {"title": "Domains 4-5", "text": "4 Security Operations 28% (largest)\n5 Security Program Management & Oversight 20%"}, {"title": "Key concepts", "text": "CIA triad, zero trust, least privilege, AAA.\nPKI/encryption, incident response steps, risk management."}, {"title": "SC-300 focus", "text": "Identity and Access Administrator: Entra users/groups,\nauthentication & MFA, Conditional Access, apps, PIM, access reviews."}, {"title": "Exam targets (none booked)", "text": "SC-300 Jan 11-16 2027 | Security+ Feb 22-27\nAIGP Apr 5-10 | AI-901 May 3-8 | MS-102 Jun 7-12"}], "questions": [{"q": "Which SY0-701 domain carries the most weight?", "choices": ["General Security Concepts", "Security Architecture", "Security Operations", "Program Management & Oversight"], "answer": 2, "why": "Security Operations is 28%."}, {"q": "The CIA triad stands for:", "choices": ["Control, Identity, Access", "Confidentiality, Integrity, Availability", "Cyber, Intel, Audit", "Cloud, Infrastructure, Apps"], "answer": 1, "why": "CIA = Confidentiality, Integrity, Availability."}, {"q": "Least privilege means:", "choices": ["Everyone gets admin", "Users get only the access they need", "No passwords", "Shared accounts"], "answer": 1, "why": "Grant the minimum access needed for the job."}, {"q": "Which exam is targeted first?", "choices": ["Security+", "SC-300", "MS-102", "AIGP"], "answer": 1, "why": "SC-300 is targeted Jan 11-16 2027."}]}};
+const LINKS={"Finish Azure free account + $5 budget alert": "https://azure.microsoft.com/en-us/free", "Azure free account + $5 budget alert": "https://azure.microsoft.com/en-us/free", "AB-731 practice assessment, taken cold": "https://learn.microsoft.com/en-us/credentials/certifications/ai-transformation-leader/", "Practice assessment (cold)": "https://learn.microsoft.com/en-us/credentials/certifications/ai-transformation-leader/", "AB-731 Learn modules 1-2": "https://learn.microsoft.com/en-us/credentials/certifications/ai-transformation-leader/", "Learn path modules 1-2": "https://learn.microsoft.com/en-us/credentials/certifications/ai-transformation-leader/", "Learn path modules 3-4": "https://learn.microsoft.com/en-us/credentials/certifications/ai-transformation-leader/", "Drill weak areas, retake practice": "https://learn.microsoft.com/en-us/credentials/certifications/ai-transformation-leader/", "Final review": "https://learn.microsoft.com/en-us/credentials/certifications/ai-transformation-leader/", "NIST AI RMF overview": "https://www.nist.gov/itl/ai-risk-management-framework", "Entra lab: 5 test users + 2 groups": "https://entra.microsoft.com", "Retake SC-300 practice test": "https://learn.microsoft.com/en-us/credentials/certifications/identity-and-access-administrator/practice/assessment?assessment-type=practice&assessmentId=60&practice-assessment-type=certification", "SC-300 practice test, retake": "https://learn.microsoft.com/en-us/credentials/certifications/identity-and-access-administrator/practice/assessment?assessment-type=practice&assessmentId=60&practice-assessment-type=certification", "SC-300 study guide skim": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-300", "Wed Nov 4: AB-731 checkpoint": "https://learn.microsoft.com/en-us/credentials/certifications/ai-transformation-leader/", "Mon Nov 2: start Entra ID P2 trial": "https://entra.microsoft.com", "Start Entra ID P2 trial (Nov 2)": "https://entra.microsoft.com", "AI Fluency: Framework & Foundations, part 1": "https://anthropic.skilljar.com/ai-fluency-framework-foundations", "AI Fluency: finish": "https://anthropic.skilljar.com/ai-fluency-framework-foundations", "AI Fluency for Educators": "https://anthropic.skilljar.com/ai-fluency-for-educators", "Claude for Education overview + admin docs": "https://www.anthropic.com/education", "NIST AI 600-1 GenAI profile": "https://www.nist.gov/itl/ai-risk-management-framework"};
+const GUIDES={
+"A. Access lifecycle workflow for Claude for Education":{
+ goal:"A sample flowchart of how an Emory person would get, keep and lose Claude access. For hiring managers and IT staff who want to see you can think through a whole service.",
+ why:"Access is the core of running Claude for Education: requests, approvals, licences and cleanup. It also ties to your Entra lab (groups, group licensing, access reviews).",
+ steps:["Read Emory's Claude announcement and AI catalog page (links below). Note: access by request, standard free, premium $50/month paid by departments.","List the 6 stages in the outline below on paper first.","Build a sample request form (name, department, standard or premium, reason, budget contact for premium).","Draw the flowchart in draw.io: one box per stage, a decision diamond for 'premium?' going to a budget OK.","Under provisioning, name the practice groups EDU-Claude-Standard and EDU-Claude-Premium (group-based licensing).","Add the quarterly review: owners re-confirm users; premium seats with low use get moved to standard.","Add offboarding: leaving Emory or the group removes the licence.","Put 'Practice / sample, not an Emory process' in the title. Export as PDF/PNG."],
+ tools:[["draw.io (free flowcharts)","https://app.diagrams.net"],["Microsoft Forms","https://forms.office.com"],["Google Forms","https://www.google.com/forms/about/"],["Entra group-based licensing (docs)","https://learn.microsoft.com/en-us/entra/identity/users/licensing-groups-assign"],["Entra access reviews (docs)","https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview"],["Emory Claude announcement","https://news.emory.edu/stories/2026/10/claude-ai-available-emory-university-community"]],
+ done:["Flowchart shows all 6 stages","Premium path has a budget approval step","Group names and quarterly review are shown","Labeled 'practice / sample'"],
+ time:"About 2 sessions of 45 min",
+ outline:"1. Request form\n   ↓\n2. Manager / department approval\n   (premium $50/month needs a budget OK)\n   ↓\n3. Provisioning via groups\n   EDU-Claude-Standard / EDU-Claude-Premium\n   ↓\n4. Onboarding email + quick start\n   ↓\n5. Quarterly access review /\n   premium utilization check\n   ↓\n6. Offboarding and licence reclaim"},
+"B. Service catalog entry + 3 help articles":{
+ goal:"A sample service listing for Claude for Education plus three short how-to articles, written only from Emory's public pages. For end users, and to show you can write clear support content.",
+ why:"Good help articles cut support tickets. Writing them shows you understand access, safe use and which AI tool fits which job.",
+ steps:["Open Emory's Claude announcement, AI catalog and Responsible AI site (links below). Copy key facts into notes with the source link.","Write the catalog entry: what it is, who can get it, cost (standard free, premium $50/month by department), how to request, where to get help.","Write article 1 (getting access) in 5-7 numbered steps.","Write article 2 (responsible use): list what must not be entered.","Write article 3 (which tool for what) as a 3-column table.","Keep each article under one page, plain words, short sentences.","Add 'Practice draft, not official Emory guidance' to the top of each."],
+ tools:[["Google Docs","https://docs.google.com/document"],["Microsoft 365 on the web (Word)","https://www.office.com"],["Emory OIT AI catalog","https://it.emory.edu/catalog/ai_services/index.html"],["Emory Responsible AI","https://responsibleai.emory.edu/"],["Emory Claude announcement","https://news.emory.edu/stories/2026/10/claude-ai-available-emory-university-community"]],
+ done:["Catalog entry with who, cost, how to request, help","3 articles, each under a page","Every fact traced to a public Emory page","Labeled 'practice draft'"],
+ time:"About 2-3 sessions of 45 min",
+ outline:"Catalog entry: Claude for Education\n\nArticle 1: Getting access to Claude for Education (standard vs premium)\nArticle 2: Responsible use: what data you may not enter (Policy 5.3 / EASAT; no PHI, CUI, identifiable student info, credentials)\nArticle 3: Which tool for what: Claude for Education vs Copilot Chat vs Copilot Premium\n\nNote: the no-PHI/CUI/student info/credentials rule is on Emory's announcement. The Policy 5.3 and EASAT names are (unverified): not found on the public pages checked."},
+"C. Metrics dashboard with example data":{
+ goal:"A one-screen mock dashboard showing how you would measure the Claude service, using made-up numbers. For managers who want to see how you'd track adoption and cost.",
+ why:"Leaders fund services that can show use and value. This shows you know which numbers matter, without touching any real data.",
+ steps:["Make a sheet with columns: Week, Department, Active users, Requests, Days to provision, Premium seats, Premium seats used.","Type 6-8 weeks of invented numbers for 3 made-up departments.","Add cost: premium seats × $50 per month, per department.","Build 5 charts: active users, requests per week, time to provision, premium utilization %, cost per department.","Put them on one page in Excel or Power BI Desktop (free).","Add a banner: 'EXAMPLE DATA, NOT EMORY DATA. Practice / sample.'","Save as PDF and a screenshot."],
+ tools:[["Power BI Desktop (free, Windows)","https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop"],["Excel on the web (free)","https://www.office.com"],["Google Sheets","https://docs.google.com/spreadsheets"],["Looker Studio (free)","https://lookerstudio.google.com"]],
+ done:["All 5 metrics charted","Banner says example data, not Emory data","Department names are made up","Fits on one screen"],
+ time:"About 2 sessions of 45 min",
+ outline:"EXAMPLE DATA, NOT EMORY DATA\n\nDept    Active  Req/wk  Days to prov  Premium used  Cost/mo\nDept A    120     340       2            8 of 10       $500\nDept B     45     110       3            2 of 5        $250\nDept C     80     210       1            0 of 0          $0\n\nMetrics: adoption/active users, requests per week, time to provision, premium licence utilization, cost per department"},
+"D. One-page sketch of how I'd run Claude access":{
+ goal:"A single page that pulls A, B and C together: how you would run Claude for Education access day to day. For an interviewer or hiring manager to read in two minutes.",
+ why:"It shows the whole picture in one place and is a good talking point, said as practice in progress.",
+ steps:["Finish A, B and C first.","Copy the template below into a doc.","Shrink the A flowchart to a one-line flow.","List the 3 help articles from B by title.","Pick the 3 most important metrics from C.","Add 3 risks and how you'd handle them (for example unused premium seats, restricted data, slow provisioning).","Title it 'Practice / sample' and keep it to one page."],
+ tools:[["Google Docs","https://docs.google.com/document"],["Microsoft 365 on the web (Word)","https://www.office.com"],["draw.io","https://app.diagrams.net"]],
+ done:["Fits on one page","Covers access, support, metrics and risks","Every number from C marked example data","Labeled 'practice / sample', practice in progress"],
+ time:"About 1 session of 45 min",
+ outline:"How I'd run Claude for Education access (practice / sample)\n\n1. Access: request → approval → groups → onboarding → quarterly review → offboarding\n2. Support: catalog entry + 3 help articles\n3. Measure: active users, time to provision, premium utilization (example data)\n4. Risks + controls: restricted data → responsible-use article; idle premium seats → quarterly reclaim; slow setup → group-based licensing\n5. Next steps: what I'd ask the service owner"}
+};
+function guideHTML(g){const e=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+ return `<div class="guide"><div class="tag">Practice / sample · practice in progress</div><div class="sec">Goal</div><p>${e(g.goal)}</p><div class="sec">Why it matters</div><p>${e(g.why)}</p><div class="sec">Steps</div><ol>${g.steps.map(s=>`<li>${e(s)}</li>`).join("")}</ol><div class="sec">Free tools</div><div class="links">${g.tools.map(t=>`<a href="${t[1]}" target="_blank" rel="noopener">${e(t[0])} ↗</a>`).join("")}</div><div class="sec">Done looks like</div><ul class="kp">${g.done.map(s=>`<li style="display:list-item;border:0;padding:2px 0">☐ ${e(s)}</li>`).join("")}</ul><div class="sec">Time</div><p>${e(g.time)}</p><div class="sec">Example outline</div><div class="ref">${e(g.outline)}</div></div>`}
+const S=JSON.parse(localStorage.getItem("trn")||"{}");
+const save=()=>localStorage.setItem("trn",JSON.stringify(S));
+const chk=(id,pre)=>S[id]!==undefined?S[id]:!!pre;
+function row(id,t,n,pre,onch){const li=document.createElement("li");const c=chk(id,pre);li.className=c?"done":"";
+ const u=LINKS[t],G=GUIDES[t];li.innerHTML=`<input type="checkbox" ${c?"checked":""}><span>${G?`<button class="gt" aria-expanded="false">${t} <b>▸</b></button>`:u?`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`:t}${n?`<small>${n}</small>`:""}${G?guideHTML(G):""}</span>`;
+ if(G){const b=li.querySelector(".gt");b.onclick=()=>{const o=li.classList.toggle("gopen");b.setAttribute("aria-expanded",o);b.querySelector("b").textContent=o?"▾":"▸"}}
+ li.querySelector("input").onchange=e=>{S[id]=e.target.checked;save();li.className=e.target.checked?"done":"";onch&&onch()};return li}
+function addForm(key,after){const f=document.createElement("form");f.innerHTML='<input placeholder="Add an item" required><button>Add</button>';
+ f.onsubmit=e=>{e.preventDefault();const v=f.firstChild.value.trim();if(!v)return;(S[key]=S[key]||[]).push(v);save();render()};return f}
+function groupList(el,groups,k){for(const grp of groups){const items=grp.items;
+  el.insertAdjacentHTML("beforeend",`<h2>${grp.g}</h2>`);const c=document.createElement("div");c.className="card";const ul=document.createElement("ul");
+  items.forEach(([t,n])=>ul.append(row(k+"|"+t,t,n)));
+  (S[k+"_"+grp.g]||[]).forEach(t=>ul.append(row(k+"|"+t,t,"")));
+  c.append(ul);c.append(addForm(k+"_"+grp.g));el.append(c)}}
+function stats(m){const d=m.tasks.filter(t=>chk(m.id+"|"+t,m.pre&&m.pre[t])).length;return [d,m.tasks.length]}
+function render(){
+ groupList(document.getElementById("bits"),BITS,"b");
+ const mods=document.getElementById("mods");mods.innerHTML="";
+ let next=null;for(const m of MODS){const t=m.tasks.find(t=>!chk(m.id+"|"+t,m.pre&&m.pre[t]));if(t){next=[m,t];break}}
+ const nb=document.createElement("button");nb.className="btn";nb.textContent=next?"Next up: "+next[1]:"All done";
+ nb.onclick=()=>{if(next){const c=document.getElementById("mod-"+next[0].id);c.classList.add("open");c.scrollIntoView({behavior:"smooth"})}};mods.append(nb);
+ for(const m of MODS){const [d,n]=stats(m);const c=document.createElement("div");c.className="card";c.id="mod-"+m.id;
+  c.innerHTML=`<button class="tog"><h3>${m.t}</h3><p class="goal">${m.goal}</p><div class="bar"><i style="width:${Math.round(d/n*100)}%"></i></div><span class="pct">${d} of ${n} · ${d==n?"done":d?"in progress":"not started"}</span></button><div class="body"></div>`;
+  c.querySelector(".tog").onclick=()=>c.classList.toggle("open");
+  const b=c.querySelector(".body");
+  b.insertAdjacentHTML("beforeend",`<ul class="kp">${m.kp.map(x=>`<li style="display:list-item;border:0;padding:2px 0">${x}</li>`).join("")}</ul>`);
+  const ul=document.createElement("ul");ul.style.marginTop="8px";
+  m.tasks.forEach(t=>ul.append(row(m.id+"|"+t,t,"",m.pre&&m.pre[t],()=>{const st=stats(m);c.querySelector(".bar i").style.width=Math.round(st[0]/st[1]*100)+"%";c.querySelector(".pct").textContent=`${st[0]} of ${st[1]} · ${st[0]==st[1]?"done":st[0]?"in progress":"not started"}`})));
+  b.append(ul);
+  const alldone=m.tasks.every(t=>chk(m.id+"|"+t,m.pre&&m.pre[t]));
+  const db=document.createElement("button");db.className="done-btn"+(alldone?" on":"");db.textContent=alldone?"Module done (tap to undo)":"Mark module done";
+  db.onclick=()=>{m.tasks.forEach(t=>S[m.id+"|"+t]=!alldone);save();render();const cc=document.getElementById("mod-"+m.id);cc.classList.add("open");};
+  b.append(db);
+  if(m.links.length)b.insertAdjacentHTML("beforeend",`<div class="links">${m.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}</div>`);
+
+  const ct=CONTENT[m.id];
+  if(ct){
+   const cards=[...(ct.cards||[])];
+   if(ct.comparisonProject)cards.push({title:"Project: Claude vs Copilot",text:ct.comparisonProject});
+   if(ct.toolForWhat)cards.push({title:"Which tool for what",text:ct.toolForWhat});
+   if(cards.length){b.insertAdjacentHTML("beforeend",'<div class="sec">Quick reference</div>');
+    cards.forEach(k=>{const d=document.createElement("div");d.className="ref";const bb=document.createElement("b");bb.textContent=k.title;d.append(bb,document.createTextNode(k.text));b.append(d)})}
+   if((ct.questions||[]).length){const hd=document.createElement("div");hd.className="sec";hd.textContent="Self-check";b.append(hd);
+    ct.questions.forEach((q,qi)=>{const key="q|"+m.id+"|"+qi;const d=document.createElement("div");d.className="q";
+     const p=document.createElement("p");p.textContent=q.q;d.append(p);
+     const why=document.createElement("div");why.className="why";why.textContent=q.why||"";
+     q.choices.forEach((cx,ci)=>{const bt=document.createElement("button");bt.className="ch";bt.textContent=cx;
+      bt.onclick=()=>{d.querySelectorAll(".ch").forEach((x,xi)=>{x.disabled=true;if(xi===q.answer)x.classList.add("ok")});
+       if(ci!==q.answer)bt.classList.add("no");why.style.display="block";S[key]=(ci===q.answer)?"right":"wrong";save();wk()};d.append(bt)});
+     d.append(why);b.append(d)});
+    const w=document.createElement("div");w.className="weak";b.append(w);
+    const wk=()=>{const n=ct.questions.filter((_,i)=>S["q|"+m.id+"|"+i]==="wrong").length;w.textContent=n?`Review weak spots: ${n} missed. Reload to retry.`:""};wk()}
+  }
+  mods.append(c)}
+ const a=document.getElementById("app");a.innerHTML="";groupList(a,APP,"a");
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button,section").forEach(x=>x.classList.remove("on"));
+ b.classList.add("on");document.getElementById(b.dataset.t).classList.add("on")});
+// render bits freshly each time
+const _r=render;render=function(){document.getElementById("bits").innerHTML="";_r()};
+render();
+</script></body></html>

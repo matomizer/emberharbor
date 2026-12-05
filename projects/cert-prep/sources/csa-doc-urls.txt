@@ -1,0 +1,13 @@
+Official ServiceNow documentation consulted Nov 14, 2026 (product facts):
+https://www.servicenow.com/docs/r/platform-security/access-control/acl-denial-behavior.html
+https://www.servicenow.com/docs/r/zurich/platform-security/access-control/exploring-access-control-list.html
+https://github.com/ServiceNow/ServiceNowDocs/blob/australia/markdown/platform-security/access-control/acl-rule-types.md
+https://www.servicenow.com/docs/r/yokohama/platform-security/access-control/t_CreateAnACLRule.html
+https://www.servicenow.com/docs/r/build-workflows/workflow-studio/flows.html
+https://www.servicenow.com/docs/r/build-workflows/workflow-studio/subflows.html
+https://www.servicenow.com/docs/r/build-workflows/workflow-studio/flow-triggers.html
+https://www.servicenow.com/docs/r/build-workflows/workflow-studio/when-to-use-flow-types.html
+https://www.servicenow.com/docs/r/integrate-applications/system-import-sets/c_ImportSetCoalesce.html
+https://www.servicenow.com/docs/r/integrate-applications/system-import-sets/c_CreatingNewTransformMaps.html
+https://www.servicenow.com/docs/r/yokohama/integrate-applications/system-import-sets/t_CreatingAFieldMap.html
+Release family: https://www.servicenow.com/docs/r/release-notes/rn-summary-highlights.html (Brazil, latest) and https://www.servicenow.com/docs/r/australia/release-notes/family-release-notes.html

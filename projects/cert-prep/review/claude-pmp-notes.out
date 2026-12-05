@@ -1,0 +1,139 @@
+# Review of `review/pmp-notes-input.md`
+
+I read the whole notes file against `sources/pmp-eco-2026.txt` and `build/pmp-eco-tasks.json`. I did not modify any files.
+
+**What checked out:**
+- The exam facts match the ECO: 33/41/26 domain split, 40% predictive and 60% agile or hybrid, 180 questions with 170 scored and 10 pretest, two 10-minute breaks, and the break placement.
+- The 26 tasks are all present.
+- The EVM formulas and the worked example are correct.
+- The critical path example is correct: A-B-D-E is 13 days and C has 1 day of float.
+- The risk responses, Tuckman stages, conflict modes, cost of quality grouping, ADKAR and PESTLE are correct.
+- The file has no em dashes or en dashes (grep confirmed).
+
+## 1. Factual and terminology errors
+
+- **ii4, RACI line:** it says "Responsible, Accountable, Approve or Consulted, Informed". This contradicts pf13. Fix: "Responsible, Accountable, Consulted, Informed. One accountable person per item."
+- **ii1b, FLOW:** "Backlog refinement > Sprint planning > Daily scrum > Sprint review > Retrospective" implies refinement comes before every planning session and treats the events as one chain. Fix: "Sprint planning > Daily scrum (every day) > Sprint review > Retrospective. Refinement runs throughout the sprint."
+- **ii1b, event table:** "Sprint (timebox, one month or less)" is correct. The daily scrum row should say "inspect progress toward the sprint goal and adjust the sprint backlog". "Adjusts the plan for the next day" is too narrow.
+- **iii3, agile bullet:** "does not take on new work mid-sprint unless the sprint goal is at risk and the team agrees" is backwards. Fix: "Scope can be renegotiated mid-sprint between the product owner and developers, but the sprint goal must not be put at risk. New requests normally go to the backlog."
+- **ii5, table row "Fixed price with incentive or adjustment":** "Shared, mostly seller" blurs two different contracts.
+  - Fix: "FPIF: cost overrun shared by an agreed ratio up to a ceiling, then the seller bears it. FP-EPA: price adjusts for inflation or currency."
+  - Also label the row "FFP" and "FPIF/FP-EPA" separately.
+- **ii8 and pf88, three-point estimate:** (O+4M+P)/6 is the beta (PERT) formula. The triangular version is (O+M+P)/3.
+  - Fix: name it "three-point (beta/PERT)". Without that, a question using (O+M+P)/3 will confuse the learner.
+- **ii8b, "Float is 0" (d2 and pf82):** this holds only when there are no imposed dates. Fix: "zero total float unless a constraint or deadline changes it".
+- **ii1, table row "Delivery":** "One big delivery at the end" is too absolute for predictive work. Fix: "Mostly at the end or by phase".
+- **iii5, EMV bullet:** "Add EMVs to size contingency" is loose. Fix: "The sum of EMVs of the identified risks can inform the contingency reserve."
+- **iii6:** "Agile retrospectives end with one to three actions" is an invented rule. Fix: "end with agreed improvement actions the team commits to try".
+- **i3:** "Diverse teams spot more risks" is an unsupported claim. Fix: "Diverse views help the team see more options and risks."
+- **i2 and pf3 ("Collaborate usually best", d1 "lasting answer"):** this is too absolute. Fix: "Collaborate is preferred when time and importance allow. The best mode depends on the situation. Force and compromise are right in some scenarios."
+- **ii1c, "Using AI tools" bullets:** the ECO has no AI task, so this is practice advice. Label it "Not an ECO task; exam-safe practice".
+
+## 2. Misleading for exam answers
+
+- **d1 "FIRST or NEXT: analyze and talk before you act".** This is a heuristic, not a rule. In an emergency or safety case the correct first step is to act.
+  - Fix: "FIRST or NEXT: usually gather facts and talk to the people involved, unless the situation is urgent or a defined process says otherwise."
+- **d1 "BEST: pick the most complete, process-fit answer".** This is test-prep folklore. Fix: "BEST: choose the option that fits the approach, the situation and the project goals."
+- **iii3 and d3, "Never implement before approval" and "Do not say yes or no on the spot".** These conflict with the emergency path the same module mentions. Add "except a documented emergency change process".
+- **iii4, "move it from the risk register to the issue log".** Fix: "Record it in the issue log, and update or close the risk entry."
+- **ii10 vs iii6:** ii10 says "Hold the final lessons learned", while iii6 says to learn throughout. Fix ii10: "Hold a final lessons learned review that builds on lessons collected all along."
+- **ii2:** the "Validate scope vs Control quality" bullets lack the sequence. Add: "Control quality normally comes first, then the customer validates."
+
+## 3. ECO coverage gaps
+
+Tasks and enablers with no or thin coverage:
+
+| Task | Enabler | Gap |
+|---|---|---|
+| I.2 | Communicate conflict management principles with the team and external stakeholders | Absent from i2 and the cards |
+| I.3 | Establish expectations at the team level | Only a phrase in the intro; no bullet or card |
+| I.4 | Build trust and influence stakeholders | "Influence" is missing; no card on trust or tailoring |
+| I.5 | Organize and act on mentoring opportunities | One line, no card |
+| I.5 | Categorize stakeholders | No card |
+| I.6 | Identify internal and external customer expectations | No card |
+| II.1 | Assess project needs, complexity, and magnitude | Complexity and magnitude have no criteria or card |
+| II.1 | Determine critical information requirements | No card |
+| II.1 | Recommend a project execution strategy | Only a flow step |
+| II.1 | Assess plans for dependencies, gaps, continued business value | One bullet, no card |
+| II.1 | Collect and analyze data to make informed decisions | One clause, no card |
+| II.3 | Identify value components with key stakeholders | No concrete examples |
+| II.3 | Examine business value throughout the project | Thin |
+| II.3 | Evaluate delivery options to demonstrate value | Nothing explicit (pilot, MVP, phased release) |
+| II.4 | Define and plan resources | Resource management plan, histogram and RACI have no cards. RACI is only pf13, tagged I.3 |
+| II.5 | Develop a delivery solution | **None.** Make or buy, build, buy or partner is absent apart from a flow step |
+| II.5 | Verify objectives of the procurement agreement are met | Thin |
+| II.5 | Execute the procurement plan and manage suppliers and contracts | Thin |
+| II.5 | Determine negotiation strategy | One bullet |
+| II.5 | Procurement cards | No IFB card, no agile contract card, no vendor performance card, no source selection criteria |
+| II.6 | Analyze project financial needs | Funding limits are one line, no card |
+| II.6 | Quantify risk and contingency allocations | Only an EMV mention in iii5; no card |
+| II.6 | Plan spend tracking and financial reporting | Flow steps only |
+| II.6 | Anticipate future finance challenges | Essentially absent (inflation, currency, funding gaps) |
+| II.7 | Help ensure regulatory compliance | Absent from ii7 |
+| II.7 | Conduct ongoing quality reviews, Execute a quality management plan | Flow steps and one agile line |
+| II.7 | Implement continuous improvement | Flow step only |
+| II.7 | Sustainability in CoQ | One line, no card |
+| II.8 | Coordinate with other projects and operations | **None** (shared resources, dependencies across projects) |
+| II.8 | Baseline the schedule, Execute a schedule management plan | Only one definition; no card |
+| II.8 | Utilize benchmarks and historical data | One phrase |
+| II.8 | Milestone | No card |
+| II.9 | Develop metrics and reconciliation | One line |
+| II.9 | Identify, tailor and ensure accessibility of artifacts | Thin |
+| II.9 | Communicate project status | Only a note; the cards cover variance and trend only |
+| II.10 | Determine criteria to close | pf94 is the only card; no card for acceptance criteria or transition readiness |
+| III.1 | Reporting, policies | Not mentioned |
+| III.1 | Define success metrics | No examples or card |
+| III.2 | Classify compliance categories, determine threats, analyze consequences, measure compliance | One card, pf98 |
+| III.3 | Communicate status of proposed changes | Tail of the flow only |
+| III.4 | Prioritize and highlight impediments | "Highlight" absent |
+| III.4 | Reassess continually | Only "track in the log" |
+| III.4 | Cards | Only pf103 and pf104; no cards for the intervention strategy, 5 Whys or the issue log |
+| III.5 | Maintain a risk register with security and sustainability examples | One clause in the notes; no card |
+| III.5 | Monitor and control risks | No card |
+| III.5 | Develop a risk management plan | No card |
+| III.5 | Communicate risk status | No card |
+| III.6 | Utilize lessons learned, Update OPAs, Ensure improvement processes are updated | Three bullets; only pf119 and pf120 as cards. Lessons learned and OPA updates have no cards |
+| III.7 | Assess organizational culture | No card; the other enabler (impact on the project) has no card either |
+| III.8 | Survey and continually review | Covered, but only pf123 and pf124 |
+
+Card tags look wrong for pf52 to pf55. Crashing, fast tracking, leveling and smoothing are tagged II.4, but the notes use them for schedule (II.8). Retag them or add the same cards under II.8.
+
+## 4. Sounds copied from PMBOK or a prep site
+
+The [start] NOTE says "PMBOK content is not the source". That overstates it, because several terms and tools come straight from the PMBOK Guide rather than the ECO. Reword the note to say tools and terms are standard practice and not all named in the ECO.
+
+PMBOK-style content to rephrase or mark as "common practice, not in the ECO":
+- **i4:** the engagement levels (unaware, resistant, neutral, supportive, leading) and "stakeholder engagement assessment". Keep them but say they are an optional tool.
+- **i8:** push, pull and interactive communication, and the channel formula.
+- **ii6:** the estimating methods list is PMBOK's, in PMBOK order.
+- **ii7:** the "Tools:" list (checklists, fishbone, Pareto, histogram, scatter plot, control chart) and the "Control chart rule of seven".
+- **ii6 and iii5:** "contingency/management reserve" wording is close to PMBOK, though acceptable.
+
+Prep-site tone to turn into plain language:
+- **[start]:** "Habits that win questions", "Read the last line first".
+- **Many "NOTE:" lines:** "Default answer shape", "Question clue", "Memory aid".
+- **Absolute phrasing:** "Do not simply tell them to work overtime", "Never ignore a regulation", "Do not wait to share bad news". These are fine as ethics, but the framing reads as test tricks.
+
+## 5. Dashes
+
+None found. Grep for the em and en dash characters returned nothing.
+
+## 6. Diagram captions
+
+- **ii6b:** "Behind schedule and over budget: EV is below PV and below AC." This is unclear without a chart. Fix: "S-curve chart: the EV curve sits below PV (behind schedule) and below AC (over budget). The gaps are SV and CV."
+- **ii8b:** "Two paths from A to E. The longer one is critical." Fix: "Network diagram: A splits into B and C, which rejoin at D, then E. A-B-D-E (13 days) is critical. A-C-D-E (12 days) has 1 day of float."
+- **i4:** "Plan effort by where each stakeholder sits." Fix: "Power and interest grid: high/high manage closely, high power low interest keep satisfied, low power high interest keep informed, low/low monitor."
+- **i2:** "The five conflict modes. Collaborate is usually the best long-term choice." Make it descriptive: "Five conflict modes: collaborate, compromise, smooth, force and withdraw. Which fits depends on time, importance and urgency."
+
+## Top 10 fixes, in priority order
+
+1. **ii4:** fix the RACI definition ("Approve or Consulted" is wrong).
+2. **iii3:** correct the agile mid-sprint rule (the sprint goal must not be endangered; the product owner and developers renegotiate scope).
+3. **ii1b:** separate refinement from the sprint event order and rewrite the FLOW.
+4. **ii5:** split the FFP, FPIF and FP-EPA rows and correct the risk sharing wording. Add cards for IFB, agile contracts and vendor performance.
+5. **ii8 and pf88:** label the three-point formula as beta/PERT, and add a note about triangular (O+M+P)/3.
+6. **Missing ECO enablers:** add content for II.8 "coordinate with other projects and operations" and II.5 "develop a delivery solution". Neither is covered anywhere.
+7. **Missing ECO enablers:** add II.7 regulatory compliance, II.6 "anticipate future finance challenges", I.2 "communicate conflict principles" and III.1 reporting, plus cards for them.
+8. **Coverage:** add cards for all thin tasks (III.1 success metrics, III.2, III.4, III.5 monitor and plan, III.6 lessons learned and OPAs, II.9, II.10, II.3). Retag pf52 to pf55 to II.8.
+9. **Heuristic wording:** soften d1 "FIRST/NEXT" and "BEST", the absolute "Collaborate is best" (i2, pf3, d1), "Never implement before approval", and the invented "one to three actions" rule.
+10. **Tone and captions:** reword the [start] PMBOK claim, rewrite prep-site NOTE lines in plain language, and rewrite the four diagram captions (ii6b, ii8b, i4, i2).

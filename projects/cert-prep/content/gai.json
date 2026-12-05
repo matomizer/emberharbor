@@ -1,0 +1,3001 @@
+{
+ "id": "gai",
+ "title": "Google Cloud Generative AI Leader",
+ "examFacts": {
+  "durationMinutes": 90,
+  "questionCount": null,
+  "questionText": "50-60 multiple choice questions",
+  "questionCountNote": "Google states 50 to 60 multiple choice questions in 90 minutes. The mock uses 55 (approx).",
+  "passScore": "No passing score is stated on the official page or exam guide.",
+  "updated": "Fee $99 plus tax. Online proctored or test center. Valid 3 years. No prerequisites. Page and guide checked Nov 14, 2026.",
+  "sources": [
+   "https://cloud.google.com/learn/certification/generative-ai-leader",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes"
+  ]
+ },
+ "mock": {
+  "minutes": 90,
+  "questions": 55,
+  "approx": true,
+  "passPct": 85
+ },
+ "domains": [
+  {
+   "id": "d1",
+   "short": "Fundamentals",
+   "name": "Fundamentals of gen AI",
+   "weight": [
+    30,
+    30
+   ]
+  },
+  {
+   "id": "d2",
+   "short": "Google offerings",
+   "name": "Google Cloud's gen AI offerings",
+   "weight": [
+    35,
+    35
+   ]
+  },
+  {
+   "id": "d3",
+   "short": "Improving output",
+   "name": "Techniques to improve gen AI model output",
+   "weight": [
+    20,
+    20
+   ]
+  },
+  {
+   "id": "d4",
+   "short": "Business strategy",
+   "name": "Business strategies for a successful gen AI solution",
+   "weight": [
+    15,
+    15
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": "g1",
+   "domain": "d1",
+   "title": "Core concepts: AI, machine learning and generative AI",
+   "minutes": 8,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Nested ideas"
+    },
+    {
+     "type": "flow",
+     "steps": [
+      "Artificial intelligence",
+      "Machine learning",
+      "Deep learning",
+      "Generative AI"
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**AI**: machines doing tasks that usually need human intelligence",
+      "**Machine learning (ML)**: systems learn from data for specific tasks",
+      "**Deep learning**: ML with many-layer neural networks",
+      "**Generative AI**: ML that creates new content",
+      "**NLP**: AI that works with human language"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Models"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Foundation model**: large model trained on massive, diverse (often unlabeled) data, adaptable to many tasks",
+      "**LLM**: a foundation model for language",
+      "**Multimodal model**: takes or makes more than one type of data (text, images, video)",
+      "**Diffusion model**: makes content, often images, by step-by-step refinement"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Prompting words"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Prompt engineering**: crafting good inputs",
+      "**Prompt tuning**: adapting a model with learned prompts",
+      "**Fine-tuning**: further training on your examples"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "What gen AI does for business"
+    },
+    {
+     "type": "flow",
+     "steps": [
+      "Create",
+      "Summarize",
+      "Discover",
+      "Automate"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "domain": "d1",
+   "title": "ML approaches, data and the ML lifecycle",
+   "minutes": 10,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Three learning approaches"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Supervised**: labeled data, predict outputs for new inputs (paid or overdue invoices)",
+      "**Unsupervised**: unlabeled data, find natural groupings",
+      "**Reinforcement**: learn from rewards and penalties"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Data"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Structured**: organised, easy to search, often relational databases",
+      "**Unstructured**: emails, PDFs, images, audio",
+      "**Labeled**: has tags or answers attached. **Unlabeled**: raw, untagged",
+      "**Quality data**: accurate, complete, consistent, relevant",
+      "**Accessible data**: readily available, usable, right format. Cost also matters"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "ML lifecycle"
+    },
+    {
+     "type": "flow",
+     "steps": [
+      "Data ingestion",
+      "Data preparation",
+      "Model training",
+      "Model deployment",
+      "Model management"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The exam guide lists these five stages. The study guide groups ingestion and preparation together."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Model Registry**: versions of a model",
+      "**Model Monitoring**: drift, or changes in accuracy over time",
+      "**Agent Platform Feature Store**: manage the data features a model uses",
+      "**Model Garden**: store and organize models in one place",
+      "**Agent Platform Pipelines**: automate ML tasks"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "domain": "d1",
+   "title": "The gen AI landscape and Google foundation models",
+   "minutes": 10,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Five layers (bottom to top)"
+    },
+    {
+     "type": "flow",
+     "steps": [
+      "Infrastructure",
+      "Models",
+      "Platforms",
+      "Agents",
+      "Applications"
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Infrastructure**: servers, GPUs, TPUs, plus software to train, store and run models",
+      "**Models**: algorithms trained on vast data",
+      "**Platforms**: APIs, data management, model deployment tools",
+      "**Agents**: software that works toward a goal using inputs and tools",
+      "**Applications**: the user-facing layer"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Google foundation models in the exam guide"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Gemini**: multimodal understanding, conversation, content creation",
+      "**Gemma**: customizable, good for local deployments and specialised apps",
+      "**Imagen**: text-to-image diffusion model",
+      "**Veo**: video from text descriptions or still images"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "domain": "d1",
+   "title": "Choosing a foundation model for a business use case",
+   "minutes": 6,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Factors from the exam guide"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Modality**: input and output types fit the app (text, image, audio, video)",
+      "**Context window**: more input helps coherence but raises compute cost",
+      "**Security**",
+      "**Availability and reliability**: uptime, redundancy, performance under load",
+      "**Cost** and **performance** (accuracy, speed, efficiency) trade off",
+      "**Fine-tuning and customization** options"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Match the model to the job. The biggest model is not always the right one."
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "domain": "d2",
+   "title": "Why Google Cloud: strengths and infrastructure",
+   "minutes": 8,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Strengths the guide names"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**AI-first**: gen AI integrated across Google products, with ongoing innovation",
+      "**Enterprise-ready**: responsible, secure, private, reliable, scalable",
+      "**Ecosystem**: gen AI woven into many Google products",
+      "**Open approach**: flexibility and choice, including open and third-party models",
+      "**AI-optimized infrastructure**: hypercomputer, custom TPUs, GPUs, data centers",
+      "**Control over data**: security, privacy, governance",
+      "**Democratizes AI**: low-code and no-code tools, pre-trained models, APIs"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Name changes to know"
+    },
+    {
+     "type": "p",
+     "text": "Google name-change documentation: **Vertex AI** is now **Gemini Enterprise Agent Platform** (also called Agent Platform). **Vertex AI Search** is now **Agent Search**. **Vertex AI Studio** is now **Agent Studio**. The exam guide uses the new names."
+    }
+   ]
+  },
+  {
+   "id": "g6",
+   "domain": "d2",
+   "title": "Prebuilt AI for work",
+   "minutes": 10,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Pick by who uses it and where"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Gemini app**: Google gen AI chatbot for writing, summarizing, translating, creating images. **Gemini Advanced** adds extra features and enterprise-grade protections. **Gems** are custom assistants",
+      "**Gemini Enterprise**: customised search and conversation agents over internal data, with multimodal search and custom agents",
+      "**Gemini Notebook**: upload your files and get a research assistant grounded in your sources. The exam guide lists the Gemini Notebook API under Gemini Enterprise",
+      "**Google Workspace with Gemini**: gen AI in Gmail, Docs, Slides, Sheets, Meet",
+      "**Gemini for Google Cloud**: AI assistant for cloud work, such as writing and debugging code and analysing data in BigQuery"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Clue words: \"inside Gmail or Docs\" means Workspace with Gemini. \"Upload my files and ask questions\" means Gemini Notebook. \"Company-wide agents over our data\" means Gemini Enterprise."
+    }
+   ]
+  },
+  {
+   "id": "g7",
+   "domain": "d2",
+   "title": "Customer experience: Agent Search and the Customer Engagement Suite",
+   "minutes": 8,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "External search"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Agent Search** on Agent Platform: search and recommendation for your business, supports prebuilt RAG",
+      "**Google Search**: grounding and search from the open web"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Customer Engagement Suite"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Conversational Agents** (CX agents): chatbots for customers",
+      "**Agent Assist**: supports live human agents",
+      "**Conversational Insights**: insights from all customer communications",
+      "**Contact Center as a Service (CCaaS)**: cloud-native contact center the others can build on"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The study guide groups these under the name Gemini Enterprise for Customer Experience and calls the chatbot tool Customer Experience Agent Studio. The exam guide uses the Customer Engagement Suite names, such as Conversational Agents."
+    }
+   ]
+  },
+  {
+   "id": "g8",
+   "domain": "d2",
+   "title": "Build with Agent Platform",
+   "minutes": 10,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Agent Platform building blocks"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Model Garden**: pick Google, third-party or open models",
+      "**Model Builder**: train and use your own models. **AutoML** trains models with minimal technical effort",
+      "**Agent Search**: search and prebuilt RAG",
+      "**RAG APIs**: build your own RAG",
+      "**Custom agents**: build agents on the platform"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Google AI Studio vs Agent Studio"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Google AI Studio**: free, quick prototyping with Gemini",
+      "**Agent Studio**: building and deploying production-ready AI applications at scale, low-code"
+     ]
+    },
+    {
+     "type": "flow",
+     "steps": [
+      "Try an idea in Google AI Studio",
+      "Build for production in Agent Studio",
+      "Deploy and manage on Agent Platform"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g9",
+   "domain": "d2",
+   "title": "Agents, tools and prebuilt APIs",
+   "minutes": 10,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Agents"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Components**: reasoning loop (observe, interpret, reason, act), tools, model",
+      "**Deterministic**: predefined paths. **Generative**: defined in natural language with LLMs. **Hybrid**: both"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Tooling"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Extensions**: connect to external services via APIs",
+      "**Functions**: define specific actions",
+      "**Data stores**: access to information",
+      "**Plugins**: add skills and integrations"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Prebuilt APIs (match the need)"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Speech-to-Text**: audio to text",
+      "**Text-to-Speech**: text to natural speech",
+      "**Translation**: text, documents, sites, audio, video. **Document Translation** keeps layout",
+      "**Document AI**: extract data from documents",
+      "**Cloud Vision**: tag objects and text in images, moderation",
+      "**Cloud Video Intelligence**: analyse video",
+      "**Natural Language API**: sentiment, classification, entities"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Reaching the Gemini API"
+    },
+    {
+     "type": "p",
+     "text": "Through developer tools like Cloud Run and Cloud Run functions, or low-code tools like Apps Script and AppSheet. For edge devices, LiteRT helps deploy models and Gemini Nano is the compact on-device model."
+    }
+   ]
+  },
+  {
+   "id": "g10",
+   "domain": "d3",
+   "title": "Foundation model limits and how to fix them",
+   "minutes": 8,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Common limitations"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Data dependency**: biased or incomplete data affects output",
+      "**Knowledge cutoff**: no knowledge after training ended",
+      "**Bias** and **fairness**",
+      "**Hallucinations**: outputs that are not accurate or based on real information",
+      "**Edge cases**: rare scenarios expose weaknesses"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Recommended responses"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Grounding** and **RAG** for current or private facts",
+      "**Prompt engineering** for clearer, better-structured requests",
+      "**Fine-tuning** for lasting style or domain behavior",
+      "**Human in the loop (HITL)** for sensitive uses such as healthcare and finance"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Keep watching after launch"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "KPIs and performance tracking",
+      "Drift monitoring",
+      "Versioning, automatic model upgrades, security patches"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g11",
+   "domain": "d3",
+   "title": "Prompting techniques",
+   "minutes": 8,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Basic"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Zero-shot**: no examples",
+      "**One-shot**: one example",
+      "**Few-shot**: several examples",
+      "**Role**: assign a persona",
+      "**Prompt chaining**: linked prompts or a conversation that carries context"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Advanced"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Chain-of-thought (CoT)**: examples with intermediate reasoning steps",
+      "**ReAct**: reason and act, using tools and observing results",
+      "**Metaprompting**: prompts that make or improve prompts"
+     ]
+    },
+    {
+     "type": "flow",
+     "steps": [
+      "Zero-shot",
+      "One-shot",
+      "Few-shot"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Workflow helpers: reuse prompts as templates, keep context in one chat, and use Gems."
+    }
+   ]
+  },
+  {
+   "id": "g12",
+   "domain": "d3",
+   "title": "Grounding, RAG and sampling settings",
+   "minutes": 10,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Grounding"
+    },
+    {
+     "type": "p",
+     "text": "Grounding connects output to verifiable sources. Three kinds of data: **first-party enterprise**, **third-party**, **world**."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Prebuilt RAG with Agent Search**",
+      "**RAG APIs**",
+      "**Grounding with Google Search**"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "RAG flow"
+    },
+    {
+     "type": "flow",
+     "steps": [
+      "Retrieval",
+      "Augmentation",
+      "Generation",
+      "Iteration (optional)"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Sampling settings"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Token count**: chunks of text",
+      "**Temperature**: lower is more predictable, higher is more varied",
+      "**Top-p (nucleus)**: cumulative probability of likely tokens considered",
+      "**Output length**: maximum answer length",
+      "**Safety settings**: filter harmful content"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Need current or private facts? Ground it. Need a lasting style? Fine-tune. Need consistent output? Lower the temperature."
+    }
+   ]
+  },
+  {
+   "id": "g13",
+   "domain": "d4",
+   "title": "Planning a successful gen AI solution",
+   "minutes": 8,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Needs"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Secure AI, **scale**, **customization**, **user interaction**, **privacy**, **latency**, **connectivity**"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Resources"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**People** (AI expertise), **money** (budget), **time** (timelines)"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Strategy"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Top-down** vision plus **bottom-up** ideas from employees",
+      "**Strategic focus** on clear business value",
+      "**Exploration**, **responsible AI**, **resourcing**",
+      "**Impact**: measure against business goals",
+      "**Continuous improvement** from feedback and data"
+     ]
+    },
+    {
+     "type": "flow",
+     "steps": [
+      "Clear vision",
+      "Prioritize use cases",
+      "Invest in capabilities",
+      "Manage change",
+      "Measure value",
+      "Champion responsible AI"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g14",
+   "domain": "d4",
+   "title": "Secure AI and responsible AI",
+   "minutes": 8,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Secure AI"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Protect AI systems from attack and misuse across the ML lifecycle",
+      "**SAIF** (Secure AI Framework): helps manage AI and ML model risk and secure by default",
+      "**IAM**: who can access what",
+      "**Security Command Center**: security posture visibility",
+      "**Workload monitoring tools** and secure-by-design infrastructure"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Responsible AI"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Transparency",
+      "Privacy: risks, **anonymization** and **pseudonymization**",
+      "Data quality, bias and fairness",
+      "**Accountability** and **explainability**",
+      "Consider it through the **whole lifecycle**"
+     ]
+    }
+   ]
+  }
+ ],
+ "quickReview": [
+  {
+   "domain": "d1",
+   "title": "Fundamentals of gen AI (~30%)",
+   "points": [
+    "AI > ML > deep learning. Gen AI = ML that **creates** content.",
+    "Foundation model: trained on massive, often unlabeled data, adapts to many tasks. LLM = language.",
+    "Supervised = labeled. Unsupervised = unlabeled groupings. Reinforcement = rewards.",
+    "Structured (tables) vs unstructured (email, PDF, images, audio). Quality = accurate, complete, consistent, relevant.",
+    "ML lifecycle: ingest and prepare, train, deploy, manage.",
+    "Landscape: infrastructure, models, platforms, agents, applications.",
+    "Gemini = multimodal. Gemma = open and customizable. Imagen = image. Veo = video.",
+    "Choose a model: modality, context window, security, reliability, cost, performance, fine-tuning.",
+    "Gen AI does: create, summarize, discover, automate."
+   ]
+  },
+  {
+   "domain": "d2",
+   "title": "Google Cloud's gen AI offerings (~35%)",
+   "points": [
+    "New names: Agent Platform (was Vertex AI), Agent Search (was Vertex AI Search), Agent Studio (was Vertex AI Studio).",
+    "Work: Gemini app (Gems, Advanced), Gemini Enterprise, Gemini Notebook, Workspace with Gemini, Gemini for Google Cloud.",
+    "Customer experience: Conversational Agents, Agent Assist, Conversational Insights, CCaaS.",
+    "Agent Platform: Model Garden (pick models), Model Builder and AutoML (train), Agent Search, RAG APIs.",
+    "Google AI Studio = free quick prototyping. Agent Studio = production at scale.",
+    "Agents: reasoning loop, tools, model. Types: deterministic, generative, hybrid.",
+    "Tools: extensions, functions, data stores, plugins.",
+    "APIs: Speech-to-Text, Text-to-Speech, Translation, Document Translation, Document AI, Vision, Video Intelligence, Natural Language.",
+    "Infrastructure: hypercomputer, TPUs, GPUs. Edge: LiteRT, Gemini Nano."
+   ]
+  },
+  {
+   "domain": "d3",
+   "title": "Techniques to improve output (~20%)",
+   "points": [
+    "Limits: data dependency, knowledge cutoff, bias, fairness, hallucinations, edge cases.",
+    "Fixes: prompt engineering, grounding, RAG, fine-tuning, human in the loop.",
+    "Prompts: zero-shot, one-shot, few-shot, role, prompt chaining. Advanced: chain-of-thought, ReAct, metaprompting.",
+    "Grounding data: first-party, third-party, world. Offerings: prebuilt RAG with Agent Search, RAG APIs, Grounding with Google Search.",
+    "RAG: retrieval, augmentation, generation.",
+    "Settings: temperature (randomness), top-p, token count, output length, safety settings.",
+    "Monitor: KPIs, drift, versioning, upgrades, patches."
+   ]
+  },
+  {
+   "domain": "d4",
+   "title": "Business strategies (~15%)",
+   "points": [
+    "Needs: scale, customization, user interaction, privacy, latency, connectivity.",
+    "Resources: people, money, time.",
+    "Strategy: top-down plus bottom-up, focus on value, measure impact, keep improving.",
+    "Secure AI: SAIF, IAM, Security Command Center, workload monitoring, secure-by-design.",
+    "Responsible AI: transparency, privacy (anonymization, pseudonymization), bias and fairness, accountability, explainability.",
+    "Responsible AI applies across the whole lifecycle."
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "f1",
+   "domain": "d1",
+   "front": "Foundation model",
+   "back": "Large model trained on massive, diverse data, adaptable to many tasks."
+  },
+  {
+   "id": "f2",
+   "domain": "d1",
+   "front": "LLM",
+   "back": "A foundation model built to understand and generate human language."
+  },
+  {
+   "id": "f3",
+   "domain": "d1",
+   "front": "Multimodal model",
+   "back": "Takes or produces more than one data type, such as text, images, video."
+  },
+  {
+   "id": "f4",
+   "domain": "d1",
+   "front": "Diffusion model",
+   "back": "Makes content, often images, by iterative refinement."
+  },
+  {
+   "id": "f5",
+   "domain": "d1",
+   "front": "Supervised learning",
+   "back": "Trains on labeled data to predict outputs for new inputs."
+  },
+  {
+   "id": "f6",
+   "domain": "d1",
+   "front": "Unsupervised learning",
+   "back": "Finds groupings and patterns in unlabeled data."
+  },
+  {
+   "id": "f7",
+   "domain": "d1",
+   "front": "Reinforcement learning",
+   "back": "Learns from rewards and penalties through interaction."
+  },
+  {
+   "id": "f8",
+   "domain": "d1",
+   "front": "Structured vs unstructured",
+   "back": "Tables and databases vs emails, PDFs, images, audio."
+  },
+  {
+   "id": "f9",
+   "domain": "d1",
+   "front": "ML lifecycle",
+   "back": "Ingest and prepare data, train, deploy, manage."
+  },
+  {
+   "id": "f10",
+   "domain": "d1",
+   "front": "Five landscape layers",
+   "back": "Infrastructure, models, platforms, agents, applications."
+  },
+  {
+   "id": "f11",
+   "domain": "d1",
+   "front": "Gemini",
+   "back": "Google multimodal model family."
+  },
+  {
+   "id": "f12",
+   "domain": "d1",
+   "front": "Gemma",
+   "back": "Customizable models, good for local deployment."
+  },
+  {
+   "id": "f13",
+   "domain": "d1",
+   "front": "Imagen",
+   "back": "Text-to-image diffusion model."
+  },
+  {
+   "id": "f14",
+   "domain": "d1",
+   "front": "Veo",
+   "back": "Video from text descriptions or still images."
+  },
+  {
+   "id": "f15",
+   "domain": "d1",
+   "front": "Create, summarize, discover, automate",
+   "back": "The four things gen AI does for business."
+  },
+  {
+   "id": "f16",
+   "domain": "d2",
+   "front": "Agent Platform",
+   "back": "Gemini Enterprise Agent Platform, formerly Vertex AI."
+  },
+  {
+   "id": "f17",
+   "domain": "d2",
+   "front": "Agent Search",
+   "back": "Search and recommendation, formerly Vertex AI Search. Supports prebuilt RAG."
+  },
+  {
+   "id": "f18",
+   "domain": "d2",
+   "front": "Agent Studio",
+   "back": "Production-ready low-code AI building, formerly Vertex AI Studio."
+  },
+  {
+   "id": "f19",
+   "domain": "d2",
+   "front": "Google AI Studio",
+   "back": "Free, quick prototyping with Gemini."
+  },
+  {
+   "id": "f20",
+   "domain": "d2",
+   "front": "Model Garden",
+   "back": "Catalog of Google, third-party and open models."
+  },
+  {
+   "id": "f21",
+   "domain": "d2",
+   "front": "AutoML",
+   "back": "Trains custom models with minimal technical effort."
+  },
+  {
+   "id": "f22",
+   "domain": "d2",
+   "front": "Gemini Enterprise",
+   "back": "Company agents and search over internal data."
+  },
+  {
+   "id": "f23",
+   "domain": "d2",
+   "front": "Gemini Notebook",
+   "back": "Research assistant grounded in files you upload."
+  },
+  {
+   "id": "f24",
+   "domain": "d2",
+   "front": "Workspace with Gemini",
+   "back": "Gen AI inside Gmail, Docs, Slides, Sheets, Meet."
+  },
+  {
+   "id": "f25",
+   "domain": "d2",
+   "front": "Gemini for Google Cloud",
+   "back": "AI assistant for cloud work: code, BigQuery, security."
+  },
+  {
+   "id": "f26",
+   "domain": "d2",
+   "front": "Agent Assist",
+   "back": "Supports live human contact center agents."
+  },
+  {
+   "id": "f27",
+   "domain": "d2",
+   "front": "Conversational Insights",
+   "back": "Insights from customer communications."
+  },
+  {
+   "id": "f28",
+   "domain": "d2",
+   "front": "Agent tools",
+   "back": "Extensions, functions, data stores, plugins."
+  },
+  {
+   "id": "f29",
+   "domain": "d2",
+   "front": "Document AI",
+   "back": "Extracts data from documents."
+  },
+  {
+   "id": "f30",
+   "domain": "d2",
+   "front": "Gemini Nano",
+   "back": "Compact on-device model."
+  },
+  {
+   "id": "f31",
+   "domain": "d3",
+   "front": "Hallucination",
+   "back": "Output that is not accurate or based on real information."
+  },
+  {
+   "id": "f32",
+   "domain": "d3",
+   "front": "Knowledge cutoff",
+   "back": "Model lacks info after its training date."
+  },
+  {
+   "id": "f33",
+   "domain": "d3",
+   "front": "Grounding",
+   "back": "Connects output to verifiable sources."
+  },
+  {
+   "id": "f34",
+   "domain": "d3",
+   "front": "RAG",
+   "back": "Retrieval, augmentation, generation, with an optional iteration step."
+  },
+  {
+   "id": "f35",
+   "domain": "d3",
+   "front": "Few-shot",
+   "back": "Several examples in the prompt."
+  },
+  {
+   "id": "f36",
+   "domain": "d3",
+   "front": "Chain-of-thought",
+   "back": "Examples with intermediate reasoning steps."
+  },
+  {
+   "id": "f37",
+   "domain": "d3",
+   "front": "ReAct",
+   "back": "Reason and act with tools."
+  },
+  {
+   "id": "f38",
+   "domain": "d3",
+   "front": "Temperature",
+   "back": "Lower is predictable, higher is varied."
+  },
+  {
+   "id": "f39",
+   "domain": "d3",
+   "front": "Top-p",
+   "back": "Cumulative probability of likely tokens considered."
+  },
+  {
+   "id": "f40",
+   "domain": "d3",
+   "front": "HITL",
+   "back": "Human in the loop: people review sensitive output."
+  },
+  {
+   "id": "f41",
+   "domain": "d4",
+   "front": "SAIF",
+   "back": "Secure AI Framework: manage AI model risk and security."
+  },
+  {
+   "id": "f42",
+   "domain": "d4",
+   "front": "IAM",
+   "back": "Controls who can access which resources."
+  },
+  {
+   "id": "f43",
+   "domain": "d4",
+   "front": "Security Command Center",
+   "back": "Security posture visibility."
+  },
+  {
+   "id": "f44",
+   "domain": "d4",
+   "front": "Anonymization vs pseudonymization",
+   "back": "Remove identity vs replace it with a placeholder."
+  },
+  {
+   "id": "f45",
+   "domain": "d4",
+   "front": "Top-down and bottom-up",
+   "back": "Leadership vision plus employee-found uses."
+  },
+  {
+   "id": "f46",
+   "domain": "d4",
+   "front": "Needs checklist",
+   "back": "Scale, customization, user interaction, privacy, latency, connectivity."
+  }
+ ],
+ "questions": [
+  {
+   "id": "g001",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "A retailer wants one model that can read product photos, customer emails, and short clips together. Which kind of foundation model fits best?",
+   "options": [
+    "A multimodal foundation model",
+    "A diffusion model that only generates images",
+    "An unsupervised clustering model",
+    "A speech-to-text API on its own"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Multimodal foundation models accept more than one type of input, such as text, images, and video. A diffusion model is mainly a generation method, often for images. Clustering and a single speech API do not cover all of those inputs in one foundation model."
+  },
+  {
+   "id": "g002",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Staff already work in Gmail and Docs and want AI help drafting mail and summarizing documents, with no custom model to build. Which offering fits?",
+   "options": [
+    "Gemini for Google Cloud",
+    "Gemini for Google Workspace",
+    "Agent Platform AutoML",
+    "Google AI Studio"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Gemini for Google Workspace, also called Google Workspace with Gemini, is the assistant built into Gmail, Docs, Slides, Sheets, and other Workspace apps. Gemini for Google Cloud helps with cloud work such as code. AutoML trains models. Google AI Studio is for quick prototyping."
+  },
+  {
+   "id": "g003",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Finance has past invoices labeled paid or overdue and wants a model to label new invoices the same way. Which machine learning approach is this?",
+   "options": [
+    "Unsupervised learning",
+    "Reinforcement learning",
+    "Supervised learning",
+    "Prompt chaining"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Supervised learning trains on labeled examples, here paid or overdue. Unsupervised learning finds patterns in unlabeled data. Reinforcement learning learns from rewards and penalties. Prompt chaining is a prompting technique, not a training approach."
+  },
+  {
+   "id": "g004",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Developers want one place to pick from Google, third-party, and open models. What should they use?",
+   "options": [
+    "Agent Platform Pipelines",
+    "Agent Platform Feature Store",
+    "Model Garden on Agent Platform",
+    "Model Monitoring"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "The study guide says Model Garden lets you pick from existing Google, third-party, and open models, and also stores and organizes models in one place. Pipelines automate ML tasks, Feature Store manages data features, and Model Monitoring watches for drift."
+  },
+  {
+   "id": "g005",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "A model answers a question about a policy that changed last week, but its training data stopped last year. What limitation is this?",
+   "options": [
+    "A temperature setting that is too low",
+    "A knowledge cutoff",
+    "A context window that is too large",
+    "An IAM misconfiguration"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "A knowledge cutoff means the model does not know facts after its training data ended. Grounding or RAG with current enterprise or world data is a recommended fix. Temperature, context window size, and IAM do not explain stale training knowledge."
+  },
+  {
+   "id": "g006",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Which statement best describes a foundation model?",
+   "options": [
+    "A large pre-trained model that can be adapted to many downstream tasks",
+    "A model trained only on one company's labeled records for a single task",
+    "A rules engine that follows hand-written if-then logic",
+    "A dataset of unlabeled images"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Foundation models are large models pre-trained on broad data, then adapted with prompts, grounding, or fine-tuning. A single-task model, a rules engine, and a dataset are different things."
+  },
+  {
+   "id": "g007",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A team's older notes say they build on Vertex AI. What current name does the exam guide use for that platform?",
+   "options": [
+    "Google AI Studio",
+    "Gemini Enterprise (the workplace offering)",
+    "Gemini Enterprise Agent Platform, also called Agent Platform",
+    "Gemini for Google Cloud"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Google Cloud name-change documentation renames Vertex AI to Gemini Enterprise Agent Platform, also called Agent Platform. Google AI Studio is a free prototyping tool, Gemini Enterprise is for workplace agents and search, and Gemini for Google Cloud is a cloud assistant."
+  },
+  {
+   "id": "g008",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "What is Google's Secure AI Framework, or SAIF?",
+   "options": [
+    "A Google Cloud pricing and licensing plan for AI workloads",
+    "A checklist for choosing between Gemini and Gemma",
+    "A human-in-the-loop review process for model outputs",
+    "A Google framework that helps organizations manage AI and ML model risks and ensure security"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "SAIF is the Secure AI Framework from Google. The study guide says it helps organizations manage AI and ML model risks and ensure security. It is not a pricing plan, a model-choice checklist, or a review process."
+  },
+  {
+   "id": "g009",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Marketing wants still images created from text descriptions. Which Google foundation model does the exam guide name for image generation?",
+   "options": [
+    "Veo",
+    "Imagen",
+    "Gemma",
+    "Document AI"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "The exam guide lists Imagen among Google's foundation models, and its strength is image generation. Veo is for video. Gemma is the open-model family. Speech-to-Text transcribes audio."
+  },
+  {
+   "id": "g010",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A contact center wants help for live agents during a call, such as next-best responses. Which Customer Engagement Suite product is built for that?",
+   "options": [
+    "Agent Assist",
+    "Model Garden",
+    "Imagen",
+    "Cloud Storage"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "The exam guide lists Agent Assist in Google's Customer Engagement Suite, which supports live agents. Model Garden is the model catalog. Imagen generates images. Cloud Storage stores objects."
+  },
+  {
+   "id": "g011",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "A model invents a plausible but false source. What is this, and which Google-recommended practice helps reduce it?",
+   "options": [
+    "A hallucination; raise the temperature to add variety",
+    "A hallucination; ground the model, for example with RAG",
+    "A knowledge cutoff; shorten the output length",
+    "Bias; turn off the safety settings"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Hallucinations are confident but false outputs. Practices the guides list include grounding, retrieval-augmented generation (RAG), prompt engineering, fine-tuning, and human in the loop. Raising temperature makes output more varied, not more accurate."
+  },
+  {
+   "id": "g012",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "A media team wants short promotional videos from a script. Which Google foundation model fits?",
+   "options": [
+    "Imagen",
+    "Gemma",
+    "Veo",
+    "Document AI"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Veo is Google's video generation model, listed in the exam guide. Imagen is for images. Gemma is the open-model family. Document AI extracts data from documents."
+  },
+  {
+   "id": "g013",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "You want employees to ask questions whose answers stay tied to your company's own documents. Which offering fits best?",
+   "options": [
+    "Raising the model's temperature",
+    "Prebuilt RAG with Agent Search",
+    "Veo",
+    "IAM by itself"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "The exam guide names prebuilt RAG with Agent Search as a Google Cloud grounding and RAG offering over enterprise data. Higher temperature makes output more random, not more factual. Veo generates video. IAM controls access; it does not retrieve documents into the answer."
+  },
+  {
+   "id": "g014",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "Which Google Cloud service gives a central view of security posture across cloud resources?",
+   "options": [
+    "Identity and Access Management (IAM)",
+    "Model Garden",
+    "Security Command Center",
+    "Agent Platform Pipelines"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "The study guide lists Security Command Center for security posture visibility. IAM controls access to resources. Model Garden and Pipelines are ML tools, not security posture tools."
+  },
+  {
+   "id": "g015",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Your security team wants an open model they can customize and run with more flexibility than a closed API. Which Google family is that?",
+   "options": [
+    "Gemma",
+    "Imagen",
+    "Veo",
+    "Agent Search"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Gemma is the Google model family that offers customizable solutions for local deployments and specialised apps. Imagen and Veo generate images and video. Agent Search is search and recommendation."
+  },
+  {
+   "id": "g016",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A product manager wants to try prompts quickly in the browser at no cost before any production build. Which tool fits?",
+   "options": [
+    "Agent Studio",
+    "Agent Platform Pipelines",
+    "Google AI Studio",
+    "Model Monitoring"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "The study guide says Google AI Studio is free of charge and meant for quick AI prototyping. Agent Studio is for building and deploying production-ready applications at scale."
+  },
+  {
+   "id": "g017",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "Which prompting technique asks the model to work through intermediate reasoning steps on a multi-step pricing problem?",
+   "options": [
+    "Chain-of-thought prompting",
+    "ReAct prompting",
+    "Role prompting",
+    "Metaprompting"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Chain-of-thought prompting has the model work through intermediate reasoning steps, which helps on multi-step problems. ReAct mixes reasoning with actions, role prompting sets a persona, and metaprompting uses a model to write prompts."
+  },
+  {
+   "id": "g018",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Support tickets are free-text emails. What type of data is that?",
+   "options": [
+    "Structured data",
+    "Unstructured data",
+    "Labeled data, by definition",
+    "Tabular data only"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Free-text emails are unstructured. Structured data lives in defined fields, such as rows and columns. Unstructured text is not labeled unless someone adds labels."
+  },
+  {
+   "id": "g019",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Your team will build and deploy a production-ready AI application at scale on Google Cloud. Which tool is built for that?",
+   "options": [
+    "Agent Studio",
+    "Google AI Studio",
+    "Gems in the Gemini app",
+    "Gemini for Google Workspace"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "The study guide says Agent Studio is for building and deploying production-ready AI applications at scale. It was formerly Vertex AI Studio. Google AI Studio is for quick prototyping."
+  },
+  {
+   "id": "g020",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "An agent should think, call a tool, observe the result, then continue. Which technique is that?",
+   "options": [
+    "Diffusion",
+    "Unsupervised clustering",
+    "ReAct prompting",
+    "Raising safety settings only"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "ReAct (reason and act) interleaves reasoning with tool use and observations. Diffusion is a generation method. Clustering is unsupervised ML. Safety settings filter content; they do not add a tool-use loop."
+  },
+  {
+   "id": "g021",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "A spreadsheet of order IDs, dates, and totals is an example of what?",
+   "options": [
+    "Unstructured data",
+    "A foundation model",
+    "Structured data",
+    "Multimodal model output"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Rows and columns with defined fields are structured data. Unstructured data includes free text, images, and audio. The spreadsheet is data, not a model."
+  },
+  {
+   "id": "g022",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Which description best matches Gemini Enterprise?",
+   "options": [
+    "Customer-facing chatbots for a contact center",
+    "A free browser tool for prototyping prompts",
+    "An AI assistant for writing and debugging cloud code",
+    "An offering for employees that brings together agents, enterprise search, and connections to company data"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Gemini Enterprise brings agents, search, and company data together for workplace use. Customer chatbots are the Customer Engagement Suite, free prototyping is Google AI Studio, and the cloud code assistant is Gemini for Google Cloud."
+  },
+  {
+   "id": "g023",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "A hospital chatbot might reveal a patient's name in an answer. Which responsible AI concern is this primarily?",
+   "options": [
+    "Privacy",
+    "Temperature",
+    "Context window size",
+    "TPU quota"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Exposing personal or sensitive information is a privacy issue. The exam guide also points to anonymization and pseudonymization as privacy techniques. Temperature, context window, and quota are technical settings, not the core ethical issue here."
+  },
+  {
+   "id": "g024",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Training data is missing many regions and uses inconsistent product names. Which data quality characteristics are at risk?",
+   "options": [
+    "Completeness and consistency",
+    "Cost and availability",
+    "File format and file size",
+    "Latency and uptime"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "The guides describe quality data as accurate, complete, consistent, and relevant. Missing regions hurt completeness and mixed product names hurt consistency."
+  },
+  {
+   "id": "g025",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "An agent must take an action in an external system, not just generate text. How do agents do that?",
+   "options": [
+    "By raising the temperature so output becomes more precise",
+    "By lengthening the context window until actions appear",
+    "By relying on safety settings to trigger actions",
+    "By using tools such as extensions, functions, data stores, and plugins"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "The exam guide says agents use tools to interact with the external environment, and it names extensions, functions, data stores, and plugins. Sampling or safety settings do not give the agent a way to call an external system."
+  },
+  {
+   "id": "g026",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "You show the model three example tickets and their priority labels, then a new ticket. Which prompting technique is this?",
+   "options": [
+    "Zero-shot prompting",
+    "Few-shot prompting",
+    "Training a new foundation model from scratch",
+    "Reinforcement learning on a robot"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Few-shot prompting includes several examples in the prompt. Zero-shot gives no examples. One-shot would give a single example. This is not model pre-training or robotics reinforcement learning."
+  },
+  {
+   "id": "g027",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Legal staff paste 80-page contracts into the prompt. When you choose a foundation model, which factor matters most in this case?",
+   "options": [
+    "Whether the model is a diffusion model",
+    "The model's context window",
+    "How many TPUs a different region has",
+    "Whether the contracts are stored as structured tables"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "The exam guide lists context window among the factors for choosing a foundation model. A long contract needs a window large enough to hold the input. Diffusion, TPU counts in another region, and table format are not the main issue in this scenario."
+  },
+  {
+   "id": "g028",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "You need to transcribe customer call recordings so an agent can analyze them. Which prebuilt API fits?",
+   "options": [
+    "Speech-to-Text API",
+    "Imagen",
+    "Veo",
+    "Cloud Armor"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "The exam guide lists Speech-to-Text among the prebuilt AI APIs agents can use as tools. Imagen and Veo generate images and video. Cloud Armor helps protect applications from attacks."
+  },
+  {
+   "id": "g029",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "You want more varied, creative marketing slogans from a text model. Which sampling change is most appropriate?",
+   "options": [
+    "Increase temperature",
+    "Set temperature as close to zero as possible",
+    "Shorten the output length",
+    "Raise the safety settings"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "In Google model settings, higher temperature increases randomness and can produce more diverse or creative text. Lower temperature is more deterministic. Turning off grounding or safety settings does not make the writing more creative, and disabling safety is not the right move."
+  },
+  {
+   "id": "g030",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "The exam guide's five layers of the gen AI landscape are which of these?",
+   "options": [
+    "Prompts, tokens, temperature, top-p, and safety settings",
+    "IAM, VPC, Cloud Armor, Security Command Center, and SAIF",
+    "Infrastructure, models, platforms, agents, and applications",
+    "Text, image, video, audio, and code"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Section 1.3 of the exam guide names five layers: infrastructure, models, platforms, agents, and applications. The other lists mix settings, security tools, or modalities, not those layers."
+  },
+  {
+   "id": "g031",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A person wants a Google chatbot for writing, summarizing, translating, and creating images, with Gems as custom assistants. Which offering is that?",
+   "options": [
+    "The Gemini app (Gemini Advanced adds extra features)",
+    "Gemini Enterprise",
+    "Gemini for Google Cloud",
+    "The Customer Engagement Suite"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "The study guide describes the Gemini app as Google's gen AI chatbot, with Gems as personalized assistants and Gemini Advanced adding extra features. Gemini Enterprise is for workplace agents and search, and the other two serve cloud work and customer service."
+  },
+  {
+   "id": "g032",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "Two groups of loan applicants with similar profiles get very different model outcomes. What should leadership examine?",
+   "options": [
+    "Only the brand colors in the app",
+    "Bias, fairness, and data quality",
+    "Only maximum output length",
+    "Only whether Veo was used"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "The exam guide's responsible AI topics include data quality, bias, and fairness, plus accountability and explainability. UI colors, output length, or a video model do not explain uneven outcomes for similar applicants."
+  },
+  {
+   "id": "g033",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "A team has trained a model and now wants the app to call it through an endpoint. Which machine learning lifecycle stage is this?",
+   "options": [
+    "Data ingestion",
+    "Data preparation",
+    "Model deployment",
+    "Prompt chaining"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "The exam guide's lifecycle stages are data ingestion, data preparation, model training, model deployment, and model management. Putting a trained model behind an endpoint is deployment. Prompt chaining is a prompting technique."
+  },
+  {
+   "id": "g034",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "The exam guide calls out which custom hardware as part of Google Cloud's AI-optimized infrastructure?",
+   "options": [
+    "Custom-designed CPUs built for laptops and phones",
+    "Custom-designed TPUs, alongside GPUs and data centers",
+    "Third-party storage appliances only",
+    "Browser-only compute with no hardware layer"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "The exam guide names the hypercomputer, Google's custom-designed TPUs, GPUs, data centers, and cloud computing as the AI-optimized infrastructure."
+  },
+  {
+   "id": "g035",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "Answers must stay tied to your company's first-party policy documents, not the open web. What should you do?",
+   "options": [
+    "Ground the model with first-party enterprise data, for example prebuilt RAG with Agent Search",
+    "Ground only with Google Search results from the open web",
+    "Fine-tune on public web text instead of grounding",
+    "Shorten the output length so answers stay brief"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "The exam guide distinguishes grounding with first-party enterprise data, third-party data, and world data. Internal policies call for first-party enterprise grounding, such as prebuilt RAG with Agent Search. Google Search grounds with world data. Higher temperature and Veo do not add your policy docs."
+  },
+  {
+   "id": "g036",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Google Cloud says it democratizes AI development. What does that mean in the exam guide?",
+   "options": [
+    "Only data scientists get access to AI development tools",
+    "Every model is released free for anyone to modify",
+    "Low-code and no-code tools, pre-trained models, and APIs help more people build with AI",
+    "Teams must pick one model provider for every project"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Section 2.1 says the platform democratizes AI development with low-code and no-code tools, pre-trained models, and APIs. It does not mean dropping security or forcing every team to train from scratch."
+  },
+  {
+   "id": "g037",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "Prompting and grounding are not enough. You need the model itself to keep your company's tone and special product terms. When is fine-tuning the better next step?",
+   "options": [
+    "When you only need today's inventory number from a database",
+    "When you just want one better paragraph and have not tried a clearer prompt",
+    "When the only gap is last week's internal policy text the model has never seen",
+    "When you need the model to learn a lasting style or domain behavior that prompting and grounding do not deliver"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Fine-tuning adapts the model itself. For a live fact in a database, use grounding, RAG, or tools. For one better paragraph, try prompt engineering first. For new internal documents the model has not seen, ground or use RAG first. Fine-tuning is for lasting behavior or domain style."
+  },
+  {
+   "id": "g038",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A retailer wants customers to search its help site and get relevant, ranked results and recommendations. Which offering fits?",
+   "options": [
+    "Gemini Notebook",
+    "Agent Assist",
+    "Agent Search on Agent Platform",
+    "Google AI Studio"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Section 2.3 names Agent Search as an external search offering for search and recommendation. Agent Assist supports live human agents, Gemini Notebook works over uploaded files, and Google AI Studio is a prototyping tool."
+  },
+  {
+   "id": "g039",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "Leadership asks how you will know the gen AI project is working. What should you do?",
+   "options": [
+    "Define metrics and methods to measure impact against business goals",
+    "Wait a full year of usage before choosing any metrics",
+    "Count the number of prompts employees write",
+    "Track how many people log in each day"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Section 4.1 includes identifying techniques to measure the impact of gen AI initiatives. Waiting, counting prompts, or watching hardware temperature is not a business impact plan."
+  },
+  {
+   "id": "g040",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "Which practice belongs in a responsible AI approach as described in the exam guide?",
+   "options": [
+    "Hiding how the system makes decisions so rivals cannot copy it, with no path for accountability",
+    "Building in transparency, accountability, and explainability, and checking privacy, bias, and fairness",
+    "Using only unlabeled public data, with no privacy review",
+    "Skipping human review because the model sounds confident"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Section 4.3 covers responsible AI and transparency, privacy, data quality, bias and fairness, and accountability and explainability. Opacity with no accountability, no privacy review, or skipping human oversight works against those principles."
+  },
+  {
+   "id": "g041",
+   "domain": "d1",
+   "difficulty": "easy",
+   "stem": "Which choice best describes deep learning?",
+   "options": [
+    "A type of database designed for unstructured text",
+    "A subset of machine learning that uses neural networks with many layers to find complex patterns",
+    "A technique that uses only small hand-written rule sets",
+    "A way of labeling data by hand before training"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Deep learning is a subset of machine learning built on multi-layer neural networks. AI is the broad field, machine learning sits inside it, and deep learning sits inside machine learning."
+  },
+  {
+   "id": "g042",
+   "domain": "d1",
+   "difficulty": "easy",
+   "stem": "What is the relationship between AI, machine learning, and generative AI?",
+   "options": [
+    "AI and machine learning are unrelated fields",
+    "Generative AI is the broad field, and machine learning is a part of it",
+    "Machine learning is a subfield of generative AI",
+    "Machine learning is a subfield of AI, and generative AI is an application of machine learning that creates new content"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "AI is the broad goal of machines doing tasks that need human intelligence. Machine learning learns from data. Generative AI is an application of machine learning focused on creating new content."
+  },
+  {
+   "id": "g043",
+   "domain": "d1",
+   "difficulty": "easy",
+   "stem": "Which task is natural language processing (NLP) mainly about?",
+   "options": [
+    "Managing the compute hardware used for training",
+    "Working with human language, such as understanding or generating text",
+    "Interpreting images and video to find objects",
+    "Predicting numeric values from spreadsheets"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "NLP is AI that works with human language. Large language models are a modern example."
+  },
+  {
+   "id": "g044",
+   "domain": "d1",
+   "difficulty": "easy",
+   "stem": "Which description fits a large language model (LLM)?",
+   "options": [
+    "A model built only to generate images from text",
+    "A type of foundation model designed to understand and generate human language",
+    "A model trained only on labeled tabular data",
+    "A database that indexes documents for keyword search"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "An LLM is a foundation model focused on language. It is still a foundation model, just specialised."
+  },
+  {
+   "id": "g045",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "A team wants to keep track of different versions of a deployed model. Which tool does the study guide name?",
+   "options": [
+    "Model Monitoring",
+    "Agent Platform Feature Store",
+    "Model Registry",
+    "Agent Platform Pipelines"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "The study guide lists Model Registry for versioning. Model Monitoring watches for drift, Feature Store manages data features, and Pipelines automate ML tasks."
+  },
+  {
+   "id": "g046",
+   "domain": "d1",
+   "difficulty": "easy",
+   "stem": "A company has thousands of customer photos that nobody has tagged. What kind of data is this?",
+   "options": [
+    "Structured data with fixed fields",
+    "Labeled data",
+    "Encrypted data",
+    "Unlabeled data"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Unlabeled data has no tags or answers attached. Labeled data has tags such as a name, type, or number."
+  },
+  {
+   "id": "g047",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "A team wants to find natural groupings among customers without any predefined categories. Which approach fits?",
+   "options": [
+    "Supervised learning",
+    "Reinforcement learning",
+    "Unsupervised learning",
+    "Prompt chaining"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Unsupervised learning uses unlabeled data to find groupings and patterns. Supervised learning needs labels. Reinforcement learning learns from rewards and penalties."
+  },
+  {
+   "id": "g048",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "A system learns to play a strategy game by getting points for good moves and losing points for bad ones. Which approach is this?",
+   "options": [
+    "Reinforcement learning",
+    "Supervised learning",
+    "Unsupervised learning",
+    "Zero-shot prompting"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Reinforcement learning learns through interaction and feedback to maximise rewards and minimise penalties."
+  },
+  {
+   "id": "g049",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Which is the best example of structured data?",
+   "options": [
+    "A folder of voice memos",
+    "A set of scanned handwritten notes",
+    "Rows in a relational database table of orders",
+    "A collection of video clips"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Structured data is organised and easy to search, often in relational databases. Audio, scans, and video are unstructured."
+  },
+  {
+   "id": "g050",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "A team lists these data qualities: accurate, complete, consistent, and relevant. What do they describe?",
+   "options": [
+    "Network latency",
+    "Model temperature",
+    "Data quality",
+    "Prompt length"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Quality data is accurate, complete, consistent, and relevant. Poor quality data limits what any model can do."
+  },
+  {
+   "id": "g051",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "What does accessible data mean for model training?",
+   "options": [
+    "The data is free of any personal information",
+    "The data has been labeled by human reviewers",
+    "The data is stored in a single location",
+    "The data is readily available, usable, and in the proper format"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Accessible data can actually be reached and used by the team. Format, availability, and cost all affect that."
+  },
+  {
+   "id": "g052",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Which is the correct order of the ML lifecycle stages in the exam guide?",
+   "options": [
+    "Data ingestion, data preparation, model training, model deployment, model management",
+    "Data preparation, data ingestion, model deployment, model training, model management",
+    "Model management, data ingestion, data preparation, model training, model deployment",
+    "Model training, data ingestion, data preparation, model management, model deployment"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "The exam guide lists five stages: data ingestion, data preparation, model training, model deployment, and model management. The study guide groups the first two together."
+  },
+  {
+   "id": "g053",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "In the five-layer gen AI landscape, which layer provides APIs, data management, and model deployment tools that bridge models and agents?",
+   "options": [
+    "Infrastructure",
+    "Platform",
+    "Model",
+    "Application"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "The platform layer offers APIs and tooling and simplifies infrastructure management. Infrastructure is hardware such as servers, GPUs, and TPUs."
+  },
+  {
+   "id": "g054",
+   "domain": "d1",
+   "difficulty": "easy",
+   "stem": "In the five-layer gen AI landscape, which layer is the user-facing part?",
+   "options": [
+    "Applications",
+    "Infrastructure",
+    "Platforms",
+    "Models"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Gen-AI-powered applications let users interact with AI. The other layers sit beneath them."
+  },
+  {
+   "id": "g055",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "In the gen AI landscape, which layer includes servers, GPUs, and TPUs?",
+   "options": [
+    "Platforms",
+    "Agents",
+    "Applications",
+    "Infrastructure"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Infrastructure provides core computing resources, both hardware and the software to train, store, and run models."
+  },
+  {
+   "id": "g056",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Which Google model family is described as supporting multimodal understanding, conversational AI, and content creation?",
+   "options": [
+    "Veo",
+    "Gemma",
+    "Gemini",
+    "Imagen"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Gemini is the multimodal family. Gemma is the open, customizable family. Imagen makes images and Veo makes video."
+  },
+  {
+   "id": "g057",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "A team wants to be alerted when a deployed model's accuracy drifts over time. Which tool does the study guide name?",
+   "options": [
+    "Model Registry",
+    "Model Monitoring",
+    "Model Garden",
+    "Agent Platform Feature Store"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Model Monitoring watches for changes in a model's accuracy over time. Model Registry tracks versions, Model Garden stores and organizes models, and Feature Store manages data features."
+  },
+  {
+   "id": "g058",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "A team needs a model that stays available under heavy load, with uptime guarantees and disaster recovery. Which model selection factor is this?",
+   "options": [
+    "Fine-tuning",
+    "Context window",
+    "Modality",
+    "Availability and reliability"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "The study guide lists availability and reliability as a selection factor, including uptime guarantees, redundancy, and disaster recovery. Modality is input and output types, and context window is how much text the model can consider."
+  },
+  {
+   "id": "g059",
+   "domain": "d1",
+   "difficulty": "hard",
+   "stem": "In the five-layer gen AI landscape, which layer is software that works toward a goal using inputs and tools?",
+   "options": [
+    "Agents",
+    "Applications",
+    "Platforms",
+    "Models"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "The agents layer is software that works toward a goal using inputs and tools. Platforms offer APIs and tooling, models are the trained algorithms, and applications are the user-facing layer."
+  },
+  {
+   "id": "g060",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "When choosing a foundation model, which factor is about matching the input and output types such as text, images, audio, or video?",
+   "options": [
+    "Temperature",
+    "Modality",
+    "Versioning",
+    "Latency"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Modality is the type of data a model takes in and produces. Pick a model whose modality fits the application."
+  },
+  {
+   "id": "g061",
+   "domain": "d1",
+   "difficulty": "hard",
+   "stem": "A team wants to use very long documents in prompts. What trade-off comes with a larger context window?",
+   "options": [
+    "It can help coherent, relevant answers but can increase computing cost",
+    "It always lowers cost because fewer prompts are needed",
+    "It removes the need for prompt engineering",
+    "It lets the model learn permanently from each prompt"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "A bigger context window lets the model use more input, but the study guide notes you balance that against higher computational cost."
+  },
+  {
+   "id": "g062",
+   "domain": "d1",
+   "difficulty": "easy",
+   "stem": "A manager says generative AI can create, summarize, discover, and automate. Which example is discovery?",
+   "options": [
+    "Writing a new marketing image",
+    "Finding the right information at the right time",
+    "Condensing a long report into a short summary",
+    "Running a manual approval step automatically"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "The four gen AI capabilities are create (new content), summarize (condense), discover (find information), and automate (manual tasks)."
+  },
+  {
+   "id": "g063",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "What is the difference between prompt engineering and fine-tuning?",
+   "options": [
+    "They are the same thing",
+    "Prompt engineering only works for images",
+    "Prompt engineering shapes the input instructions, while fine-tuning further trains the model on your examples",
+    "Prompt engineering retrains the whole model, while fine-tuning only changes the prompt"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Prompt engineering is crafting effective inputs. Fine-tuning changes the model itself with extra training data."
+  },
+  {
+   "id": "g064",
+   "domain": "d2",
+   "difficulty": "easy",
+   "stem": "What does it mean that Google describes itself as AI-first, in terms of the exam guide?",
+   "options": [
+    "Google offers AI only through a single standalone app",
+    "Customers must build every model themselves",
+    "AI features are limited to Google research labs",
+    "Gen AI tools are integrated across Google products and services, with a commitment to ongoing innovation"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "The guide ties AI-first to gen AI integrated across the ecosystem and future innovation."
+  },
+  {
+   "id": "g065",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Which phrase from the exam guide describes Google Cloud AI platform being responsible, secure, private, reliable, and scalable?",
+   "options": [
+    "Open source only",
+    "Enterprise-ready",
+    "Consumer grade",
+    "Experimental"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Enterprise-ready AI means it is built for business use with those characteristics."
+  },
+  {
+   "id": "g066",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A team wants answers grounded in current world knowledge from the open web. Which offering fits?",
+   "options": [
+    "Agent Search over internal documents",
+    "Model Registry",
+    "Cloud Storage",
+    "Grounding with Google Search"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Grounding with Google Search connects output to world data from the open web. Agent Search over internal documents is first-party grounding."
+  },
+  {
+   "id": "g067",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "What does the exam guide mean by the benefits of Google Cloud open approach?",
+   "options": [
+    "Flexibility and choice in AI solutions, including open and third-party models",
+    "Customers must publish all of their code",
+    "Customers can use only Google-built models for any task",
+    "Customers give up control of their data to use it"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "An open approach gives customers choice, for example Model Garden offers Google, third-party, and open models."
+  },
+  {
+   "id": "g068",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "An agent needs access to information such as files and databases. Which kind of agent tool provides that?",
+   "options": [
+    "Data stores",
+    "Extensions",
+    "Plugins",
+    "Functions"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "The study guide lists data stores as the tooling that gives an agent access to information. Extensions connect to external services through APIs, functions define specific actions, and plugins add skills and integrations."
+  },
+  {
+   "id": "g069",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Which statement describes the Gemini app?",
+   "options": [
+    "A tool for building and tuning custom models on Agent Platform",
+    "A Google service for managing cloud security posture",
+    "A contact center product for customer service teams",
+    "Google generative AI chatbot that helps with tasks such as writing, summarizing, translating, and creating images"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "The Gemini app is the chatbot for personal productivity. Gemini Advanced adds extra features and enterprise-grade protections for companies."
+  },
+  {
+   "id": "g070",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "What is Gemini Notebook described as in the official study guide?",
+   "options": [
+    "A tool for building customer-facing chatbots",
+    "A research assistant that lets you upload files, then summarizes and answers questions while staying grounded in your sources",
+    "A model family for generating video from text",
+    "A service for managing data features for ML models"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Gemini Notebook grounds its answers in the documents you upload. Older materials may call it NotebookLM."
+  },
+  {
+   "id": "g071",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A developer wants to reach the Gemini API from a managed serverless platform. Which Google Cloud option does the study guide name?",
+   "options": [
+    "Security Command Center",
+    "Document AI",
+    "Cloud Run",
+    "Model Registry"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "The study guide says you can reach the Gemini API through developer tools like Cloud Run and Cloud Run functions, or low-code tools like Apps Script and AppSheet."
+  },
+  {
+   "id": "g072",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A cloud engineer wants an AI assistant to help write and debug code and analyze data in BigQuery. Which offering is built for that?",
+   "options": [
+    "Veo",
+    "Google Workspace with Gemini",
+    "Gemini for Google Cloud",
+    "Gemini Notebook"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Gemini for Google Cloud is the AI assistant for Google Cloud work such as code, cloud apps, BigQuery analysis, and security posture."
+  },
+  {
+   "id": "g073",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "An organization wants company-wide agents and enterprise search that understand its internal data, for employees. Which offering fits?",
+   "options": [
+    "Agent Assist",
+    "Gemini for Google Workspace",
+    "Gemini Enterprise",
+    "Google AI Studio"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "The study guide says Gemini Enterprise integrates customized search and conversation agents that understand data from internal sources. Agent Assist supports live contact center agents, and Workspace with Gemini adds AI to Gmail, Docs, and similar apps."
+  },
+  {
+   "id": "g074",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Which product provides search and recommendation solutions for a business on Google Cloud?",
+   "options": [
+    "Agent Search",
+    "Text-to-Speech API",
+    "Veo",
+    "Cloud Armor"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Agent Search (formerly Vertex AI Search) provides search and recommendation solutions. It also supports prebuilt RAG."
+  },
+  {
+   "id": "g075",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A company wants chatbots that talk with customers across its contact center. Which Customer Engagement Suite element fits?",
+   "options": [
+    "Model Builder",
+    "Conversational Agents",
+    "Security Command Center",
+    "Natural Language API"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "The exam guide lists Conversational Agents, Agent Assist, Conversational Insights, and Contact Center as a Service as part of the Customer Engagement Suite."
+  },
+  {
+   "id": "g076",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Which Customer Engagement Suite product helps managers gain insights from all communications with customers?",
+   "options": [
+    "Agent Assist",
+    "Conversational Insights",
+    "Cloud Storage",
+    "Veo"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Conversational Insights analyzes customer communications. Agent Assist supports live human agents."
+  },
+  {
+   "id": "g077",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "What is Contact Center as a Service (CCaaS) in the Google Cloud context?",
+   "options": [
+    "A service that tags objects and text in images",
+    "An enterprise-grade, cloud-native contact center solution that customer experience tools can be built on",
+    "A tool that suggests replies to live human agents",
+    "A model family for generating images from text"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "CCaaS is a cloud-native contact center. Customer experience gen AI tools can be built on top of it."
+  },
+  {
+   "id": "g078",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A developer team wants to build and tune its own retrieval pipeline rather than use a ready-made one. Which Agent Platform option fits?",
+   "options": [
+    "RAG APIs",
+    "Gemini for Google Workspace",
+    "Google AI Studio",
+    "Prebuilt RAG with Agent Search"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "RAG APIs let you build your own RAG. Agent Search supports prebuilt RAG when you want less effort."
+  },
+  {
+   "id": "g079",
+   "domain": "d2",
+   "difficulty": "hard",
+   "stem": "A team with little ML experience wants to create and train a custom model with minimal technical effort. Which Agent Platform option fits?",
+   "options": [
+    "Cloud Armor",
+    "Google Search",
+    "Gemini Nano",
+    "Agent Platform AutoML"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "AutoML helps create and train models with minimal technical knowledge. Fully custom training uses an ML framework through Model Builder."
+  },
+  {
+   "id": "g080",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "What are the two Google Cloud RAG offerings named in the exam guide?",
+   "options": [
+    "Prebuilt RAG with Agent Search, and RAG APIs",
+    "Speech-to-Text and Text-to-Speech",
+    "Veo and Imagen",
+    "Cloud Armor and IAM"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "The guide names prebuilt RAG with Agent Search and RAG APIs as the RAG offerings."
+  },
+  {
+   "id": "g081",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "In agent tooling, which item connects an agent to external services through APIs?",
+   "options": [
+    "Model weights",
+    "Data stores",
+    "Temperature settings",
+    "Extensions"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Extensions connect to external services via APIs. Functions define actions. Data stores provide access to information. Plugins add skills and integrations."
+  },
+  {
+   "id": "g082",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "In agent tooling, what do data stores provide?",
+   "options": [
+    "A hardware accelerator",
+    "Access to information the agent can use",
+    "A way to render video",
+    "A security audit"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Data stores give agents access to information. They are one of the tool types, along with extensions, functions, and plugins."
+  },
+  {
+   "id": "g083",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Which capabilities does the exam guide give as examples for Gemini Enterprise?",
+   "options": [
+    "IAM, Security Command Center, and workload monitoring",
+    "Gems, Gmail drafts, and Docs summaries",
+    "Gemini Notebook API, multimodal search, and custom agent capabilities",
+    "Imagen, Veo, and Gemma"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Section 2.2 gives Gemini Notebook API, multimodal search, and custom agent capabilities as examples for Gemini Enterprise. Gems belong to the Gemini app, and the other options are models or security tools."
+  },
+  {
+   "id": "g084",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Which pre-built API extracts data from varied document formats and automates document processing?",
+   "options": [
+    "Document AI API",
+    "Cloud Video Intelligence API",
+    "Text-to-Speech API",
+    "Natural Language API"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Document AI extracts data from varied document formats and automates document processing."
+  },
+  {
+   "id": "g085",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A business wants to tag images by detected objects and text and support content moderation. Which API fits?",
+   "options": [
+    "Speech-to-Text API",
+    "Natural Language API",
+    "Translation API",
+    "Cloud Vision API"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Cloud Vision analyzes image content, tags objects and text, and supports use cases such as content moderation and visual search."
+  },
+  {
+   "id": "g086",
+   "domain": "d2",
+   "difficulty": "hard",
+   "stem": "Which API helps understand the sentiment of text, classify content, and extract entities?",
+   "options": [
+    "Cloud Video Intelligence API",
+    "Text-to-Speech API",
+    "Document Translation API",
+    "Natural Language API"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "The Natural Language API derives insights from unstructured text, including sentiment, classification, and entity extraction."
+  },
+  {
+   "id": "g087",
+   "domain": "d2",
+   "difficulty": "hard",
+   "stem": "A company wants to translate formatted documents while keeping the original layout. Which API fits?",
+   "options": [
+    "Text-to-Speech API",
+    "Natural Language API",
+    "Document Translation API",
+    "Cloud Vision API"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Document Translation keeps formatting. The general Translation API handles text, documents, websites, audio, and video."
+  },
+  {
+   "id": "g088",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Which statement correctly contrasts Google AI Studio and Agent Studio?",
+   "options": [
+    "Google AI Studio is free and for quick prototyping, while Agent Studio is for building and deploying production-ready AI applications at scale",
+    "Google AI Studio only works with image models",
+    "Google AI Studio is for production at scale, while Agent Studio is a free prototyping tool",
+    "Both tools are the same product under different names"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "The study guide says Google AI Studio is available free of charge for quick prototyping, while Agent Studio is for production-ready applications at scale."
+  },
+  {
+   "id": "g089",
+   "domain": "d2",
+   "difficulty": "hard",
+   "stem": "Which type of agent is built with predefined paths and actions?",
+   "options": [
+    "Reinforcement",
+    "Hybrid",
+    "Deterministic",
+    "Generative"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Deterministic agents follow set paths. Generative agents use LLMs defined in natural language. Hybrid agents combine both."
+  },
+  {
+   "id": "g090",
+   "domain": "d2",
+   "difficulty": "hard",
+   "stem": "What are the three components of a gen AI agent in the study guide?",
+   "options": [
+    "Prompt, bucket, and firewall",
+    "Temperature, top-p, and output length",
+    "Reasoning loop, tools, and a model",
+    "Storage, network, and a printer"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "The agent has a reasoning loop (observe, interpret, reason, act), tools to interact with its environment, and a model as the brain."
+  },
+  {
+   "id": "g091",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Which Google model is a compact model built to run efficiently on devices?",
+   "options": [
+    "Veo",
+    "Gemini Nano",
+    "Document AI",
+    "Imagen"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Gemini Nano is Google's compact model designed for on-device use. Imagen makes images, Veo makes video, and Document AI processes documents."
+  },
+  {
+   "id": "g092",
+   "domain": "d3",
+   "difficulty": "easy",
+   "stem": "A prompt asks the model to complete a task and gives no examples. Which technique is this?",
+   "options": [
+    "Few-shot prompting",
+    "Prompt tuning",
+    "Zero-shot prompting",
+    "One-shot prompting"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Zero-shot gives no examples, one-shot gives one example, and few-shot gives several."
+  },
+  {
+   "id": "g093",
+   "domain": "d3",
+   "difficulty": "easy",
+   "stem": "A prompt includes exactly one worked example before the real task. Which technique is this?",
+   "options": [
+    "Zero-shot prompting",
+    "ReAct",
+    "One-shot prompting",
+    "Few-shot prompting"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "One-shot gives one example for the model to learn from."
+  },
+  {
+   "id": "g094",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "A team starts every prompt with \"You are an experienced financial analyst\" to shape tone and focus. Which technique is this?",
+   "options": [
+    "Prompt chaining",
+    "Metaprompting",
+    "Role prompting",
+    "Zero-shot prompting"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Role prompting assigns a persona to influence style, tone, and focus."
+  },
+  {
+   "id": "g095",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "The output of one prompt is used as the input for the next prompt in a linked sequence. Which technique is this?",
+   "options": [
+    "Metaprompting",
+    "Few-shot prompting",
+    "Role prompting",
+    "Prompt chaining"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Prompt chaining links prompts so earlier output and context carry into the next step. The study guide describes it as continuing a conversation to maintain context."
+  },
+  {
+   "id": "g096",
+   "domain": "d3",
+   "difficulty": "hard",
+   "stem": "Using one prompt to generate, modify, or interpret other prompts is called what?",
+   "options": [
+    "Role prompting",
+    "Few-shot prompting",
+    "Prompt chaining",
+    "Metaprompting"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Metaprompting uses prompting to guide the model to create or improve other prompts."
+  },
+  {
+   "id": "g097",
+   "domain": "d3",
+   "difficulty": "hard",
+   "stem": "Why does prompt engineering matter when working with large language models?",
+   "options": [
+    "It replaces the need for good-quality data",
+    "Careful wording and structure can steer the model toward better, more relevant results without retraining it",
+    "It guarantees the model will never hallucinate",
+    "It permanently updates the model weights for your company"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Prompt engineering is the art and science of creating prompts. Better prompts give better results, but they do not retrain the model or remove its limits."
+  },
+  {
+   "id": "g098",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "In the RAG flow, which step adds the retrieved information to the prompt?",
+   "options": [
+    "Retrieval",
+    "Iteration",
+    "Generation",
+    "Augmentation"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Retrieval finds relevant information, augmentation adds it to the prompt, and generation produces the response."
+  },
+  {
+   "id": "g099",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "A bank grounds a model in licensed market data bought from an outside provider. What type of grounding data is that?",
+   "options": [
+    "Third-party data",
+    "Unlabeled data",
+    "First-party enterprise data",
+    "World data"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "The guide separates first-party enterprise data, third-party data, and world data. Licensed data from an outside provider is third-party."
+  },
+  {
+   "id": "g100",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "An assistant needs current public facts, such as recent news. Which Google Cloud grounding offering fits?",
+   "options": [
+    "Prebuilt RAG over private documents only",
+    "Model Registry",
+    "Grounding with Google Search",
+    "Agent Platform Pipelines"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Grounding with Google Search brings in current world information. The other grounding offerings are prebuilt RAG with Agent Search and RAG APIs."
+  },
+  {
+   "id": "g101",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "A model's quality depends heavily on what it learned from, and biased or incomplete data lowers its output quality. Which limitation is this?",
+   "options": [
+    "Knowledge cutoff",
+    "Edge cases",
+    "Hallucinations",
+    "Data dependency"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Data dependency means performance relies heavily on the data. Biased or incomplete data will affect outputs."
+  },
+  {
+   "id": "g102",
+   "domain": "d3",
+   "difficulty": "hard",
+   "stem": "What does top-p (nucleus sampling) control?",
+   "options": [
+    "The maximum length of the answer",
+    "The cumulative probability of the most likely tokens considered when generating text, another way to control randomness",
+    "The number of tokens the model can read as input",
+    "The data region where the model runs"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Top-p limits choices to the smallest set of likely tokens whose probabilities add up to p. Output length is a separate setting."
+  },
+  {
+   "id": "g103",
+   "domain": "d3",
+   "difficulty": "easy",
+   "stem": "Which sampling setting determines the maximum length of generated text?",
+   "options": [
+    "Top-p",
+    "Temperature",
+    "Output length",
+    "Safety settings"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Output length caps how long the answer can be."
+  },
+  {
+   "id": "g104",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "Which setting lets you filter out potentially harmful or inappropriate content from model output?",
+   "options": [
+    "Temperature",
+    "Token count",
+    "Safety settings",
+    "Context window"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Safety settings filter harmful content. Temperature and top-p affect randomness."
+  },
+  {
+   "id": "g105",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "In which setting is human in the loop (HITL) especially important, according to the study guide?",
+   "options": [
+    "Spell-checking short messages",
+    "Sensitive applications such as healthcare and finance",
+    "Low-risk image formatting tasks",
+    "Casual brainstorming where nothing is at stake"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "HITL adds human oversight where accuracy matters and mistakes carry high risk."
+  },
+  {
+   "id": "g106",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "A team wants to keep a deployed model performing well. Which is a Google-recommended continuous monitoring practice?",
+   "options": [
+    "Delete old logs to save storage",
+    "Track key performance indicators and monitor for drift, with versioning and updates",
+    "Leave the model unchanged after launch to keep results stable",
+    "Turn off updates and patches"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "The guide lists KPIs, performance tracking, drift monitoring, versioning, automatic model upgrades, and security patches."
+  },
+  {
+   "id": "g107",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "A model performs poorly on a rare, unusual input even though its training data is good overall. Which limitation is this?",
+   "options": [
+    "Fairness",
+    "Edge cases",
+    "Data dependency",
+    "Knowledge cutoff"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Edge cases are rare and atypical scenarios that can expose a model's weaknesses. A knowledge cutoff is about missing recent events, and data dependency is about weak or biased training data."
+  },
+  {
+   "id": "g108",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "Before starting a gen AI project, a team asks \"How many users will there be?\" Which factor is that?",
+   "options": [
+    "Connectivity",
+    "Latency",
+    "Customization",
+    "Scale"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "The needs list includes secure AI, scale, customization, user interaction, privacy, latency, and connectivity."
+  },
+  {
+   "id": "g109",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "A team asks \"How sensitive is the data?\" Which factor is that?",
+   "options": [
+    "Time",
+    "Privacy",
+    "Money",
+    "Scale"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Privacy asks how sensitive the data is and drives security and compliance choices."
+  },
+  {
+   "id": "g110",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "Which items does the study guide list as resources to consider before a gen AI project?",
+   "options": [
+    "People, money, and time",
+    "Latency, connectivity, and scale",
+    "Scale, customization, and privacy",
+    "Modality, context window, and performance"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Resources are people (AI expertise), money (budget), and time (project timelines). Scale, latency, and connectivity are needs."
+  },
+  {
+   "id": "g111",
+   "domain": "d4",
+   "difficulty": "hard",
+   "stem": "A team worries its app may run where internet access is poor. Which factor is that?",
+   "options": [
+    "Customization",
+    "Connectivity",
+    "Privacy",
+    "Time"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Connectivity asks what connectivity the solution will have, which can push toward edge options."
+  },
+  {
+   "id": "g112",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "What is a top-down approach to gen AI strategy?",
+   "options": [
+    "Leadership setting the vision and strategy",
+    "Employees finding practical applications and giving feedback",
+    "Waiting for competitors to set the direction",
+    "Vendors deciding the strategy for the company"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "A strong strategy combines top-down vision with a bottom-up approach where employees identify practical applications and give feedback."
+  },
+  {
+   "id": "g113",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "Which is a sound strategic focus from the study guide?",
+   "options": [
+    "Launch as many unrelated pilots as possible to see what sticks",
+    "Chase every new feature without a business goal",
+    "Prioritize focused gen AI implementations with clear business value",
+    "Ban experimentation so teams stay focused"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "The guide stresses strategic focus, exploration, responsible AI, resourcing, impact measurement, and continuous improvement."
+  },
+  {
+   "id": "g114",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "Google Cloud's secure-by-design infrastructure helps support security at which scope?",
+   "options": [
+    "Only during data collection",
+    "Only after an incident",
+    "Across the AI and ML lifecycle",
+    "Only at deployment"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "The study guide says secure-by-design infrastructure helps support security across the AI and ML lifecycle, with tools such as IAM, Security Command Center, and workload monitoring."
+  },
+  {
+   "id": "g115",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "Which Google Cloud service controls who can access which resources?",
+   "options": [
+    "Identity and Access Management (IAM)",
+    "Security Command Center",
+    "Agent Platform Pipelines",
+    "Model Registry"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "IAM controls who can access which resources. Security Command Center gives security posture visibility, and the other options are ML tools."
+  },
+  {
+   "id": "g116",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "Which is a privacy technique the exam guide mentions for reducing risk in data?",
+   "options": [
+    "Data anonymization and pseudonymization",
+    "Fine-tuning on the full customer dataset",
+    "Using a longer context window",
+    "Raising the top-p value"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Anonymization removes identifying details and pseudonymization replaces them. Both reduce privacy risk."
+  },
+  {
+   "id": "g117",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "Why do accountability and explainability matter in AI systems?",
+   "options": [
+    "So prompts can be written in fewer words",
+    "So training data takes up less storage space",
+    "So people can understand and take ownership of system behavior",
+    "So models can respond faster to prompts"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Explainability helps people understand outputs and accountability makes someone responsible for them."
+  },
+  {
+   "id": "g118",
+   "domain": "d4",
+   "difficulty": "hard",
+   "stem": "According to the study guide, when should responsible AI be considered?",
+   "options": [
+    "Throughout the AI lifecycle, from data preparation and training to deployment and monitoring",
+    "Only when regulators ask for it",
+    "Only during data collection",
+    "Only after launch, once users report problems"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Responsible AI is a lifecycle concern, not a one-time check at the end."
+  },
+  {
+   "id": "g119",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "A company is planning its gen AI strategy. Which sequence matches the study guide?",
+   "options": [
+    "Establish a clear vision, prioritize use cases, invest in capabilities, manage change, measure value, and champion responsible AI",
+    "Buy tools first, train staff next, pick use cases third, then write the vision",
+    "Measure value first, then prioritize use cases, then set the vision and invest",
+    "Invest in capabilities, skip change management, and measure value last"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "The study guide says to establish a clear vision, prioritize use cases, invest in capabilities, manage change, measure value, and champion responsible AI."
+  },
+  {
+   "id": "g120",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "A bank uses gen AI to draft customer replies. Leadership wants customers to be told when AI was used and how outputs are checked. Which responsible AI idea is this?",
+   "options": [
+    "Transparency",
+    "Customization",
+    "Edge case handling",
+    "Fairness"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "The exam guide covers the importance of responsible AI and transparency. Being open about when and how AI is used builds trust. Fairness is about equitable outcomes, which is a different concern."
+  },
+  {
+   "id": "g121",
+   "domain": "d4",
+   "difficulty": "hard",
+   "stem": "A team replaces customer names with random codes but keeps a separate, protected key that can link the codes back to people. Which privacy technique is this?",
+   "options": [
+    "Output length limiting",
+    "Anonymization",
+    "Fine-tuning",
+    "Pseudonymization"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Pseudonymization swaps identifiers for codes, and a separate key can re-link them. That lowers risk but the data can still be tied to people. Anonymization removes the link for good."
+  },
+  {
+   "id": "g122",
+   "domain": "d4",
+   "difficulty": "hard",
+   "stem": "A team strips identifiers from a dataset so that nobody, including the team, can tie a record back to a person. Which privacy technique is this?",
+   "options": [
+    "Pseudonymization",
+    "Retrieval-augmented generation",
+    "Encryption with a stored key",
+    "Anonymization"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Anonymization removes identifying information so individuals cannot be identified. Pseudonymization keeps a way to re-link. Encryption protects data but the key can reverse it."
+  },
+  {
+   "id": "g123",
+   "domain": "d4",
+   "difficulty": "medium",
+   "stem": "Employees paste customer records into a public chatbot to save time. Which risk does the exam guide point to?",
+   "options": [
+    "Privacy risk, because sensitive data may be exposed",
+    "Edge cases",
+    "Knowledge cutoff",
+    "Context window overflow"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "The exam guide asks you to describe privacy considerations such as privacy risks. Sending customer data to an outside tool without controls can expose it. The other options are model limitations, not data exposure."
+  }
+ ],
+ "disclaimer": "Notes and questions are original study material written from Google official exam guide and study guide. Product names are changing (Vertex AI is now Agent Platform), so check Google docs if anything looks different."
+}

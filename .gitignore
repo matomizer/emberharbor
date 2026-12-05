@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+secrets
+secrets/
+.surge-pw
+# Parser output can include private cost fields; do not commit it
+projects/museum-inventory/out/

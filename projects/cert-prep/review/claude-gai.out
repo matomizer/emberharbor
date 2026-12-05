@@ -1,0 +1,156 @@
+I've finished reading both guides and all 119 questions. I checked for dashes and spot-checked claims against the study guide, and the review is below.
+
+# Review: gai-review-input.md
+
+**Method and limits.** I searched the file for em and en dash characters by byte and found 0, so check (6) passes. I spot-checked claims with grep on `sources/google-study-guide.txt`. I did not verify every claim against Google's live docs, and anything attributed to "official docs" that isn't in the two source files is marked "unverified".
+
+## 1. Cross-cutting problems
+
+- **Trivial distractors are the biggest weakness.** Most items have 2 or 3 options that can be dropped without domain knowledge. Examples are Cloud Armor, Veo, Imagen and "Wait until year two". Others are absurd ("Only printers", "Delete all logs", "Disable all patches", "only shorten the brand name"). Affected ids include g002, g004, g007, g010, g011, g013, g014, g016, g020, g023, g025, g026, g027, g028, g029, g032, g034, g036, g039, g040, g046, g050, g051, g061, g064, g065, g066, g068, g092 to g119 (most items in that range).
+- **The correct option is often the longest.** This is true of g008, g022, g034, g037, g040, g042, g045, g079, g091 and g102. A test-wise candidate can pick the longest option without knowing the content.
+- **Many near-duplicates inflate the count.** Each of these pairs tests the same fact with the same distractor logic:
+  - g009 and g057 (Imagen)
+  - g012 and g058 (Veo)
+  - g015 and g059 (Gemma)
+  - g002 and g071 (Workspace)
+  - g004 and g078 (Model Garden)
+  - g008 and g114 (SAIF)
+  - g017 and g097 (chain-of-thought)
+  - g028 and g083 (Speech-to-Text)
+  - g029 and g101 (temperature)
+  - g034 and g066 (TPUs)
+  - g035 and g099 (first-party grounding)
+  - g036 and g068 (democratizing AI)
+  - g039 and g119 (measuring impact)
+  - g006 and g045 (foundation model)
+  
+  Merge each pair into one item and spend the freed slots on the coverage gaps in section 3.
+- **Difficulty tags are unreliable.** g061, g079, g089, g111 and g086 are tagged "hard" but are recall items. g040 and g041 to g044 look easy but are tagged or mixed oddly. Retag or drop the tags.
+- **"Which does the exam guide name" stems test the guide's wording, not understanding.** This affects g009, g014, g030, g034, g038, g066 and g080. The real exam uses scenarios, so rewrite them as scenarios.
+- **Overlap between products is under-handled.** Agent Search, Gemini Enterprise, Conversational Agents and Gemini app/Enterprise overlap in real scenarios, and only some items are written to separate them (see g031, g038 and g073 below).
+
+## 2. Item-level issues
+
+**Wrong, defensible-alternative, or ambiguous**
+- **g038**
+  - The correct answer C bundles two products ("Agent Search ..., and Google Search"), and the stem asks for one offering.
+  - "Conversational, grounded answers for customers" also fits Conversational Agents (Customer Engagement Suite).
+  - Fix: stem "customers search the help site and get relevant ranked results and recommendations", with answer "Agent Search". Add a separate Google Search item.
+- **g073 and g074**
+  - g073 ("customised search and conversation agents that understand internal data, for internal sites or dashboards") describes Agent Search almost as well as Gemini Enterprise. g074 then asks for Agent Search.
+  - Fix: g073 should name the employee-wide agent and assistant need, and include Agent Search as a distractor.
+- **g031**
+  - "Employees should use a chat app with custom Gems" could be Gemini Enterprise (employees, company data). The key hinges on "Gems".
+  - Fix: give a consumer or individual productivity stem, or add a Gemini Enterprise distractor with a clear differentiator.
+- **g016 and g019**
+  - These are inconsistent with g088 and g8. g016 says Agent Studio is "the enterprise workspace for designing and managing agents", and g019 says it is a "low-code canvas for designing, prototyping, and managing agent reasoning loops".
+  - The study guide only supports "building and deploying production-ready applications at scale" (g088).
+  - The g019 claims are unverified, and "Google Search only" and "Imagen" are trivial distractors.
+  - Fix: align both to the study-guide wording. Make g016 contrast Google AI Studio (free, quick prototype) with Agent Studio (production). Also remove "fast path for developers and learners" from the g016 explanation, which is unverified.
+- **g011**
+  - "What does Google recommend first" has no support. The guide lists grounding, RAG, prompt engineering, fine-tuning and HITL with no ordering.
+  - Option C is nonsense.
+  - The g10 note "Prompt engineering first" repeats the same unsupported ordering.
+  - Fix: drop "first" and say "Which is a Google-recommended practice?". Replace the distractors with plausible ones (more fine-tuning, a bigger context window, a lower top-p).
+- **g095**
+  - The stem describes conversation continuity (chat history, context carry-over), which could also be read as context window or memory.
+  - The explanation says "The exam guide also treats it as breaking work into linked prompts". The exam guide gives no definition, so that is a fabricated attribution.
+  - Fix: use "the output of one prompt becomes input to the next" and remove the exam-guide claim.
+- **g098 and g12**
+  - g098 says "three-step RAG flow", but the g12 note has four steps (Retrieval, Augmentation, Generation, Iteration optional).
+  - Fix: pick one framing and make g098, f34 and the d3 cheat sheet match.
+- **g103, g101 and g12**
+  - Token count is defined as "chunks of text", yet g101 option C treats it as a tunable setting. g103 asks for "maximum length" and omits token count from its options.
+  - Fix: define token count as a unit and a limit (max output tokens) in the g12 note. Don't use it as a distractor until it is defined.
+- **g107**
+  - "A rare scenario it saw little of in training" is also defensible as data dependency.
+  - "Over-grounding" is an invented term and is a trivial distractor.
+  - Fix: use the stem "unusual input the model handles poorly even though the data is good", and replace the invented option with data dependency vs bias.
+- **g080**
+  - 2.4 lists the RAG offerings with "e.g." and 3.3 lists three including Grounding with Google Search, so "the two RAG offerings named in the exam guide" is shaky.
+  - Fix: use a scenario that contrasts prebuilt RAG with RAG APIs (little effort vs building your own).
+- **g091**
+  - The stem is double-barreled ("which tool ... and what is Gemini Nano"), and all the wrong options are silly.
+  - LiteRT is not in the exam guide.
+  - The explanation has a typo ("Google most compact").
+  - Fix: split it or drop it.
+- **g007**
+  - It tests rename trivia ("Older study notes say Vertex AI"), and the distractors are weak.
+  - Fix: a scenario that uses the current name is more exam-like. Keep one rename item at most.
+- **g014**
+  - "Threat visibility" isn't in the exam guide.
+  - The explanation says the guide "lists" Security Command Center for posture, but the guide only names the tool.
+  - Fix: "Which service centrally surfaces security posture, misconfigurations and threats across cloud resources?" with IAM, Cloud Armor and similar options.
+- **g024**
+  - "Flag first" is ambiguous, and option A is a long, self-justifying sentence that gives the answer away.
+  - Fix: simplify the stem and give plausible alternatives.
+- **g037**
+  - The stem hands over the answer ("Prompting and grounding are not enough... lasting style"). The distractors are the same pattern, and D is the longest.
+- **g063**
+  - Option D simply reverses the correct statement, which makes this elimination-solvable.
+- **g069**
+  - "Gemini Advanced" is the exam guide's term, but Google's consumer plan names have changed.
+  - Keep the term, but add a "verify current naming" note. This is unverified.
+- **g017 and g097**
+  - They define chain-of-thought as "examples that include intermediate reasoning steps". Zero-shot CoT ("think step by step") also exists, so g097's wording is narrow.
+  - Fix: say "prompts the model to work through intermediate reasoning steps".
+- **g041 to g044**
+  - They are okay but extremely easy, and the options are mostly unrelated technologies. They would not appear on the exam in this form.
+
+**Claims beyond the supplied sources (unverified, possibly fabricated)**
+- g5 and g007: "Google name-change documentation" mapping Vertex AI Search to Agent Search and Vertex AI Studio to Agent Studio. The study guide supports "Agent Search" and "Agent Studio", but I found no source for the "formerly" mappings in the supplied files. Cite or soften them.
+- g022: "front door for AI in the workplace". This is marketing language and is not in the guides.
+- g2: "On Google Cloud these stages now sit on Agent Platform". This is inaccurate or overbroad, since ingestion and preparation typically involve BigQuery, Cloud Storage and Dataflow.
+- g13: the five-step FLOW ("Clear vision > Prioritize use cases > Invest in capabilities > Manage change > Measure value"). I did not find it in the guides. It looks invented.
+- g072 and f25: Gemini for Google Cloud "security posture". It is not in the exam guide.
+- g9 and g087: Translation API covering "text, documents, sites, audio, video". Verify.
+- g084: Document AI "can also summarize". Verify.
+- g118 and g113: "According to the study guide". Verify the wording.
+
+**Notes issues**
+- g7 and g075: the study guide uses "Gemini Enterprise for Customer Experience" and "Customer Experience Agent Studio: CX agents". The notes mention the first as a grouping but not the second, so a candidate may not link "Conversational Agents" to the new name. Add the alias.
+- g6: Gemini Notebook is treated as standalone. The exam guide places "Gemini Notebook API" and multimodal search under Gemini Enterprise (2.2), and that link is missing.
+- g1: the d1 cheat sheet says foundation models are trained on "mostly unlabeled" data, but g1 says "often". Use "often".
+- g1: prompt tuning is defined only as "adapting a model with learned prompts" and is not contrasted with fine-tuning.
+
+## 3. Coverage gaps (exam guide bullets with no item or only thin coverage)
+
+**Section 1**
+- **1.1 ML lifecycle Google Cloud tools per stage:** no question or note. Add a note and a matching item.
+- **1.1 Choosing a foundation model:** only modality and context window are tested (g027, g060, g061). There is nothing on security, availability and reliability, cost, performance trade-offs or fine-tuning and customization as selection factors.
+- **1.1 Core concepts:** prompt tuning has no question. Diffusion models appear only as a distractor or in g057. NLP has just g043.
+- **1.1 Use cases:** only g062 covers create, summarize, discover and automate. Video generation, data analysis and personalized experience as use cases are thin.
+- **1.2 Business implications of data types:** thin. g051 is the only item on availability, cost and format.
+- **1.3 Business implications of each layer:** none. The notes have no implication content, and the agents layer has no question.
+- **1.4 Gemini strengths:** thin. Gemma and Imagen are repeated, while Gemini's strengths (long context, multimodal) get nothing beyond g056.
+
+**Section 2**
+- **2.1 Ecosystem integration and control over data** (security, privacy, governance, open first-party models, pre-built vs customizable, agents): no question.
+- **2.1 Hypercomputer:** never explained, only named.
+- **2.2:** Gems are only incidental (g031). "Gemini Notebook API" and multimodal search have no question.
+- **2.3 Google Search as an external search offering:** only inside the composite g038.
+- **2.4 RAG APIs vs prebuilt RAG:** no discriminating item. **Building custom agents on Agent Platform:** note only, no question.
+- **2.5 Tooling:** Cloud Storage, databases, Cloud Functions and Google Cloud API Library as agent tooling are absent. Cloud Run appears only in the Gemini API note. Cloud Video Intelligence, Translation and Text-to-Speech have no real question. The g25, g081 and g082 tool items don't separate extensions, functions and plugins well.
+
+**Section 3**
+- **3.1 Data dependency, bias and fairness as limitations:** no question. Agent Platform Feature Store appears only as a distractor (g031), with no note. Security patches and automatic upgrades are thin (only g106).
+- **3.2 Significance of prompt engineering:** thin.
+- **3.3 Third-party grounding data:** no item. The effect of RAG on output has only g098.
+
+**Section 4**
+- **4.1 Steps to integrate gen AI, and choosing the right solution for a business need:** no question. The g13 flow is unsupported (see above). Types of gen AI solutions are not tested.
+- **4.2 Security throughout the ML lifecycle:** no question. Secure-by-design infrastructure and workload monitoring have none. SAIF is duplicated (g008, g114) but has no depth, such as SAIF's purpose and benefits.
+- **4.3 Transparency:** only the composite g040. Anonymization vs pseudonymization is only a flashcard, and g116 doesn't distinguish them.
+
+## 4. Top 10 fixes
+
+1. **Rewrite distractors across g092 to g119, g064 to g068 and g002 to g040** so that at least 3 of 4 options are plausible same-domain choices (for example Agent Search vs Gemini Enterprise vs Conversational Agents). Remove the joke options.
+2. **Fix answer-length bias** (g008, g022, g034, g037, g040, g042, g045, g079, g091, g102) by balancing option lengths.
+3. **Remove or merge the 14 duplicate pairs** listed above. Use the freed slots for the missing items in fixes 4 and 5.
+4. **Add items for the empty exam bullets:** ML lifecycle tools per stage, model-selection factors (cost, security, availability), data implications (1.2), layer implications (1.3), Gemini strengths, and 2.1 ecosystem and data control.
+5. **Add items for Section 2.2 to 2.5, 3 and 4 gaps:** Gemini Notebook API and multimodal search, RAG APIs vs prebuilt RAG, custom agents, Cloud Storage and databases and Functions as agent tools, third-party grounding, steps to integrate gen AI, security across the ML lifecycle, and anonymization vs pseudonymization.
+6. **Make g016 and g019 consistent with g088** (Agent Studio = production-ready, scalable). Remove the unverified "reasoning loops" and "canvas" claims, and replace the weak distractors.
+7. **Fix g038, g073 and g031 so one option is clearly best.** Separate Agent Search, Gemini Enterprise, Conversational Agents and the Gemini app.
+8. **Remove unsupported claims or cite them:** g11 "first", g10 "prompt engineering first", g13 flow, g5 "formerly" mappings, g022 "front door", g2 "stages now sit on Agent Platform", g095 explanation, g014 explanation.
+9. **Resolve the RAG-flow, token-count and prompt-chaining inconsistencies** (g098/g12/f34, g101/g103/g12, g095) so notes, flashcards and questions use the same definitions.
+10. **Retag difficulty honestly, and rewrite the "which does the exam guide name" stems as scenarios** (g009, g014, g030, g034, g038, g066, g080). Add the Customer Experience Agent Studio alias to g7.

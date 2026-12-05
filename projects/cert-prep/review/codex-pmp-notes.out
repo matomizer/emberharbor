@@ -1,0 +1,1407 @@
+Reading additional input from stdin...
+OpenAI Codex v0.162.1
+--------
+workdir: /workspace/cert-prep
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a1dadd-8fe3-7e82-b93a-df0ec309e39c
+--------
+user
+You are a careful PMP content reviewer. Review review/pmp-notes-input.md (study notes, cheat sheets, flashcards) against the official PMI Exam Content Outline in sources/pmp-eco-2026.txt (July 2026 update; also see build/pmp-eco-tasks.json for the 26 tasks and their enablers). The notes were written for a private study app from the ECO only, not from the PMBOK Guide.
+Check for: (1) factual or terminology errors (formulas, contract types, risk responses, agile roles and events, Tuckman, conflict modes, reserves, quality terms, definitions), (2) statements that are misleading for exam answers, (3) ECO alignment: list each ECO task and enabler that has no or thin coverage in the notes, cheat sheets or flashcards (be specific: task id and enabler text), (4) anything that sounds copied from PMBOK or a prep site rather than plain language, (5) em dashes or en dashes, (6) unclear or wrong diagram captions. Be concrete: give the module id (like ii6b) or flashcard id (like pf45), what is wrong, and the exact fix. End with a top 10 list. Do not modify files. Keep the answer under 1800 words.
+2026-11-14T16:21:56.215862Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.runwayml.com/.well-known/oauth-protected-resource/mcp\", scope=\"api:read_write\", error=\"missing_bearer\", realm=\"runway-mcp\"" })
+codex
+I’ll read the notes, ECO task data, and source outline, then compare terminology, claims, captions, and enabler coverage. I’ll keep this review-only and return concrete corrections with a top 10.
+exec
+/bin/bash -lc 'pwd && rg --files review sources build' in /workspace/cert-prep
+ succeeded in 0ms:
+/workspace/cert-prep
+sources/google-study-guide.pdf
+sources/google-genai-leader-canvas.md
+sources/pmp-eco-2026.txt
+sources/google-exam-guide.pdf
+sources/pmp-eco-2026.pdf
+sources/ab731-skills.md
+sources/google-study-guide.txt
+sources/google-exam-guide.txt
+sources/gsg-raw.txt
+review/claude-pmp-notes.out
+review/claude.out
+review/codex.out
+review/claude-gai.out
+review/gai-review-input.md
+review/prompt-gai.txt
+review/codex-pmp-notes.out
+review/gemini.out
+review/prompt-pmp-notes.txt
+review/codex-gai.out
+review/ab731-review-input.md
+review/pmp-notes-input.md
+review/prompt.txt
+build/pmp-quick.js
+build/build-pmp.js
+build/pmp-collect.py
+build/pmp-ids.json
+build/gai-q-canvas.json
+build/pmp-validate.py
+build/pmp-notes1.js
+build/pmp-h.js
+build/build-ab731.js
+build/pmp-calc.js
+build/pmp-q-final.json
+build/pmp-notes2.js
+build/pmp-q-calc.json
+build/gai-q-new.js
+build/gai-patch.js
+build/pmp-targets.json
+build/pmp-cards.js
+build/patch.js
+build/pmp-eco-tasks.json
+build/pmp-notes3.js
+build/pmpgen/key.json
+build/pmpgen/rev-3.txt
+build/pmpgen/codex-4.out
+build/pmpgen/claude-4.err
+build/pmpgen/rev-2.claude.err
+build/pmpgen/claude-7.txt
+build/pmpgen/rev-7.codex.out
+build/pmpgen/rev-1.txt
+build/pmpgen/pol-claude-1.err
+build/pmpgen/pol-claude-1.out
+build/pmpgen/claude-1.err
+build/pmpgen/rev-2.codex.out
+build/pmpgen/xms-codex.out
+build/pmpgen/rev-5.codex.err
+build/pmpgen/codex-3.out
+build/pmpgen/codex-5.err
+build/pmpgen/rev-7.claude.err
+build/pmpgen/xms-codex.err
+build/pmpgen/pol-codex-4.txt
+build/pmpgen/pol-codex-1.txt
+build/pmpgen/rev-7.claude.out
+build/pmpgen/rev-8.codex.out
+build/pmpgen/claude-5.txt
+build/pmpgen/rev-6.codex.out
+build/pmpgen/claude-3.txt
+build/pmpgen/claude-5.out
+build/pmpgen/rev-4.claude.out
+build/pmpgen/pol-codex-4.err
+build/pmpgen/rev-3.claude.out
+build/pmpgen/rev-8.claude.out
+build/pmpgen/rev-3.claude.err
+build/pmpgen/codex-3.txt
+build/pmpgen/claude-1.out
+build/pmpgen/rev-6.claude.out
+build/pmpgen/claude-2.txt
+build/pmpgen/rev-6.codex.err
+build/pmpgen/claude-3.out
+build/pmpgen/rev-8.codex.err
+build/pmpgen/pol-codex-2.txt
+build/pmpgen/codex-2.err
+build/pmpgen/xms-claude.txt
+build/pmpgen/xms-claude.err
+build/pmpgen/pol-codex-1.out
+build/pmpgen/claude-2.out
+build/pmpgen/rev-5.claude.out
+build/pmpgen/pol-claude-4.err
+build/pmpgen/rev-8.txt
+build/pmpgen/claude-7.err
+build/pmpgen/xms-claude.out
+build/pmpgen/rev-6.claude.err
+build/pmpgen/claude-3.err
+build/pmpgen/pol-codex-2.err
+build/pmpgen/claude-6.txt
+build/pmpgen/pol-codex-3.txt
+build/pmpgen/rev-2.txt
+build/pmpgen/rev-1.claude.err
+build/pmpgen/pol-claude-1.txt
+build/pmpgen/codex-1.out
+build/pmpgen/rev-2.claude.out
+build/pmpgen/codex-1.txt
+build/pmpgen/pol-codex-3.out
+build/pmpgen/pol-codex-5.err
+build/pmpgen/pol-claude-2.txt
+build/pmpgen/codex-1.err
+build/pmpgen/pol-claude-2.err
+build/pmpgen/codex-4.err
+build/pmpgen/claude-1.txt
+build/pmpgen/rev-4.claude.err
+build/pmpgen/rev-5.txt
+build/pmpgen/rev-7.txt
+build/pmpgen/codex-2.txt
+build/pmpgen/rev-2.codex.err
+build/pmpgen/rev-1.claude.out
+build/pmpgen/pol-codex-3.err
+build/pmpgen/pol-claude-3.out
+build/pmpgen/codex-5.txt
+build/pmpgen/claude-4.out
+build/pmpgen/codex-5.out
+build/pmpgen/rev-3.codex.out
+build/pmpgen/rev-1.codex.out
+build/pmpgen/codex-3.err
+build/pmpgen/rev-4.codex.err
+build/pmpgen/pol-claude-3.txt
+build/pmpgen/rev-1.codex.err
+build/pmpgen/claude-5.err
+build/pmpgen/codex-2.out
+build/pmpgen/rev-3.codex.err
+build/pmpgen/pol-claude-4.out
+build/pmpgen/claude-7.out
+build/pmpgen/claude-6.out
+build/pmpgen/pol-codex-5.txt
+build/pmpgen/rev-4.codex.out
+build/pmpgen/pol-codex-5.out
+build/pmpgen/rev-8.claude.err
+build/pmpgen/pol-claude-4.txt
+build/pmpgen/xms-codex.txt
+build/pmpgen/pol-codex-4.out
+build/pmpgen/rev-6.txt
+build/pmpgen/rev-4.txt
+build/pmpgen/rev-7.codex.err
+build/pmpgen/rev-5.codex.out
+build/pmpgen/claude-6.err
+build/pmpgen/claude-2.err
+build/pmpgen/pol-codex-1.err
+build/pmpgen/pol-claude-2.out
+build/pmpgen/rev-5.claude.err
+build/pmpgen/pol-claude-3.err
+build/pmpgen/codex-4.txt
+build/pmpgen/pol-codex-2.out
+build/pmpgen/claude-4.txt
+build/pmp-merge.py
+build/pmp-q-raw.json
+build/ab731-questions.js
+build/build-gai.js
+build/pmp-genprompts.py
+build/gai-patch2.js
+
+exec
+/bin/bash -lc "wc -l review/pmp-notes-input.md sources/pmp-eco-2026.txt build/pmp-eco-tasks.json && sed -n '1,240p' review/pmp-notes-input.md && cat build/pmp-eco-tasks.json" in /workspace/cert-prep
+ succeeded in 0ms:
+   629 review/pmp-notes-input.md
+   809 sources/pmp-eco-2026.txt
+   295 build/pmp-eco-tasks.json
+  1733 total
+# PMP NOTES (modules)
+
+## [start] Start here: how the PMP exam thinks (ECO general)
+The PMP exam is scenario based. PMI says it checks whether you can apply good project practice to real situations. It is not a memory test of terms. The Exam Content Outline (ECO, July 2026) lists 26 tasks in three domains: People 33%, Process 41%, Business Environment 26%.
+### Approaches are mixed everywhere
+About 40% of questions use predictive approaches. The other 60% are split between agile and hybrid. These are not kept to one domain. Any task can show up in any approach.
+### Habits that win questions
+- **Read the last line first.** It tells you if it asks FIRST, NEXT or BEST.
+- **Analyze before you act.** For a change, a risk or a problem, assess the impact before you approve, reject or escalate.
+- **Talk to the right people.** Meet the stakeholder or team before going over their heads.
+- **Follow the process, but fit the approach.** Predictive work uses change control. Agile work uses the backlog and the team.
+- **Be a servant leader.** Remove blockers, coach, and let teams own how the work is done.
+- **Escalate when it is beyond your authority**, not as the first step.
+- **Be honest and ethical.** Never hide a problem or bend a rule to look good.
+### Format facts from PMI
+- 180 questions, 240 minutes, two 10-minute breaks.
+- 170 questions are scored and 10 are unscored pretest questions. You cannot tell which.
+- PMI places the first break after the case-study section and the second about midway through the separate questions. This app offers them after questions 60 and 120 so you can practice pacing.
+- The real exam also has matching, hotspot and graphic items. This app has single choice and select-more-than-one items only.
+NOTE: The ECO is the exam blueprint. PMBOK content is not the source of these notes. PMI itself says the ECO and the PMBOK Guide differ.
+
+## [i1] Develop a common vision (ECO I.1)
+A common vision is a shared picture of what the project will achieve and why. Without it, people work hard in different directions.
+FLOW: Agree vision with key stakeholders > Promote it > Keep it current > Trace confusion to its root cause
+- **Create it together.** Run a workshop with sponsor, customers and team. A short vision statement or elevator pitch works.
+- **Promote it.** Repeat it in kickoffs, boards and status updates.
+- **Keep it current.** When goals shift, update the vision and tell everyone.
+- **Root cause.** If people disagree about the vision, ask "why" repeatedly or use a cause-and-effect diagram. Fix the cause, not the symptom.
+### Agile and predictive
+Agile teams use a product vision and keep it visible near the backlog. Predictive teams put the vision in the charter and the business case.
+NOTE: If a question shows people with different pictures of the goal, the first move is usually to bring them together to align, not to write a stricter plan.
+
+## [i2] Manage conflicts (ECO I.2)
+Conflict is normal. Left alone it hurts the project. Handled well it can improve ideas. Common sources: schedule, priorities, resources, technical opinions, personalities and costs.
+FLOW: Identify the source > Analyze the context > Pick and agree a strategy > Share ground rules > Fix rule violations
+DIAGRAM: The five conflict modes. Collaborate is usually the best long-term choice.
+TABLE: Mode | What it looks like | Use when
+  Collaborate (problem solve) | Work together to a win-win solution | There is time and the issue is important
+  Compromise | Each side gives something up | A quick, partial fix is acceptable
+  Smooth (accommodate) | Stress what you agree on | Keeping the peace matters more than the issue
+  Force (direct) | One side decides | Emergencies or safety
+  Withdraw (avoid) | Step back | Cooling off, or the issue is minor
+### Ground rules
+Teams agree on ground rules (a team charter) early: respect, meeting habits, how decisions are made. When a rule is broken, the project manager or the team addresses it quickly and privately first.
+NOTE: Default answer shape: meet the people involved, understand the real issue, then guide them to solve it together. Escalate when they cannot resolve it or it is beyond your authority.
+
+## [i3] Lead the project team (ECO I.3)
+Leading means setting clear expectations, empowering people and solving problems with them. A good project manager chooses a leadership style that fits the situation.
+### Styles you should recognize
+TABLE: Style | Short meaning
+  Servant leader | Serves the team: removes blockers, coaches. Common in agile.
+  Directive | Gives clear instructions. Fits new or urgent situations.
+  Coaching | Builds skills through guidance and feedback.
+  Democratic | Team votes or shares decisions.
+  Laissez-faire | Leaves the team to it. Only works for experts.
+  Transformational | Inspires change and growth.
+  Situational | Adjusts style to the person and task.
+### Team stages (Tuckman)
+FLOW: Forming > Storming > Norming > Performing > Adjourning
+- **Forming:** polite and unsure. Give direction.
+- **Storming:** conflict and push back. Coach, set rules.
+- **Norming:** habits settle. Support.
+- **Performing:** high output. Delegate.
+- **Adjourning:** the team breaks up. Recognize and close.
+### Empowerment and roles
+- Give the team clear roles and responsibilities (a RACI chart helps).
+- Let the team solve problems and represent the voice of the team to management.
+- Value different skills and viewpoints. Diverse teams spot more risks.
+- Agile teams are self-organizing and cross-functional.
+NOTE: If a new team is unsure and quarrelling, use a more directive and coaching style. If experts are performing, step back.
+
+## [i4] Engage stakeholders (ECO I.4)
+A stakeholder is anyone affected by the project or able to affect it. Engagement is a loop, not a one-time task.
+FLOW: Identify > Analyze power and interest > Plan engagement and communication > Execute > Review and adjust
+DIAGRAM: Power and interest grid. Plan effort by where each stakeholder sits.
+### Engagement levels
+A stakeholder engagement assessment compares current and desired levels: **unaware, resistant, neutral, supportive, leading.** The gap shows where to spend effort.
+- Tailor communication to what each person needs and prefers.
+- Build trust: be open, deliver on promises, and listen.
+- Align needs, expectations and project goals. Where they clash, negotiate early.
+- Keep the stakeholder register current as people change.
+NOTE: When a new stakeholder appears, identify and analyze them, then update the register and engagement plan. Do not skip analysis.
+
+## [i5] Align stakeholder expectations (ECO I.5)
+Stakeholders often expect different things. Aligning means bringing them to a shared understanding of scope, quality, time, cost and benefits.
+FLOW: Categorize > Identify expectations > Facilitate discussion > Agree and record
+- Group stakeholders (power and interest, influence, impact).
+- Ask for their expectations early, in plain words.
+- Hold facilitated workshops to resolve conflicting expectations. Record agreements.
+- Use mentoring when it helps: coach a sponsor or junior stakeholder on how the project works.
+NOTE: If two stakeholders want opposite things, facilitate a discussion tied to project objectives. Do not pick a side alone.
+
+## [i6] Manage stakeholder expectations (ECO I.6)
+Once expectations are aligned, keep them aligned. Customers can be internal (another team) or external (a client).
+- Compare the outcomes you are delivering with what customers expect.
+- Monitor satisfaction with surveys, demos, reviews and feedback sessions.
+- Respond fast to drift: re-explain, adjust the plan through change control, or reset the expectation.
+- Show progress often. In agile, sprint reviews do this naturally.
+NOTE: A common trap: promising extras to please someone. Extras without change control hurt scope, quality and trust.
+
+## [i7] Help ensure knowledge transfer (ECO I.7)
+Knowledge should not sit in one head. **Explicit** knowledge is written down. **Tacit** knowledge is experience that people carry and must be shared by working together.
+FLOW: Identify critical knowledge > Gather it > Create an environment to share it
+- Capture lessons learned throughout the project, not only at the end.
+- Use documentation, wikis, demos, pair work, mentoring and communities of practice.
+- Plan handover before key people leave or the project closes.
+NOTE: If a key person is leaving, capture their knowledge now and pair someone with them.
+
+## [i8] Plan and manage communication (ECO I.8)
+Good communication matches the audience, the message and the method. Plan it, then check it works.
+FLOW: Define strategy > Promote transparency > Set up feedback loops > Meet reporting needs > Support governance
+- **Push** (email, reports), **pull** (portals, wikis) and **interactive** (meetings, calls) methods.
+- Choose the method by urgency, audience and sensitivity.
+- Reports match what sponsors and stakeholders need, at the right detail.
+- Agile teams use information radiators (visible boards, burndown charts) and daily stand-ups.
+### Communication channels
+Number of channels = n x (n - 1) / 2, where n is the number of people. Five people have 10 channels. Ten people have 45. This is why adding people makes communication harder.
+NOTE: If a message was misunderstood, the first step is usually to confirm understanding with the people involved, then fix the communication plan.
+
+## [ii1] Choose the approach: predictive, agile or hybrid (ECO II.1)
+Process task 1 asks you to assess the project, recommend a development approach, and create an integrated plan. Start with the nature of the work, not with habit.
+TABLE: Factor | Predictive | Agile | Hybrid
+  Requirements | Clear and stable | Unclear or changing | Some fixed, some evolving
+  Change cost | High later on | Low, change welcome | Mixed
+  Delivery | One big delivery at the end | Frequent small increments | Phases plus increments
+  Customer | Involved at milestones | Involved every iteration | Both
+  Team | Role specialists | Cross-functional, self-organizing | Mixed
+  Fits | Construction, regulated builds | Software, new products | Large programs, regulated yet evolving
+FLOW: Assess needs, size and complexity > Recommend an approach > Plan the execution strategy > Build the integrated plan > Maintain it with data
+### Words to know
+- **Predictive (plan-driven):** scope, time and cost planned up front, changes controlled.
+- **Iterative:** build, learn and refine in repeated cycles.
+- **Incremental:** deliver working pieces one after another.
+- **Agile:** iterative and incremental with fast feedback and change welcome.
+- **Hybrid:** mix, for example fixed hardware plan with agile software teams.
+### Tailoring
+Tailor to the project. Consider the organization, the team, regulations and risk. A regulated medical device may need predictive gates with agile development inside them.
+### Integrated plan
+- Combine scope, schedule, cost, quality, risk, resources and communication plans.
+- Check dependencies, gaps and whether business value still holds.
+- Estimate work effort and resources. Update the plan using data.
+NOTE: Question clue: "requirements keep changing and the customer wants to see progress often" points to agile. "Regulation requires approved design before build" points to predictive or hybrid.
+
+## [ii1b] Agile roles, events and artifacts (ECO II.1)
+Many exam items use Scrum words even when the question just says "agile". Learn these.
+TABLE: Role | Main job
+  Product owner | Owns the product backlog and value. Decides priorities.
+  Scrum master (agile coach) | Servant leader. Coaches the team, removes impediments, protects the process.
+  Developers (team) | Self-organizing, cross-functional. Decide how to build.
+FLOW: Backlog refinement > Sprint planning > Daily scrum (15 min) > Sprint review > Retrospective
+TABLE: Event | Purpose
+  Sprint (timebox, one month or less) | The cycle that produces a usable increment
+  Sprint planning | Choose the goal and work for the sprint
+  Daily scrum | Team syncs and adjusts the plan for the next day
+  Sprint review | Show the increment and gather stakeholder feedback
+  Retrospective | Team inspects how it works and picks improvements
+  Backlog refinement | Break down and order upcoming items
+### Artifacts and measures
+- **Product backlog:** ordered list of everything wanted. The product owner owns it.
+- **Sprint backlog:** items chosen for this sprint plus the plan.
+- **Increment:** working output that meets the definition of done.
+- **Definition of done:** shared checklist for finished work.
+- **Velocity:** story points finished per sprint. Use averages to forecast.
+- **Burndown chart:** work remaining. **Burnup chart:** work done against total scope.
+### Kanban and flow
+Kanban shows work on a board and limits work in progress (WIP). Track **cycle time** (start to finish of one item) and **lead time** (request to delivery). A cumulative flow diagram shows bottlenecks.
+NOTE: If a team is blocked, the Scrum master (servant leader) removes the impediment. If priorities are unclear, ask the product owner. The project manager does not assign tasks to a self-organizing team.
+
+## [ii1c] Critical information, AI and sustainability (ECO II.1)
+The July 2026 ECO added trends such as artificial intelligence and sustainability. The task list itself names sustainability in several places. It does not list detailed AI tasks, so treat AI as a context to apply the same good practice.
+- **Critical information requirements** (II.1) can include sustainability: energy use, materials, social impact.
+- **Quality** (II.7): manage cost of quality and sustainability.
+- **Compliance** (III.2): sustainability and security rules are part of compliance.
+- **Risk** (III.5): include security risks and sustainability risks in the register.
+### Using AI tools in project work
+- Use AI for drafts, summaries and analysis, but the project manager stays accountable.
+- Check the output for errors and bias before use.
+- Protect private and confidential data. Follow organization policy.
+NOTE: A safe pattern for scenario questions: use the tool to help, verify what it produces, protect data, and follow policy.
+
+## [ii2] Develop and manage project scope (ECO II.2)
+Scope is the work needed to deliver what was promised. Define it, get agreement, then break it down.
+FLOW: Collect requirements > Define scope > Get stakeholder agreement > Break down (WBS or backlog)
+- **Scope statement:** deliverables, boundaries, exclusions, assumptions.
+- **WBS:** breaks the work into smaller pieces. The lowest level is the work package. It covers 100% of the scope and nothing else.
+- **Requirements traceability matrix:** links each requirement to its source and its deliverable.
+- **Agile:** a prioritized backlog of user stories with acceptance criteria. An MVP is the smallest set of features that delivers value.
+### Scope control
+- **Scope creep:** unapproved additions. **Gold plating:** the team adds extras no one asked for. Both are avoided.
+- **Validate scope:** customer formally accepts deliverables. **Control quality:** the team checks correctness.
+NOTE: Request for extra features in predictive work: assess the impact and use change control. In agile work: add it to the backlog for the product owner to prioritize.
+
+## [ii3] Help ensure value-based delivery (ECO II.3)
+Projects exist to create value. Value can be money, customer satisfaction, compliance, learning or other benefits.
+FLOW: Identify value with stakeholders > Prioritize by value > Deliver in increments > Measure benefits
+- Use the business case and benefits management plan to name expected benefits.
+- Prioritize work by value and feedback. Techniques: MoSCoW (must, should, could, won't), value versus effort, weighted ranking.
+- Deliver early and often so value shows up sooner and risk drops.
+- Make sure a measurement system exists to track benefits, even after the project.
+NOTE: If the business case is no longer valid, raise it with the sponsor. Continuing a project that no longer delivers value is a poor choice.
+
+## [ii4] Plan and manage resources (ECO II.4)
+Resources are people, equipment, materials and facilities. Plan what you need and when, then manage availability.
+- **Resource management plan:** how resources are identified, acquired and released.
+- **RACI chart:** Responsible, Accountable, Approve or Consulted, Informed. One accountable person per item.
+- **Resource histogram:** shows how much of a resource is needed over time.
+- **Team agreement (charter):** shared rules and working habits.
+### Schedule compression and optimization
+TABLE: Technique | What it does | Trade-off
+  Crashing | Adds resources to finish sooner | More cost
+  Fast tracking | Runs tasks in parallel that were planned in a row | More risk and rework
+  Resource leveling | Adjusts schedule to fix overuse | Can delay the finish date
+  Resource smoothing | Adjusts within float | Does not change the end date
+NOTE: If someone is overloaded, level or smooth the plan, or negotiate for more resources. Do not simply tell them to work overtime.
+
+## [ii5] Plan and manage procurement (ECO II.5)
+Procurement means buying goods or services from outside. The project manager helps plan, select vendors, manage contracts and close them.
+FLOW: Make or buy > Plan procurement > Select vendor and contract > Manage and measure performance > Close the contract
+TABLE: Contract type | Who carries cost risk | Note
+  Fixed price (FFP) | Seller | Good when scope is clear
+  Fixed price with incentive or adjustment | Shared, mostly seller | Rewards meeting targets or adjusts for inflation
+  Cost plus fee (CPFF, CPIF, CPAF) | Buyer | Used when scope is unclear. Buyer pays costs plus a fee
+  Time and materials | Shared | Quick start, open ended. Cap it to limit risk
+- **SOW:** describes what is being bought.
+- **RFQ, RFP, IFB:** ways to ask sellers for quotes, proposals or bids.
+- **Negotiation:** prepare, know your priorities and your best alternative, aim for a fair win-win.
+- **Agile contracts** allow flexible scope inside a fixed cost or time, with options to stop early.
+- **Vendor performance:** review against the contract and handle claims through the procedure in the contract.
+NOTE: Unclear scope? Lean toward cost-reimbursable or flexible contracts. Clear scope and a firm budget? Fixed price.
+
+## [ii6] Plan and manage finance (ECO II.6)
+Finance work covers estimating, budgeting, tracking spend, reporting and managing reserves.
+FLOW: Estimate costs > Build the budget baseline > Track spend > Report > Manage variances and reserves
+- **Estimating methods:** analogous (from a similar project), parametric (unit cost x quantity), bottom-up (add up the pieces), three-point (optimistic, likely, pessimistic).
+- **Cost baseline:** approved time-phased budget. Changes need approval.
+- **Contingency reserve:** inside the baseline for known risks. The project manager controls it.
+- **Management reserve:** outside the baseline for unknown unknowns. Management approves its use.
+- **Funding limits:** spend in line with when money is available.
+NOTE: When a variance appears, analyze the cause, forecast the impact, then use the governance process to approve changes. Do not hide the variance.
+
+[
+ {
+  "id": "I.1",
+  "name": "Develop a common vision",
+  "enablers": [
+   "Help ensure a shared vision with key stakeholders.",
+   "Promote the shared vision.",
+   "Keep the vision current.",
+   "Break down situations to identify the root cause of a misunderstanding of the vision."
+  ]
+ },
+ {
+  "id": "I.2",
+  "name": "Manage conflicts",
+  "enablers": [
+   "Identify conflict sources.",
+   "Analyze the context for the conflict.",
+   "Implement an agreed-on resolution strategy.",
+   "Communicate conflict management principles with the team and external stakeholders.",
+   "Establish an environment that fosters adherence to common ground rules.",
+   "Manage and rectify ground rule violations."
+  ]
+ },
+ {
+  "id": "I.3",
+  "name": "Lead the project team",
+  "enablers": [
+   "Establish expectations at the team level.",
+   "Empower the team.",
+   "Solve problems.",
+   "Represent the voice of the team.",
+   "Support the team's varied experiences, skills, and perspectives.",
+   "Determine an appropriate leadership style.",
+   "Establish clear roles and responsibilities within the team."
+  ]
+ },
+ {
+  "id": "I.4",
+  "name": "Engage stakeholders",
+  "enablers": [
+   "Identify stakeholders.",
+   "Analyze stakeholders.",
+   "Analyze and tailor communication to stakeholder needs.",
+   "Execute the stakeholder engagement plan.",
+   "Optimize alignment among stakeholder needs, expectations, and project objectives.",
+   "Build trust and influence stakeholders to accomplish project objectives."
+  ]
+ },
+ {
+  "id": "I.5",
+  "name": "Align stakeholder expectations",
+  "enablers": [
+   "Categorize stakeholders.",
+   "Identify stakeholder expectations.",
+   "Facilitate discussions to align expectations.",
+   "Organize and act on mentoring opportunities."
+  ]
+ },
+ {
+  "id": "I.6",
+  "name": "Manage stakeholder expectations",
+  "enablers": [
+   "Identify internal and external customer expectations.",
+   "Align and maintain outcomes to internal and external customer expectations.",
+   "Monitor internal and external customer satisfaction/expectations and respond as needed."
+  ]
+ },
+ {
+  "id": "I.7",
+  "name": "Help ensure knowledge transfer",
+  "enablers": [
+   "Identify knowledge critical to the project.",
+   "Gather knowledge.",
+   "Foster an environment for knowledge transfer."
+  ]
+ },
+ {
+  "id": "I.8",
+  "name": "Plan and manage communication",
+  "enablers": [
+   "Define a communication strategy.",
+   "Promote transparency and collaboration.",
+   "Establish a feedback loop.",
+   "Understand reporting requirements.",
+   "Create reports aligned with sponsors and stakeholder expectations.",
+   "Support reporting and governance processes."
+  ]
+ },
+ {
+  "id": "II.1",
+  "name": "Develop an integrated project management plan and plan delivery",
+  "enablers": [
+   "Assess project needs, complexity, and magnitude.",
+   "Recommend a project management development approach (i.e., predictive, adaptive/agile, or hybrid management).",
+   "Determine critical information requirements (e.g., sustainability).",
+   "Recommend a project execution strategy.",
+   "Create an integrated project management plan.",
+   "Estimate work effort and resource requirements.",
+   "Assess consolidated project plans for dependencies, gaps, and continued business value.",
+   "Maintain the integrated project management plan.",
+   "Collect and analyze data to make informed project decisions."
+  ]
+ },
+ {
+  "id": "II.2",
+  "name": "Develop and manage project scope",
+  "enablers": [
+   "Define scope.",
+   "Obtain stakeholder agreement on project scope.",
+   "Break down scope."
+  ]
+ },
+ {
+  "id": "II.3",
+  "name": "Help ensure value-based delivery",
+  "enablers": [
+   "Identify value components with key stakeholders.",
+   "Prioritize work based on value and stakeholder feedback.",
+   "Assess opportunities to deliver value incrementally.",
+   "Examine the business value throughout the project.",
+   "Verify a measurement system is in place to track benefits.",
+   "Evaluate delivery options to demonstrate value."
+  ]
+ },
+ {
+  "id": "II.4",
+  "name": "Plan and manage resources",
+  "enablers": [
+   "Define and plan resources based on requirements.",
+   "Manage and optimize resource needs and availability."
+  ]
+ },
+ {
+  "id": "II.5",
+  "name": "Plan and manage procurement",
+  "enablers": [
+   "Plan procurement.",
+   "Execute a procurement management plan.",
+   "Select preferred contract types.",
+   "Evaluate vendor performance.",
+   "Verify objectives of the procurement agreement are met.",
+   "Participate in agreement negotiations.",
+   "Determine a negotiation strategy.",
+   "Manage suppliers and contracts.",
+   "Plan and manage the procurement strategy.",
+   "Develop a delivery solution."
+  ]
+ },
+ {
+  "id": "II.6",
+  "name": "Plan and manage finance",
+  "enablers": [
+   "Analyze project financial needs.",
+   "Quantify risk and contingency financial allocations.",
+   "Plan spend tracking throughout the project life cycle.",
+   "Plan financial reporting.",
+   "Anticipate future finance challenges.",
+   "Monitor financial variations and work with the governance process.",
+   "Manage financial reserves."
+  ]
+ },
+ {
+  "id": "II.7",
+  "name": "Plan and optimize quality of products/deliverables",
+  "enablers": [
+   "Gather quality requirements for project deliverables.",
+   "Plan quality processes and tools.",
+   "Execute a quality management plan.",
+   "Help ensure regulatory compliance.",
+   "Manage cost of quality (CoQ) and sustainability.",
+   "Conduct ongoing quality reviews.",
+   "Implement continuous improvement."
+  ]
+ },
+ {
+  "id": "II.8",
+  "name": "Plan and manage schedule",
+  "enablers": [
+   "Prepare a schedule based on the selected development approach",
+   "Coordinate with other projects and operations.",
+   "Estimate project tasks (milestones, dependencies, story points).",
+   "Utilize benchmarks and historical data.",
+   "Create a project schedule.",
+   "Baseline a project schedule.",
+   "Execute a schedule management plan.",
+   "Analyze schedule variation."
+  ]
+ },
+ {
+  "id": "II.9",
+  "name": "Evaluate project status",
+  "enablers": [
+   "Develop project metrics, analysis, and reconciliation.",
+   "Identify and tailor needed artifacts.",
+   "Help ensure artifacts are created, reviewed, updated, and documented.",
+   "Help ensure accessibility of artifacts.",
+   "Assess current progress.",
+   "Measure, analyze, and update project metrics.",
+   "Communicate project status.",
+   "Continually assess the effectiveness of artifact management."
+  ]
+ },
+ {
+  "id": "II.10",
+  "name": "Manage project closure",
+  "enablers": [
+   "Obtain project stakeholder approval of project completion.",
+   "Determine criteria to successfully close the project or phase.",
+   "Validate readiness for transition (e.g., to operations team or next phase).",
+   "Conclude activities to close the project or phase (e.g., final lessons learned, retrospectives, procurement, financials, resources)."
+  ]
+ },
+ {
+  "id": "III.1",
+  "name": "Define and establish project governance",
+  "enablers": [
+   "Describe and establish the structure, rules, procedures, reporting, ethics, and policies through the use of organizational process assets (OPAs).",
+   "Define success metrics.",
+   "Outline governance escalation paths and thresholds."
+  ]
+ },
+ {
+  "id": "III.2",
+  "name": "Plan and manage project compliance",
+  "enablers": [
+   "Confirm project compliance requirements (e.g., security, health and safety, sustainability, regulatory compliance).",
+   "Classify compliance categories.",
+   "Determine potential threats to compliance.",
+   "Use methods to support compliance.",
+   "Analyze the consequences of noncompliance.",
+   "Determine the necessary approach and action(s) to address compliance needs.",
+   "Measure the extent to which the project is in compliance."
+  ]
+ },
+ {
+  "id": "III.3",
+  "name": "Manage and control changes",
+  "enablers": [
+   "Execute the change control process.",
+   "Communicate the status of proposed changes.",
+   "Implement approved changes to the project.",
+   "Update project documentation to reflect changes."
+  ]
+ },
+ {
+  "id": "III.4",
+  "name": "Remove impediments and manage issues",
+  "enablers": [
+   "Evaluate the impact of impediments.",
+   "Prioritize and highlight impediments.",
+   "Determine and apply an intervention strategy to remove/minimize impediments.",
+   "Reassess continually to help ensure impediments, obstacles, and blockers for the team are being addressed.",
+   "Recognize when a risk becomes an issue.",
+   "Collaborate with relevant stakeholders on an approach to resolve the issues."
+  ]
+ },
+ {
+  "id": "III.5",
+  "name": "Plan and manage risk",
+  "enablers": [
+   "Identify risks.",
+   "Analyze risks.",
+   "Monitor and control risks.",
+   "Develop a risk management plan.",
+   "Maintain a risk register (e.g., poor IT security).",
+   "Execute a risk management plan (e.g., risk response for security and managing sustainability risks).",
+   "Communicate the status of a risk impact on the project."
+  ]
+ },
+ {
+  "id": "III.6",
+  "name": "Continuous improvement",
+  "enablers": [
+   "Utilize lessons learned.",
+   "Help ensure continuous improvement processes are updated.",
+   "Update organizational process assets (OPAs)."
+  ]
+ },
+ {
+  "id": "III.7",
+  "name": "Support organizational change",
+  "enablers": [
+   "Assess organizational culture.",
+   "Evaluate the impact of organizational change on the project and determine required actions."
+  ]
+ },
+ {
+  "id": "III.8",
+  "name": "Evaluate external business environment changes",
+  "enablers": [
+   "Survey changes to the external business environment (e.g., regulations, technology, geopolitical, market).",
+   "Assess and prioritize the impact on project scope/backlog based on changes in the external business environment.",
+   "Continually review the external business environment for impacts on project scope/backlog."
+  ]
+ }
+]
+exec
+/bin/bash -lc "sed -n '240,700p' review/pmp-notes-input.md" in /workspace/cert-prep
+ succeeded in 0ms:
+
+## [ii6b] Earned value management and formula cheat sheet (ECO II.6)
+Earned value (EV) management compares planned work, work done and money spent. It answers: are we on budget and on schedule?
+DIAGRAM: Behind schedule and over budget: EV is below PV and below AC.
+TABLE: Item | Meaning
+  PV (planned value) | Budget for the work planned by now
+  EV (earned value) | Budget for the work actually done
+  AC (actual cost) | Money actually spent
+  BAC | Total budget at completion
+TABLE: Formula | Meaning
+  CV = EV - AC | Cost variance. Negative = over budget
+  SV = EV - PV | Schedule variance. Negative = behind
+  CPI = EV / AC | Cost efficiency. Below 1 = over budget
+  SPI = EV / PV | Schedule efficiency. Below 1 = behind
+  EAC = BAC / CPI | Forecast if cost trend continues
+  EAC = AC + (BAC - EV) | Forecast if the overrun was a one-off
+  EAC = AC + new ETC | Forecast with a fresh estimate to complete
+  ETC = EAC - AC | Money still needed
+  VAC = BAC - EAC | Expected variance at the end
+  TCPI = (BAC - EV) / (BAC - AC) | Efficiency needed to meet BAC
+### Worked example
+BAC is $100,000. The plan says 50% of the work should be done, so PV = $50,000. Only 40% is done, so EV = $40,000. Actual cost is $50,000.
+- CV = 40,000 - 50,000 = **-$10,000** (over budget).
+- SV = 40,000 - 50,000 = **-$10,000** (behind schedule).
+- CPI = 40,000 / 50,000 = **0.80**.
+- SPI = 40,000 / 50,000 = **0.80**.
+- EAC = 100,000 / 0.80 = **$125,000**.
+- ETC = 125,000 - 50,000 = **$75,000**.
+- VAC = 100,000 - 125,000 = **-$25,000**.
+- TCPI = (100,000 - 40,000) / (100,000 - 50,000) = 60,000 / 50,000 = **1.20**. The team must be 20% more efficient to meet BAC.
+NOTE: Memory aid: variances use subtraction with EV first (EV - AC, EV - PV). Indexes divide EV by the other value. Below 1 is bad, above 1 is good.
+
+## [ii7] Plan and optimize quality (ECO II.7)
+Quality means meeting requirements and being fit for use. Plan quality in rather than inspect it in.
+FLOW: Gather quality requirements > Plan processes and tools > Execute and review > Improve continuously
+TABLE: Cost of quality | Examples
+  Prevention (conformance) | Training, design reviews, good processes
+  Appraisal (conformance) | Testing, inspections
+  Internal failure (nonconformance) | Rework, scrap found before delivery
+  External failure (nonconformance) | Warranty, returns, lost reputation
+- **Quality assurance:** checks that the processes are right. **Quality control:** inspects the deliverables.
+- **Tools:** checklists, cause-and-effect (fishbone) diagrams, Pareto charts (biggest causes first), histograms, scatter plots, control charts.
+- **Control chart rule of seven:** seven points in a row on one side of the mean signals a problem even inside limits.
+- **Agile:** a definition of done, test-first practices and frequent reviews build quality in.
+- **Sustainability** can be a quality requirement. Include it in cost of quality decisions.
+NOTE: Preventing defects costs less than finding them later. Choose prevention over inspection when asked about the cheapest long-term action.
+
+## [ii8] Plan and manage schedule (ECO II.8)
+The schedule shows when work happens. Match the method to the approach.
+FLOW: Define and sequence activities > Estimate > Build the schedule > Baseline > Track and analyze variation
+- **Dependencies:** finish-to-start is the most common. Others: start-to-start, finish-to-finish, start-to-finish. **Lead** starts a successor early. **Lag** adds a wait.
+- **Estimating:** use benchmarks and historical data. Three-point: (O + 4M + P) / 6. Standard deviation is (P - O) / 6.
+- **Rolling wave planning:** plan near work in detail and later work roughly.
+- **Milestone:** a point in time with no duration.
+- **Baseline:** the approved schedule used to measure variance.
+- **Agile:** release plan and iteration plans, timeboxes, story points and velocity.
+NOTE: When the schedule slips, first analyze the variance and the critical path, then choose a response such as crashing, fast tracking or reducing scope.
+
+## [ii8b] Critical path and float (ECO II.8)
+The critical path is the longest path through the network. It sets the shortest possible project duration. Activities on it have zero total float.
+DIAGRAM: Two paths from A to E. The longer one is critical.
+### Forward and backward pass
+- **Forward pass:** earliest start (ES) and earliest finish (EF) for every activity. EF = ES + duration.
+- **Backward pass:** latest finish (LF) and latest start (LS). LS = LF - duration.
+- **Total float** = LS - ES, or LF - EF. How long an activity can slip without delaying the project end.
+- **Free float:** how long it can slip without delaying the next activity.
+### Working an example
+A takes 3 days. B (5 days) and C (4 days) both follow A. D (2 days) follows both. E (3 days) follows D. Path A-B-D-E = 3 + 5 + 2 + 3 = 13 days. Path A-C-D-E = 12 days. So the critical path is A-B-D-E, 13 days, and C has 1 day of total float.
+NOTE: Delay on the critical path delays the project day for day. Delay on a non-critical path uses float first. Crashing or fast tracking only helps if you shorten the critical path.
+
+## [ii8c] Agile estimating and tracking (ECO II.8)
+Agile teams estimate in relative size, usually story points, because relative sizing is faster and safer than guessing hours.
+- **Story points:** relative size based on effort, complexity and uncertainty. Compare to a reference story.
+- **Planning poker:** team members estimate together and discuss differences.
+- **Velocity:** points done per sprint. Forecast using the average of recent sprints.
+- **Release forecast:** remaining points / velocity = sprints needed. Round up.
+- **Timebox:** fixed time. If work does not fit, scope moves, not the date.
+### Example
+A backlog has 200 points left. Velocity averages 25. Sprints needed = 200 / 25 = 8 sprints.
+NOTE: When asked how to improve forecasts, use real velocity data and keep estimating as a team.
+
+## [ii9] Evaluate project status (ECO II.9)
+Status work tells the truth about progress and keeps the right artifacts available to the right people.
+FLOW: Pick metrics > Tailor artifacts > Measure and analyze > Communicate > Check artifact effectiveness
+- **Metrics:** schedule and cost performance (EVM), quality measures, risk status, team health, customer satisfaction.
+- **Agile metrics:** velocity, burndown or burnup, cycle time, defect trends.
+- **Variance and trend analysis:** where are we, and where are we heading?
+- **Artifacts:** only create what has value. Keep them updated and easy to reach.
+- **Reconciliation:** make sure reports and data agree.
+NOTE: Report honestly, include the cause and the plan to recover. Do not wait to share bad news.
+
+## [ii10] Manage project closure (ECO II.10)
+Closure applies to a finished project, to a phase, and to a cancelled project.
+FLOW: Check completion criteria > Get stakeholder approval > Confirm readiness to hand over > Close administrative work
+- Verify deliverables meet acceptance criteria and get formal sign-off.
+- Hand over to operations: training, documentation, support plan.
+- Close contracts and settle claims. Final financials. Release the team.
+- Hold the final lessons learned or retrospective. Update organizational process assets.
+- Archive project records.
+NOTE: Do not close a phase or project before acceptance and handover. If a project is terminated early, still close properly and capture lessons.
+
+## [iii1] Define and establish project governance (ECO III.1)
+Governance is the structure, rules and decision rights that guide the project and keep it aligned with the organization.
+- Use organizational process assets (OPAs): policies, templates, past project data.
+- Define success metrics up front so everyone judges the project the same way.
+- Set escalation paths and thresholds: who decides what, and when it goes up.
+- **PMO types:** supportive (templates and advice), controlling (requires compliance), directive (runs the projects).
+- **Ethics:** responsibility, respect, fairness and honesty guide every decision.
+NOTE: If an issue is beyond your authority or crosses a threshold, use the defined escalation path with facts and options.
+
+## [iii2] Plan and manage project compliance (ECO III.2)
+Compliance means meeting laws, regulations, standards and organization rules, such as security, health and safety, sustainability and regulatory requirements.
+FLOW: Confirm requirements > Classify > Find threats > Choose methods > Measure compliance
+- Identify compliance requirements early and classify them (legal, safety, security, environmental).
+- Spot what could threaten compliance and plan controls, audits and training.
+- Analyze the consequences of noncompliance: fines, delays, harm, lost trust.
+- Measure how compliant the project is and report it.
+NOTE: When you learn of a compliance gap, assess the impact and take the required action. Never ignore a regulation to save time.
+
+## [iii3] Manage and control changes (ECO III.3)
+Change is normal. The goal is controlled change that protects the project goals.
+FLOW: Log the request > Assess impact on scope, time, cost, risk, quality and resources > Decision by the change authority > Implement if approved > Update documents > Communicate status
+- **Change control board (CCB)** or defined authority decides on changes in predictive projects.
+- **Impact first.** Evaluate before approving or rejecting. Do not implement before approval.
+- **Configuration management** keeps track of versions of documents and deliverables.
+- **Emergency changes** follow a fast path set out in the plan, then documented.
+- **Agile:** the product owner reprioritizes the backlog. Changes between sprints are routine. A team does not take on new work in the middle of a sprint unless the sprint goal is at risk and the team agrees.
+- Tell requesters the status of their request whatever the decision.
+NOTE: If a stakeholder asks for a change, record it, assess the impact, and send it through the process. Do not say yes or no on the spot.
+
+## [iii4] Remove impediments and manage issues (ECO III.4)
+An **impediment** blocks the team's progress. An **issue** is a problem that has already happened. A risk that occurs becomes an issue.
+FLOW: Evaluate impact > Prioritize > Choose an intervention > Remove or minimize it > Track in the log
+- Use an issue log with owner, action and date.
+- Find the root cause with the 5 Whys or a fishbone diagram.
+- In agile, the servant leader (Scrum master) removes impediments and escalates those outside the team's reach.
+- Recognize when a risk has become an issue and move it from the risk register to the issue log.
+- Work with relevant stakeholders on how to resolve it.
+NOTE: When a risk event happens, the risk response or contingency plan is used. If there is no plan, analyze and decide what to do.
+
+## [iii5] Plan and manage risk: the process (ECO III.5)
+A risk is an uncertain event that can help or hurt objectives. Manage risk throughout the project.
+FLOW: Plan risk management > Identify > Analyze (qualitative then quantitative) > Plan responses > Implement > Monitor
+- **Risk management plan:** roles, methods, categories, thresholds and reporting.
+- **Identify:** brainstorming, checklists, SWOT, interviews, assumptions analysis, lessons learned. Include security and sustainability risks.
+- **Risk register:** each risk, cause, owner, probability, impact, response, status.
+- **Qualitative analysis:** score with a probability and impact matrix, rank and prioritize.
+- **Quantitative analysis:** put numbers on it with EMV, decision trees, Monte Carlo simulation, sensitivity (tornado) analysis.
+- **Monitor:** reassess regularly, review reserves, track triggers, audit the process.
+- **Communicate** the status of risk impact to the right audience.
+### Expected monetary value
+EMV = probability x impact. A 20% chance of a $50,000 loss has an EMV of -$10,000. Opportunities have positive values. Add EMVs to size contingency.
+NOTE: If a new risk is spotted, add it to the register, assess it and assign an owner. Do not wait for the next meeting if it is urgent.
+
+## [iii5b] Risk response strategies (ECO III.5)
+After analysis, choose a response for each significant risk. The risk owner carries it out.
+TABLE: Threat response | What it means | Example
+  Avoid | Remove the cause or change the plan | Drop a risky feature
+  Transfer | Shift impact to a third party | Insurance, fixed-price contract
+  Mitigate | Reduce probability or impact | Extra testing
+  Accept | Do nothing, or hold a reserve | Passive: monitor. Active: contingency plan
+  Escalate | Out of project authority, send to the right level | Enterprise-wide issue
+TABLE: Opportunity response | What it means | Example
+  Exploit | Make sure it happens | Assign best staff
+  Share | Partner to capture it | Joint venture
+  Enhance | Raise probability or impact | Add resources early
+  Accept | Take it if it happens | Welcome a bonus
+  Escalate | Out of project authority | Hand to portfolio level
+### Plans and leftovers
+- **Contingency plan:** what to do if the risk event happens (a trigger fires).
+- **Fallback plan:** backup if the first response does not work.
+- **Residual risk:** remains after the response. **Secondary risk:** created by the response.
+- **Reserves:** contingency reserve covers known risks, management reserve covers unknown ones.
+NOTE: Know the difference: mitigate lowers the chance or effect. Transfer moves the effect to someone else but does not remove the risk.
+
+## [iii6] Continuous improvement (ECO III.6)
+Learn as you go, not only at the end.
+- Use lessons learned and retrospectives.
+- Update organizational process assets (OPAs): templates, checklists, lessons.
+- Use PDCA: plan, do, check, act. Kaizen means small continuous improvements.
+- Agile retrospectives end with one to three actions the team commits to try.
+NOTE: If a process keeps failing, find the root cause, change the process, and share the learning.
+
+## [iii7] Support organizational change (ECO III.7)
+Projects often change how people work. Success depends on people adopting the change.
+- Assess the organization's culture: how decisions are made, how open people are to change.
+- Evaluate how change will affect the project and decide the actions needed.
+- Communicate the why. Involve affected people early. Provide training and support.
+- Expect resistance. Listen, answer concerns and address them. Sponsors and leaders visibly back the change.
+- Models such as ADKAR (awareness, desire, knowledge, ability, reinforcement) or Kotter's steps can structure the work.
+NOTE: If a new process meets resistance, first understand the concerns, then engage and support, not simply mandate.
+
+## [iii8] Evaluate external business environment changes (ECO III.8)
+The outside world changes: regulations, technology, geopolitical events, markets, the economy.
+FLOW: Scan for changes > Assess and prioritize impact > Update scope or backlog > Keep reviewing
+- Scan regularly: PESTLE (political, economic, social, technological, legal, environmental) is a handy checklist.
+- Assess how the change affects scope, backlog, schedule, cost and benefits.
+- Prioritize by impact. Take significant changes through change control or backlog reprioritization.
+NOTE: When a new law or market shift appears, assess the impact first, then update the plan through the right process.
+
+# CHEAT SHEETS
+
+[d1] Exam facts and mindset
+- 180 questions, 240 minutes, two 10-minute breaks. 170 scored, 10 unscored pretest.
+- People 33%, Process 41%, Business Environment 26%.
+- About 40% predictive, 60% agile or hybrid, in every domain.
+- FIRST or NEXT: analyze and talk before you act. BEST: pick the most complete, process-fit answer.
+- Servant leadership, collaboration, honest reporting, escalate when beyond authority.
+
+[d1] Conflict modes and leadership
+- **Collaborate** (win-win) is the lasting answer. **Compromise** splits. **Smooth** stresses agreement. **Force** decides, for emergencies. **Withdraw** only cools off.
+- Tuckman: forming, storming, norming, performing, adjourning.
+- New team: more direction. Skilled team: delegate. Agile: servant leader.
+- Power/interest: manage closely, keep satisfied, keep informed, monitor.
+- Channels = n(n - 1) / 2.
+
+[d2] Formula sheet: earned value
+- **CV** = EV - AC. **SV** = EV - PV. Negative is bad.
+- **CPI** = EV / AC. **SPI** = EV / PV. Below 1 is bad.
+- **EAC** = BAC / CPI (trend continues). **AC + (BAC - EV)** (one-off). **AC + new ETC** (new estimate).
+- **ETC** = EAC - AC. **VAC** = BAC - EAC.
+- **TCPI** = (BAC - EV) / (BAC - AC). Above 1 means you must work more efficiently.
+- **EV** = percent complete x BAC. **EMV** = probability x impact.
+
+[d2] Schedule: critical path and float
+- Critical path = longest path = shortest project time. Float is 0.
+- Forward pass gives ES and EF. Backward pass gives LS and LF.
+- Total float = LS - ES or LF - EF.
+- Crash = add resources (cost). Fast track = parallel (risk).
+- Three-point = (O + 4M + P) / 6. SD = (P - O) / 6.
+- Agile: velocity = average points per sprint. Sprints left = remaining points / velocity, round up.
+
+[d2] Agile roles, events and artifacts
+- **Product owner:** value and backlog priority. **Scrum master:** servant leader, removes blockers. **Developers:** self-organizing.
+- Events: sprint, planning, daily scrum (15 min), review, retrospective, refinement.
+- Artifacts: product backlog, sprint backlog, increment. Definition of done.
+- Kanban: limit WIP, track cycle and lead time, read the cumulative flow diagram.
+- Burndown (remaining) and burnup (done vs scope).
+
+[d2] Predictive vs agile vs hybrid
+- Stable requirements, high change cost, regulation: predictive.
+- Changing requirements, need fast feedback: agile.
+- Mixed constraints (fixed hardware, flexible software): hybrid.
+- Tailor to the project, team and organization.
+- Contracts: clear scope fixed price, unclear scope cost plus or flexible, T&M for quick start with a cap.
+
+[d3] Risk responses
+- **Threats:** avoid, transfer, mitigate, accept, escalate.
+- **Opportunities:** exploit, share, enhance, accept, escalate.
+- Contingency plan if it happens. Fallback if the response fails.
+- Residual risk remains. Secondary risk is caused by the response.
+- Contingency reserve (known risks) inside baseline. Management reserve (unknown) outside.
+- Risk becomes an issue when it happens.
+
+[d3] Change control, governance and compliance
+- Change: log, assess impact, decide, implement, update documents, communicate.
+- Impact before decision. Never implement before approval.
+- Agile: product owner reprioritizes the backlog.
+- Escalate per defined thresholds with facts and options.
+- Compliance: identify, classify, find threats, measure, act on gaps.
+- Ethics: responsibility, respect, fairness, honesty.
+
+# FLASHCARDS
+pf1 [I.1] Common vision => A shared picture of the goal and why it matters. Agree it, promote it, keep it current.
+pf2 [I.1] Root cause of a vision mismatch => Ask why repeatedly (5 Whys) or use a fishbone diagram. Fix the cause.
+pf3 [I.2] Collaborate (problem solve) => Work together to a win-win answer. Usually best for lasting solutions.
+pf4 [I.2] Compromise => Each side gives something up. Partial satisfaction for both.
+pf5 [I.2] Smooth (accommodate) => Stress common ground, play down differences. Keeps the peace, may not solve it.
+pf6 [I.2] Force (direct) => One side imposes a decision. Use in emergencies or safety issues.
+pf7 [I.2] Withdraw (avoid) => Step back from the conflict. Short-term cool-off only.
+pf8 [I.2] Ground rules => Team agreed behaviors set early (a team charter). Address violations quickly.
+pf9 [I.3] Servant leadership => Lead by serving: remove blockers, coach, and empower the team. Common in agile.
+pf10 [I.3] Tuckman stages => Forming, storming, norming, performing, adjourning.
+pf11 [I.3] Storming stage => Conflict and push back. Coach, set ground rules, keep the team on goals.
+pf12 [I.3] Situational leadership => Adjust the style to the person and the task.
+pf13 [I.3] RACI => Responsible, Accountable, Consulted, Informed. One accountable person per item.
+pf14 [I.3] Self-organizing team => Decides how to do the work. The leader supports, does not assign tasks.
+pf15 [I.4] Power and interest grid => High/high: manage closely. High power, low interest: keep satisfied. Low power, high interest: keep informed. Low/low: monitor.
+pf16 [I.4] Engagement levels => Unaware, resistant, neutral, supportive, leading.
+pf17 [I.4] Stakeholder register => List of stakeholders with their needs, influence and engagement. Keep it updated.
+pf18 [I.4] When a new stakeholder appears => Identify, analyze, update the register and engagement plan.
+pf19 [I.5] Align expectations => Facilitate discussion so stakeholders share one understanding of scope, quality, time, cost and benefits.
+pf20 [I.6] Manage expectations => Keep aligned: monitor satisfaction, respond fast, use change control for anything new.
+pf21 [I.7] Tacit knowledge => Knowledge in people's heads and experience. Share through working together and mentoring.
+pf22 [I.7] Explicit knowledge => Written down and easy to share: documents, wikis, lessons learned.
+pf23 [I.8] Communication channels => n x (n - 1) / 2. Ten people: 45 channels.
+pf24 [I.8] Push, pull, interactive => Push: email or reports. Pull: portals or wikis. Interactive: meetings or calls.
+pf25 [I.8] Information radiator => A visible display of status, such as a task board or burndown chart.
+pf26 [I.8] Feedback loop => A way to check the message was understood and to adjust.
+pf27 [II.1] Predictive approach => Plan scope, time and cost up front, control changes. Fits stable requirements.
+pf28 [II.1] Agile approach => Iterative and incremental with fast feedback. Fits changing requirements.
+pf29 [II.1] Hybrid approach => Mixes predictive and agile parts. Common in regulated or large programs.
+pf30 [II.1] Iterative vs incremental => Iterative: refine by repeating. Incremental: deliver working pieces in turn.
+pf31 [II.1] Tailoring => Adapting the approach to the project, team, organization and risk.
+pf32 [II.1] Product owner => Owns the backlog and value. Decides priorities.
+pf33 [II.1] Scrum master => Servant leader who coaches the team and removes impediments.
+pf34 [II.1] Daily scrum => 15-minute team sync to adjust the plan for the next 24 hours.
+pf35 [II.1] Sprint review => Show the increment to stakeholders and collect feedback.
+pf36 [II.1] Retrospective => Team reviews how it worked and picks improvements.
+pf37 [II.1] Sprint planning => Choose the sprint goal and the backlog items for the sprint.
+pf38 [II.1] Definition of done => Shared checklist an item must meet to count as finished.
+pf39 [II.1] Increment => Usable, working output that meets the definition of done.
+pf40 [II.1] WIP limit => Kanban cap on work in progress to expose bottlenecks and improve flow.
+pf41 [II.1] Cycle time vs lead time => Cycle time: start to finish of one item. Lead time: request to delivery.
+pf42 [II.1] Burndown vs burnup => Burndown: work remaining. Burnup: work done against total scope.
+pf43 [II.2] WBS => Breaks scope into smaller pieces. 100% of the scope, lowest level is a work package.
+pf44 [II.2] Requirements traceability matrix => Links requirements to sources and deliverables.
+pf45 [II.2] MVP => Minimum viable product: the smallest set of features that delivers value.
+pf46 [II.2] Scope creep => Unapproved additions to scope. Prevent with change control.
+pf47 [II.2] Gold plating => The team adds extras nobody asked for. Avoid.
+pf48 [II.2] Validate scope vs control quality => Validate: customer accepts deliverables. Control quality: team checks correctness.
+pf49 [II.3] MoSCoW => Must, should, could, won't. A simple way to prioritize.
+pf50 [II.3] Benefits management plan => Describes the expected benefits, how and when they are measured, and who owns them.
+pf51 [II.3] Incremental value delivery => Deliver early and often so value arrives sooner and risk drops.
+pf52 [II.4] Crashing => Add resources to shorten the schedule. Costs more.
+pf53 [II.4] Fast tracking => Run activities in parallel that were planned in a row. Adds risk.
+pf54 [II.4] Resource leveling => Adjust to fix over-allocation. May push out the end date.
+pf55 [II.4] Resource smoothing => Adjust within float. Does not change the end date.
+pf56 [II.4] Team charter => Team values, ground rules and working agreements.
+pf57 [II.5] Fixed price contract => Seller carries cost risk. Use when scope is clear.
+pf58 [II.5] Cost plus contract => Buyer carries cost risk. Use when scope is unclear.
+pf59 [II.5] Time and materials => Hourly or unit rates, open ended. Cap it to limit risk.
+pf60 [II.5] Statement of work => Describes what is being bought.
+pf61 [II.5] RFP vs RFQ => RFP: request for proposal (solution). RFQ: request for quote (price).
+pf62 [II.5] Negotiation => Prepare, know your priorities, aim for a fair win-win.
+pf63 [II.6] Analogous estimating => Uses a similar past project. Fast, less accurate.
+pf64 [II.6] Parametric estimating => Unit cost x quantity.
+pf65 [II.6] Bottom-up estimating => Add up the estimates of the pieces. More accurate, slower.
+pf66 [II.6] Contingency reserve => For known risks. Inside the baseline. Project manager controls.
+pf67 [II.6] Management reserve => For unknown unknowns. Outside the baseline. Management approves.
+pf68 [II.6] CPI => EV / AC. Below 1 is over budget.
+pf69 [II.6] SPI => EV / PV. Below 1 is behind schedule.
+pf70 [II.6] CV and SV => CV = EV - AC. SV = EV - PV. Negative is bad.
+pf71 [II.6] EAC (trend continues) => BAC / CPI.
+pf72 [II.6] EAC (one-off overrun) => AC + (BAC - EV).
+pf73 [II.6] EAC (new estimate) => AC + new ETC.
+pf74 [II.6] ETC => EAC - AC.
+pf75 [II.6] VAC => BAC - EAC.
+pf76 [II.6] TCPI (to BAC) => (BAC - EV) / (BAC - AC).
+pf77 [II.7] Cost of quality => Prevention and appraisal (conformance), internal and external failure (nonconformance).
+pf78 [II.7] Quality assurance vs control => QA: process checks. QC: inspecting deliverables.
+pf79 [II.7] Pareto chart => Ranks causes by frequency. Fix the biggest first.
+pf80 [II.7] Fishbone diagram => Cause-and-effect diagram for root causes.
+pf81 [II.7] Control chart rule of seven => Seven points on one side of the mean signal a process problem.
+pf82 [II.8] Critical path => Longest path. Sets minimum project duration. Zero total float.
+pf83 [II.8] Total float => LS - ES or LF - EF. Slip allowed without delaying the end.
+pf84 [II.8] Free float => Slip allowed without delaying the next activity.
+pf85 [II.8] Forward pass => Computes earliest start and finish. EF = ES + duration.
+pf86 [II.8] Backward pass => Computes latest finish and start. LS = LF - duration.
+pf87 [II.8] Lead vs lag => Lead: successor starts early. Lag: successor waits.
+pf88 [II.8] Three-point estimate => (O + 4M + P) / 6. Standard deviation (P - O) / 6.
+pf89 [II.8] Rolling wave planning => Detail the near work, outline the later work.
+pf90 [II.8] Story points => Relative size of a story based on effort, complexity and uncertainty.
+pf91 [II.8] Velocity => Story points done per sprint. Forecast with the recent average.
+pf92 [II.9] Variance analysis => Compare actual with plan and understand why.
+pf93 [II.9] Trend analysis => Look at where performance is heading.
+pf94 [II.10] Closure steps => Acceptance, handover, close contracts, lessons learned, release team, archive.
+pf95 [III.1] Escalation path => Defined route and thresholds for taking issues to higher authority.
+pf96 [III.1] Supportive, controlling, directive PMO => Supports with templates, requires compliance, or runs the projects.
+pf97 [III.1] OPAs => Organizational process assets: policies, templates and past project data.
+pf98 [III.2] Compliance => Meeting laws, regulations, standards and rules such as security, safety and sustainability.
+pf99 [III.3] Change control steps => Log, assess impact, decide, implement, update documents, communicate.
+pf100 [III.3] Change control board => Group with authority to approve or reject changes.
+pf101 [III.3] Configuration management => Tracks versions of documents and deliverables.
+pf102 [III.3] Agile change => Product owner reprioritizes the backlog. Changes between sprints are normal.
+pf103 [III.4] Impediment => Something blocking the team. Servant leader removes it.
+pf104 [III.4] Issue vs risk => Issue: has already happened. Risk: uncertain event that may happen.
+pf105 [III.5] Risk register => Each risk with cause, owner, probability, impact, response and status.
+pf106 [III.5] Risk owner => Person who monitors the risk and carries out the response.
+pf107 [III.5] Qualitative vs quantitative => Qualitative: score and rank. Quantitative: put numbers (EMV, simulation).
+pf108 [III.5] EMV => Probability x impact. Threats negative, opportunities positive.
+pf109 [III.5] Avoid => Threat response: remove the cause or change the plan.
+pf110 [III.5] Transfer => Threat response: shift impact to a third party (insurance, fixed price).
+pf111 [III.5] Mitigate => Threat response: reduce probability or impact.
+pf112 [III.5] Accept => Active: contingency plan or reserve. Passive: just monitor.
+pf113 [III.5] Exploit => Opportunity response: make it happen for sure.
+pf114 [III.5] Share => Opportunity response: partner to capture it.
+pf115 [III.5] Enhance => Opportunity response: raise probability or impact.
+pf116 [III.5] Escalate => Response for risks outside project authority.
+pf117 [III.5] Contingency vs fallback plan => Contingency: if the risk happens. Fallback: if the response fails.
+pf118 [III.5] Residual vs secondary risk => Residual: remains after a response. Secondary: created by a response.
+pf119 [III.6] Retrospective vs lessons learned => Both capture learning. Agile does it every iteration, predictive at phases and closure.
+pf120 [III.6] PDCA => Plan, do, check, act. A cycle of improvement.
+pf121 [III.7] ADKAR => Awareness, desire, knowledge, ability, reinforcement.
+pf122 [III.7] Resistance to change => Listen to concerns, explain why, involve people, train and support.
+pf123 [III.8] PESTLE => Political, economic, social, technological, legal, environmental scan.
+pf124 [III.8] External change response => Assess impact on scope and backlog, prioritize, update via change process.
+
+# QUESTION COUNT BY TASK
+{"I.1":11,"I.2":15,"I.3":15,"I.4":15,"I.5":11,"I.6":12,"I.7":10,"I.8":15,"II.1":24,"II.2":13,"II.3":12,"II.4":12,"II.5":15,"II.6":14,"II.7":11,"II.8":18,"II.9":9,"II.10":8,"III.1":8,"III.2":10,"III.3":13,"III.4":8,"III.5":18,"III.6":6,"III.7":9,"III.8":11}
+
+exec
+/bin/bash -lc "rg -n '—|–|−|DIAGRAM:|FLOW:|TABLE:' review/pmp-notes-input.md && sed -n '1,100p' sources/pmp-eco-2026.txt" in /workspace/cert-prep
+ succeeded in 0ms:
+24:FLOW: Agree vision with key stakeholders > Promote it > Keep it current > Trace confusion to its root cause
+35:FLOW: Identify the source > Analyze the context > Pick and agree a strategy > Share ground rules > Fix rule violations
+36:DIAGRAM: The five conflict modes. Collaborate is usually the best long-term choice.
+37:TABLE: Mode | What it looks like | Use when
+50:TABLE: Style | Short meaning
+59:FLOW: Forming > Storming > Norming > Performing > Adjourning
+74:FLOW: Identify > Analyze power and interest > Plan engagement and communication > Execute > Review and adjust
+75:DIAGRAM: Power and interest grid. Plan effort by where each stakeholder sits.
+86:FLOW: Categorize > Identify expectations > Facilitate discussion > Agree and record
+103:FLOW: Identify critical knowledge > Gather it > Create an environment to share it
+111:FLOW: Define strategy > Promote transparency > Set up feedback loops > Meet reporting needs > Support governance
+122:TABLE: Factor | Predictive | Agile | Hybrid
+129:FLOW: Assess needs, size and complexity > Recommend an approach > Plan the execution strategy > Build the integrated plan > Maintain it with data
+146:TABLE: Role | Main job
+150:FLOW: Backlog refinement > Sprint planning > Daily scrum (15 min) > Sprint review > Retrospective
+151:TABLE: Event | Purpose
+183:FLOW: Collect requirements > Define scope > Get stakeholder agreement > Break down (WBS or backlog)
+195:FLOW: Identify value with stakeholders > Prioritize by value > Deliver in increments > Measure benefits
+209:TABLE: Technique | What it does | Trade-off
+218:FLOW: Make or buy > Plan procurement > Select vendor and contract > Manage and measure performance > Close the contract
+219:TABLE: Contract type | Who carries cost risk | Note
+233:FLOW: Estimate costs > Build the budget baseline > Track spend > Report > Manage variances and reserves
+243:DIAGRAM: Behind schedule and over budget: EV is below PV and below AC.
+244:TABLE: Item | Meaning
+249:TABLE: Formula | Meaning
+274:FLOW: Gather quality requirements > Plan processes and tools > Execute and review > Improve continuously
+275:TABLE: Cost of quality | Examples
+289:FLOW: Define and sequence activities > Estimate > Build the schedule > Baseline > Track and analyze variation
+300:DIAGRAM: Two paths from A to E. The longer one is critical.
+323:FLOW: Pick metrics > Tailor artifacts > Measure and analyze > Communicate > Check artifact effectiveness
+333:FLOW: Check completion criteria > Get stakeholder approval > Confirm readiness to hand over > Close administrative work
+352:FLOW: Confirm requirements > Classify > Find threats > Choose methods > Measure compliance
+361:FLOW: Log the request > Assess impact on scope, time, cost, risk, quality and resources > Decision by the change authority > Implement if approved > Update documents > Communicate status
+372:FLOW: Evaluate impact > Prioritize > Choose an intervention > Remove or minimize it > Track in the log
+382:FLOW: Plan risk management > Identify > Analyze (qualitative then quantitative) > Plan responses > Implement > Monitor
+396:TABLE: Threat response | What it means | Example
+402:TABLE: Opportunity response | What it means | Example
+434:FLOW: Scan for changes > Assess and prioritize impact > Update scope or backlog > Keep reviewing
+PMP
+               ®
+
+
+
+
+Project Management Professional (PMP)   ®
+
+
+
+Examination Content Outline – 2026
+ Project Management Professional
+                (PMP)®
+ Certification Exam Content Outline
+
+
+                   July 2026 PMP® Certification Exam
+                               Update
+
+
+
+Published by:                  Project Management Institute, Inc.
+                               18 Campus Boulevard, Suite 150
+                               Newtown Square, Pennsylvania 19073-3299 USA
+
+
+
+
+     © 2026 Project Management Institute, Inc. All rights reserved.
+     “PMI”, the PMI logo, and “PMP” are marks of Project Management Institute, Inc. For a comprehensive list of PMI marks, contact
+     the PMI Legal Department.
+Table of Contents
+INTRODUCTION ................................................................................................................................................ 4
+
+EXAM CONTENT OUTLINE .................................................................................................................................... 5
+
+DOMAINS, TASKS, AND ENABLERS .......................................................................................................................... 6
+
+         DOMAIN I PEOPLE—33% ..................................................................................................................... 7
+
+         DOMAIN II PROCESS—41% ................................................................................................................... 9
+
+         DOMAIN III BUSINESS ENVIRONMENT—26% ........................................................................................... 11
+
+PMP CERTIFICATION ELIGIBILITY REQUIREMENTS...................................................................................................... 13
+
+PMP CERTIFICATION EXAM INFORMATION ............................................................................................................. 17
+
+TAKING THE PMP CERTIFICATION EXAM ................................................................................................................ 21
+
+RETAKING THE PMP CERTIFICATION EXAM ............................................................................................................. 21
+
+ACKNOWLEDGMENTS ....................................................................................................................................... 22
+
+CONTINUING CERTIFICATION REQUIREMENTS (CCR) PROGRAM .................................................................................... 23
+
+RESOURCES................................................................................................................................................... 23
+INTRODUCTION
+Project Management Institute (PMI) offers a globally recognized professional certification for project managers,
+known as the Project Management Professional (PMP)® certification. PMI exam development processes stand
+apart from other certification programs. PMI aligns its processes with the certification industry’s best practices
+such as those found in the Standards for Educational and Psychological Testing. The PMP® certification is also
+accredited against the internationally recognized ISO/ANSI 17024 standards and ISO 9001 .1
+A key development requirement for a fair and reliable certification exam is an analysis of the job being assessed
+and a market assessment of standards and industry practices. Given that the PMP is a global certification, PMI
+conducted a job task analysis (JTA), which included a criterion-referenced approach to assessing candidates.
+With the emergence of several trends in the profession previously unaddressed in the PMP certification exam,
+such as artificial intelligence (AI), and sustainability, it was critical that PMI evaluate the impacts of these trends
+on professional practice expectations. These trends were used as inputs into the JTA to validate their
+relevance and correlation to tasks included in the PMP certification exam. Validation ensures that each exam
+measures the most critical and frequently performed elements of the project management profession in terms
+of realistic work settings and ways of working identified as likely to lead to project success.
+The PMP certification exam is a vital part of earning this professional certification; thus, it is imperative that
+the exam accurately reflects the practices of project managers. All the questions on the exam have been
+written and extensively reviewed by subject matter experts (SMEs) who hold a valid PMP certification. Scored
+questions are pretested to confirm their utility in assessing test-takers accurately and fairly. These questions
+are mapped to the PMP Certification Exam Content Outline (ECO) to help ensure an appropriate number of
+questions are in place for a valid examination.
+PMI retained Alpine Testing Solutions to develop the global PMP Certification Exam Content Outline. Alpine
+Testing Solutions provides psychometric, test development, and credential management solutions to
+credentialing and educational programs.
+Finally, there are noticeable differences between this updated PMP Certification Exam Content Outline and A
+Guide to the Project Management Body of Knowledge (PMBOK® Guide). The taskforce members were charged
+with outlining critical job tasks of individuals who lead, and direct projects based on their experience and
+pertinent resources. Each candidate is required to apply project management concepts and their own
+experience to on-the-job situations through a series of scenario-based questions. The PMBOK® Guide is a
+combination of content, such as principles that guide behavior, common technical areas, and processes that
+reflect good practice and ways of working, to provide the core knowledge that guides activities associated with
+managing projects. The PMP certification exam assesses a candidate’s ability to think critically and apply those
+practices based on experience leading and managing projects.
+1 Published jointly by the American Education Research Association, National Council on Measurement in Education, and American
+
+Psychological Association. The PMP certification is also accredited by the American National Standards Institute (ANSI) against the
+internationally recognized ISO/IEC 17024 standard: Conformity Assessment—General Requirements for Bodies Operating Certification of
+Persons.
+
+
+
+
+                                         ©2026 Project Management Institute, Inc. All rights reserved.
+
+codex
+## Review findings
+
+**Overall:** The notes cover all 26 ECO tasks at a headline level, but several enablers are only named or get a single sentence. The thinnest areas are quality, procurement strategy and delivery, financial planning, governance, and organizational change.
+
+### Corrections and misleading exam guidance
+
+- **[ii1b], pf34:** “Daily scrum (15 min)” is too categorical: 15 minutes is Scrum’s time-box, not a requirement that every team use that format. Say “A brief daily event for Developers to inspect progress toward the Sprint Goal and adapt their plan; Scrum time-boxes it at 15 minutes.”
+- **[ii1b], pf35:** “Show the increment to stakeholders” makes the Sprint Review sound like a demo-only meeting. Say “Inspect the Sprint’s outcome with stakeholders and consider what to do next.” The team and stakeholders review progress toward the Product Goal.
+- **[ii1b], pf36:** “Retrospective” describes only how the team worked. Include inspection of people, interactions, processes, tools, and the Definition of Done, followed by planning improvements.
+- **[ii1b], pf38:** A Definition of Done is not merely a checklist for an item. Say it is the shared description of the state an Increment must meet to satisfy quality measures.
+- **[ii1b], pf14 and final NOTE:** “The project manager does not assign tasks to a self-organizing team” is too absolute. In Scrum, Developers organize their own work; avoid a blanket rule for every agile or hybrid team. Advise the manager to clarify priorities and constraints, then collaborate with the team on work.
+- **[ii2], pf45:** “MVP ... smallest set of features that delivers value” is an oversimplified definition and could be confused with a minimum marketable product. Say “A minimum viable product is the smallest product or experiment that can test a value hypothesis with users.”
+- **[ii4], pf55:** Resource smoothing does not guarantee the end date will stay unchanged in every schedule. Qualify it: “Adjusts work within available float; it is intended not to affect the critical path or completion date.”
+- **[ii5], pf58:** “Use [cost plus] when scope is unclear” is too prescriptive. Contract choice depends on uncertainty, incentives, market, risk allocation, and procurement rules. Rephrase as a consideration, not a rule; identify the specific type (for example, CPFF or CPIF) when relevant.
+- **[ii6b], d2:** TCPI formula `(BAC - EV) / (BAC - AC)` applies to achieving BAC only while the remaining budget is BAC − AC. If the approved EAC is the target, show `(BAC − EV) / (EAC − AC)` as the corresponding target formula. State the target alongside the formula.
+- **[ii7], pf78:** QA/QC shorthand is too narrow: QA is not just “process checks,” and QC is more than inspection. Say quality assurance evaluates whether the processes can produce required results; quality control checks results against requirements.
+- **[ii7], pf81:** The rule of seven is a possible signal that merits investigation, not proof of a process problem. Say “Seven consecutive points on one side of the mean may indicate a non-random pattern; investigate.”
+- **[ii8], pf88:** Label `(P − O) / 6` as standard deviation **under the PERT estimate**, rather than a universal three-point rule.
+- **[iii5], pf108:** EMV needs signed impact. “A 20% chance of a $50,000 loss” should be written as `0.20 × (−$50,000) = −$10,000`. Do not imply summed EMVs automatically set the contingency reserve; reserve estimates depend on the chosen analysis and governance.
+- **[iii5b], pf112:** Active acceptance does not necessarily mean a contingency plan or reserve is held; it may involve preparing a response or setting aside time/money. Avoid equating acceptance with a reserve.
+- **[iii5b], pf110:** Fixed-price contracts do not simply “shift impact to a third party.” They allocate specified cost risk to the seller, while the buyer retains other risks. Use insurance as the clearer transfer example and qualify contracts.
+- **[iii3], d3:** “Agile: product owner reprioritizes the backlog” is too narrow as a universal change-control rule. Say the product owner manages backlog ordering in Scrum; teams still assess impacts, agreements, and governance. A sprint’s scope can be renegotiated with the Product Owner as learning occurs, provided the Sprint Goal is not endangered.
+- **[iii4], pf103:** An impediment can affect progress without fully blocking it. Replace “Something blocking the team” with “A condition that slows or obstructs progress.”
+- **[iii7], pf121:** ADKAR’s letters are right, but the module name-drops ADKAR/Kotter without explaining when or how to use them. Add a plain-language example or remove the names.
+- **[start], d1:** The split “40% predictive / 60% agile or hybrid” needs a source and a clear label as approximate. Confirm the figures and exam format against the July 2026 ECO before presenting them as PMI facts; distinguish current exam information from this app’s practice setup.
+
+### ECO coverage: no or thin enablers
+
+“Thin” means the topic is mentioned, but the notes give little guidance on how to perform it. The gaps below are specific to the module coverage, not a claim that the topic never appears elsewhere.
+
+- **I.1:** “Break down situations to identify the root cause of a misunderstanding of the vision” is thin: root-cause tools are named, but there is no worked example.
+- **I.2:** “Communicate conflict management principles with the team and external stakeholders” is thin: ground rules are described, but principles are not explicitly communicated to external stakeholders.
+- **I.3:** “Solve problems” is thin; “Represent the voice of the team” is thin; the notes do not explain how to support varied experiences, skills, and perspectives beyond a general diversity statement.
+- **I.4:** “Build trust and influence stakeholders to accomplish project objectives” is thin. Trust gets a brief mention, but no example of influence.
+- **I.5:** “Organize and act on mentoring opportunities” is thin; mentoring appears as an optional example, without how to identify or arrange it.
+- **I.6:** “Align and maintain outcomes to internal and external customer expectations” is thin; the notes emphasize communication and change requests, with little about checking delivered outcomes.
+- **I.7:** “Foster an environment for knowledge transfer” is thin; tools are listed, but the team conditions that enable sharing are not explained.
+- **I.8:** “Support reporting and governance processes” is thin; reporting needs are mentioned, but governance support is not illustrated.
+- **II.1:** “Determine critical information requirements” is thin: sustainability is named, but there are no examples of deciding what information is critical. “Recommend a project execution strategy” and “Collect and analyze data to make informed project decisions” are also thin.
+- **II.3:** “Evaluate delivery options to demonstrate value” is thin; incremental delivery is recommended, but options are not compared.
+- **II.5:** “Verify objectives of the procurement agreement are met,” “Plan and manage the procurement strategy,” and “Develop a delivery solution” are missing or thin. Add acceptance/performance checks, strategy choices, and how the purchased solution will be delivered.
+- **II.6:** “Analyze project financial needs,” “Plan financial reporting,” and “Anticipate future finance challenges” are thin or missing. The module focuses on estimates, baselines, and reserves.
+- **II.7:** “Gather quality requirements,” “Plan quality processes and tools,” “Execute a quality management plan,” “Help ensure regulatory compliance,” “Conduct ongoing quality reviews,” and “Implement continuous improvement” are thin. Add practical examples; the current summary mostly lists tools and quality terms.
+- **II.8:** “Coordinate with other projects and operations,” “Baseline a project schedule,” and “Execute a schedule management plan” are thin or missing.
+- **II.9:** “Identify and tailor needed artifacts,” “Help ensure accessibility of artifacts,” and “Continually assess the effectiveness of artifact management” are thin; “artifacts only create what has value” does not explain tailoring, access, or effectiveness.
+- **II.10:** “Determine criteria to successfully close the project or phase” and “Validate readiness for transition” are thin; add specific acceptance and operational-readiness checks.
+- **III.1:** The ECO’s governance enabler on structure, rules, procedures, reporting, ethics, and policies through OPAs is only partly covered. Add how these elements are established and applied; OPAs are currently just listed.
+- **III.2:** “Use methods to support compliance,” “Determine the necessary approach and actions,” and “Measure the extent” of compliance are thin. Controls and audits are named, but there is no example of choosing an action or measuring compliance.
+- **III.4:** “Prioritize and highlight impediments” and “Reassess continually” are thin; the module says to track issues but gives no prioritization or follow-up method.
+- **III.5:** “Monitor and control risks,” “Execute a risk management plan,” and “Communicate the status of a risk impact” are thin; the process is listed, but an example of updating and communicating a changed risk is absent.
+- **III.6:** “Help ensure continuous improvement processes are updated” is thin; “Update OPAs” is listed without explaining how learning changes a process.
+- **III.7:** “Evaluate the impact of organizational change on the project and determine required actions” is thin; culture and resistance are discussed, but impact assessment and action selection are not.
+- **III.8:** “Continually review the external business environment for impacts on project scope/backlog” is thin; regular scanning is advised, but there is no cadence, ownership, or example.
+
+### Plain-language and presentation
+
+- Terms such as **“organizational process assets,” “requirements traceability matrix,” “rolling wave planning,” “cost of quality,” “configuration management,” “residual risk,”** and **“secondary risk”** are standard exam vocabulary, but the surrounding prose sometimes reads like glossary/prep-site summaries. Keep the terms, then explain each through a short scenario or decision.
+- **Em/en dashes:** none found.
+- **Diagram captions:** `[i2]` says only that a five-mode conflict diagram exists; specify the axes or explain how to read it. `[i4]` identifies the power-interest grid but omits the four quadrant actions from the caption. `[ii6b]` caption is understandable, but give the values or state explicitly that EV < PV and EV < AC. `[ii8b]` caption cannot be checked without the actual diagram; state path durations or label the critical path so the caption can be verified.
+
+## Top 10 fixes
+
+1. Correct Scrum event and Definition of Done descriptions in **[ii1b]**.
+2. Qualify the absolute team-assignment advice in **[ii1b]** and **pf14**.
+3. Fix target-dependent TCPI formulas in **[ii6b]** and **d2**.
+4. Reframe the fixed-price/cost-plus guidance in **[ii5]**, **pf58**, and **pf110**.
+5. Correct EMV sign handling and reserve inference in **[iii5]** and **pf108**.
+6. Make quality assurance/control descriptions more accurate in **[ii7]** and **pf78**.
+7. Expand thin quality task coverage, especially ongoing reviews, compliance, and improvement (**II.7**).
+8. Add procurement strategy, delivery solution, and agreement acceptance coverage (**II.5**).
+9. Add finance planning, reporting, and future-challenge coverage (**II.6**).
+10. Replace or contextualize the exam split and format facts in **[start]** and **d1**.
+tokens used
+23,782
+## Review findings
+
+**Overall:** The notes cover all 26 ECO tasks at a headline level, but several enablers are only named or get a single sentence. The thinnest areas are quality, procurement strategy and delivery, financial planning, governance, and organizational change.
+
+### Corrections and misleading exam guidance
+
+- **[ii1b], pf34:** “Daily scrum (15 min)” is too categorical: 15 minutes is Scrum’s time-box, not a requirement that every team use that format. Say “A brief daily event for Developers to inspect progress toward the Sprint Goal and adapt their plan; Scrum time-boxes it at 15 minutes.”
+- **[ii1b], pf35:** “Show the increment to stakeholders” makes the Sprint Review sound like a demo-only meeting. Say “Inspect the Sprint’s outcome with stakeholders and consider what to do next.” The team and stakeholders review progress toward the Product Goal.
+- **[ii1b], pf36:** “Retrospective” describes only how the team worked. Include inspection of people, interactions, processes, tools, and the Definition of Done, followed by planning improvements.
+- **[ii1b], pf38:** A Definition of Done is not merely a checklist for an item. Say it is the shared description of the state an Increment must meet to satisfy quality measures.
+- **[ii1b], pf14 and final NOTE:** “The project manager does not assign tasks to a self-organizing team” is too absolute. In Scrum, Developers organize their own work; avoid a blanket rule for every agile or hybrid team. Advise the manager to clarify priorities and constraints, then collaborate with the team on work.
+- **[ii2], pf45:** “MVP ... smallest set of features that delivers value” is an oversimplified definition and could be confused with a minimum marketable product. Say “A minimum viable product is the smallest product or experiment that can test a value hypothesis with users.”
+- **[ii4], pf55:** Resource smoothing does not guarantee the end date will stay unchanged in every schedule. Qualify it: “Adjusts work within available float; it is intended not to affect the critical path or completion date.”
+- **[ii5], pf58:** “Use [cost plus] when scope is unclear” is too prescriptive. Contract choice depends on uncertainty, incentives, market, risk allocation, and procurement rules. Rephrase as a consideration, not a rule; identify the specific type (for example, CPFF or CPIF) when relevant.
+- **[ii6b], d2:** TCPI formula `(BAC - EV) / (BAC - AC)` applies to achieving BAC only while the remaining budget is BAC − AC. If the approved EAC is the target, show `(BAC − EV) / (EAC − AC)` as the corresponding target formula. State the target alongside the formula.
+- **[ii7], pf78:** QA/QC shorthand is too narrow: QA is not just “process checks,” and QC is more than inspection. Say quality assurance evaluates whether the processes can produce required results; quality control checks results against requirements.
+- **[ii7], pf81:** The rule of seven is a possible signal that merits investigation, not proof of a process problem. Say “Seven consecutive points on one side of the mean may indicate a non-random pattern; investigate.”
+- **[ii8], pf88:** Label `(P − O) / 6` as standard deviation **under the PERT estimate**, rather than a universal three-point rule.
+- **[iii5], pf108:** EMV needs signed impact. “A 20% chance of a $50,000 loss” should be written as `0.20 × (−$50,000) = −$10,000`. Do not imply summed EMVs automatically set the contingency reserve; reserve estimates depend on the chosen analysis and governance.
+- **[iii5b], pf112:** Active acceptance does not necessarily mean a contingency plan or reserve is held; it may involve preparing a response or setting aside time/money. Avoid equating acceptance with a reserve.
+- **[iii5b], pf110:** Fixed-price contracts do not simply “shift impact to a third party.” They allocate specified cost risk to the seller, while the buyer retains other risks. Use insurance as the clearer transfer example and qualify contracts.
+- **[iii3], d3:** “Agile: product owner reprioritizes the backlog” is too narrow as a universal change-control rule. Say the product owner manages backlog ordering in Scrum; teams still assess impacts, agreements, and governance. A sprint’s scope can be renegotiated with the Product Owner as learning occurs, provided the Sprint Goal is not endangered.
+- **[iii4], pf103:** An impediment can affect progress without fully blocking it. Replace “Something blocking the team” with “A condition that slows or obstructs progress.”
+- **[iii7], pf121:** ADKAR’s letters are right, but the module name-drops ADKAR/Kotter without explaining when or how to use them. Add a plain-language example or remove the names.
+- **[start], d1:** The split “40% predictive / 60% agile or hybrid” needs a source and a clear label as approximate. Confirm the figures and exam format against the July 2026 ECO before presenting them as PMI facts; distinguish current exam information from this app’s practice setup.
+
+### ECO coverage: no or thin enablers
+
+“Thin” means the topic is mentioned, but the notes give little guidance on how to perform it. The gaps below are specific to the module coverage, not a claim that the topic never appears elsewhere.
+
+- **I.1:** “Break down situations to identify the root cause of a misunderstanding of the vision” is thin: root-cause tools are named, but there is no worked example.
+- **I.2:** “Communicate conflict management principles with the team and external stakeholders” is thin: ground rules are described, but principles are not explicitly communicated to external stakeholders.
+- **I.3:** “Solve problems” is thin; “Represent the voice of the team” is thin; the notes do not explain how to support varied experiences, skills, and perspectives beyond a general diversity statement.
+- **I.4:** “Build trust and influence stakeholders to accomplish project objectives” is thin. Trust gets a brief mention, but no example of influence.
+- **I.5:** “Organize and act on mentoring opportunities” is thin; mentoring appears as an optional example, without how to identify or arrange it.
+- **I.6:** “Align and maintain outcomes to internal and external customer expectations” is thin; the notes emphasize communication and change requests, with little about checking delivered outcomes.
+- **I.7:** “Foster an environment for knowledge transfer” is thin; tools are listed, but the team conditions that enable sharing are not explained.
+- **I.8:** “Support reporting and governance processes” is thin; reporting needs are mentioned, but governance support is not illustrated.
+- **II.1:** “Determine critical information requirements” is thin: sustainability is named, but there are no examples of deciding what information is critical. “Recommend a project execution strategy” and “Collect and analyze data to make informed project decisions” are also thin.
+- **II.3:** “Evaluate delivery options to demonstrate value” is thin; incremental delivery is recommended, but options are not compared.
+- **II.5:** “Verify objectives of the procurement agreement are met,” “Plan and manage the procurement strategy,” and “Develop a delivery solution” are missing or thin. Add acceptance/performance checks, strategy choices, and how the purchased solution will be delivered.
+- **II.6:** “Analyze project financial needs,” “Plan financial reporting,” and “Anticipate future finance challenges” are thin or missing. The module focuses on estimates, baselines, and reserves.
+- **II.7:** “Gather quality requirements,” “Plan quality processes and tools,” “Execute a quality management plan,” “Help ensure regulatory compliance,” “Conduct ongoing quality reviews,” and “Implement continuous improvement” are thin. Add practical examples; the current summary mostly lists tools and quality terms.
+- **II.8:** “Coordinate with other projects and operations,” “Baseline a project schedule,” and “Execute a schedule management plan” are thin or missing.
+- **II.9:** “Identify and tailor needed artifacts,” “Help ensure accessibility of artifacts,” and “Continually assess the effectiveness of artifact management” are thin; “artifacts only create what has value” does not explain tailoring, access, or effectiveness.
+- **II.10:** “Determine criteria to successfully close the project or phase” and “Validate readiness for transition” are thin; add specific acceptance and operational-readiness checks.
+- **III.1:** The ECO’s governance enabler on structure, rules, procedures, reporting, ethics, and policies through OPAs is only partly covered. Add how these elements are established and applied; OPAs are currently just listed.
+- **III.2:** “Use methods to support compliance,” “Determine the necessary approach and actions,” and “Measure the extent” of compliance are thin. Controls and audits are named, but there is no example of choosing an action or measuring compliance.
+- **III.4:** “Prioritize and highlight impediments” and “Reassess continually” are thin; the module says to track issues but gives no prioritization or follow-up method.
+- **III.5:** “Monitor and control risks,” “Execute a risk management plan,” and “Communicate the status of a risk impact” are thin; the process is listed, but an example of updating and communicating a changed risk is absent.
+- **III.6:** “Help ensure continuous improvement processes are updated” is thin; “Update OPAs” is listed without explaining how learning changes a process.
+- **III.7:** “Evaluate the impact of organizational change on the project and determine required actions” is thin; culture and resistance are discussed, but impact assessment and action selection are not.
+- **III.8:** “Continually review the external business environment for impacts on project scope/backlog” is thin; regular scanning is advised, but there is no cadence, ownership, or example.
+
+### Plain-language and presentation
+
+- Terms such as **“organizational process assets,” “requirements traceability matrix,” “rolling wave planning,” “cost of quality,” “configuration management,” “residual risk,”** and **“secondary risk”** are standard exam vocabulary, but the surrounding prose sometimes reads like glossary/prep-site summaries. Keep the terms, then explain each through a short scenario or decision.
+- **Em/en dashes:** none found.
+- **Diagram captions:** `[i2]` says only that a five-mode conflict diagram exists; specify the axes or explain how to read it. `[i4]` identifies the power-interest grid but omits the four quadrant actions from the caption. `[ii6b]` caption is understandable, but give the values or state explicitly that EV < PV and EV < AC. `[ii8b]` caption cannot be checked without the actual diagram; state path durations or label the critical path so the caption can be verified.
+
+## Top 10 fixes
+
+1. Correct Scrum event and Definition of Done descriptions in **[ii1b]**.
+2. Qualify the absolute team-assignment advice in **[ii1b]** and **pf14**.
+3. Fix target-dependent TCPI formulas in **[ii6b]** and **d2**.
+4. Reframe the fixed-price/cost-plus guidance in **[ii5]**, **pf58**, and **pf110**.
+5. Correct EMV sign handling and reserve inference in **[iii5]** and **pf108**.
+6. Make quality assurance/control descriptions more accurate in **[ii7]** and **pf78**.
+7. Expand thin quality task coverage, especially ongoing reviews, compliance, and improvement (**II.7**).
+8. Add procurement strategy, delivery solution, and agreement acceptance coverage (**II.5**).
+9. Add finance planning, reporting, and future-challenge coverage (**II.6**).
+10. Replace or contextualize the exam split and format facts in **[start]** and **d1**.

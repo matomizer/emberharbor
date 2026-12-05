@@ -1,0 +1,66 @@
+{
+ "stages": [
+  {
+   "id": "ab731",
+   "name": "AB-731 AI Transformation Leader",
+   "short": "AB-731",
+   "vendor": "Microsoft",
+   "content": "content/ab731.json",
+   "exam": {
+    "date": "2026-11-16",
+    "time": "9:15 AM ET",
+    "fixed": true
+   },
+   "extraDays": {
+    "2026-11-15": 300
+   }
+  },
+  {
+   "id": "gai",
+   "name": "Google Generative AI Leader",
+   "short": "Google",
+   "vendor": "Google",
+   "content": "content/gai.json",
+   "exam": {
+    "date": null,
+    "windowEnd": "2026-12-08",
+    "windowNote": "late Nov to Dec 8, set your date"
+   }
+  },
+  {
+   "id": "pmp",
+   "name": "PMP Project Management Professional",
+   "short": "PMP",
+   "vendor": "PMI",
+   "content": "content/pmp.json",
+   "exam": {
+    "date": "2026-12-29",
+    "time": "9:00 AM ET",
+    "fixed": true
+   },
+   "backups": [
+    "2027-01-03",
+    "2027-01-04"
+   ]
+  },
+  {
+   "id": "csa",
+   "name": "ServiceNow Certified System Administrator",
+   "short": "CSA",
+   "vendor": "ServiceNow",
+   "content": "content/csa.json",
+   "exam": {
+    "date": "2027-01-14",
+    "fixed": true
+   }
+  }
+ ],
+ "rules": {
+  "unlockPct": 85,
+  "unlockMocks": 2,
+  "studyStartHour": 9,
+  "studyEndHour": 14,
+  "defaultDailyMinutes": 180,
+  "fridayMaxMinutes": 180
+ }
+}

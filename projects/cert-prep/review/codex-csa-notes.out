@@ -1,0 +1,1820 @@
+Reading additional input from stdin...
+OpenAI Codex v0.162.1
+--------
+workdir: /workspace/cert-prep
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a1daec-a5d1-7b03-bd26-9b4761396d8c
+--------
+user
+You are a ServiceNow platform expert reviewing study notes for the ServiceNow Certified System Administrator (CSA) mainline exam. The blueprint is in sources/csa-blueprint-2026-01.txt (read it). The notes are in review/csa-notes-input.md (read it all). Do not modify any files.
+
+Report in these sections, concise and specific (quote the exact wrong line, then the fix):
+1. Factual or terminology errors (anything that conflicts with current official ServiceNow docs and training). Pay special attention to: the ACL evaluation order and the Deny-Unless/Allow-If statements, field ACL match order, update set states and what is captured, import set / transform map / coalesce behavior, Workflow Studio (formerly Flow Designer) definitions, request/RITM/catalog task, business rule types, UI policy vs data policy vs client script, CMDB and CSDM statements, save/submit/update/insert behavior, and any overly absolute claims.
+2. Blueprint coverage gaps: for each of the six domains and each sub-topic listed in the blueprint, say whether the notes cover it, thinly cover it, or miss it.
+3. Diagram checks: do the four diagrams (table extension, ACL flow, update set movement, import flow, flow basics) describe the process correctly? (Their text is included in the input as [DIAGRAM] lines.)
+4. Misleading exam advice and release-specific claims that may not hold across release families.
+5. Top 10 fixes in priority order.
+2026-11-14T16:38:25.050908Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.runwayml.com/.well-known/oauth-protected-resource/mcp\", scope=\"api:read_write\", error=\"missing_bearer\", realm=\"runway-mcp\"" })
+codex
+I’ll read the full blueprint and notes, then check current ServiceNow documentation for the specified high risk claims and give you a concise review without changing files.
+exec
+/bin/bash -lc 'cat sources/csa-blueprint-2026-01.txt && cat review/csa-notes-input.md' in /workspace/cert-prep
+ succeeded in 0ms:
+Source: https://learning.servicenow.com/kb?id=kb_article_view&sysparm_article=KB0011554
+KB0011554 v11.0 (Latest Version), 'Updated January 2026', fetched Nov 14, 2026
+
+Updated January 2026
+
+ 
+
+Introduction
+
+The ServiceNow Certified System Administrator Exam Specification document defines the purpose, audience, testing options, exam content coverage, test framework, and prerequisites for earning the Certified System Administrator certification.
+
+ 
+
+Exam Purpose
+
+The ServiceNow Certified System Administrator exam confirms you have the knowledge and skills to configure, implement, and maintain the ServiceNow system. This certification validates their ability to navigate the platform, configure applications, manage databases, and implement self-service and automation. Certified individuals handle data migration, integrations, and customizations to support efficient and scalable ServiceNow operations. 
+
+ 
+
+Exam Audience
+
+The ServiceNow Certified System Administrator exam is available to ServiceNow customers, partners, employees, and others interested in becoming a ServiceNow Certified System Administrator. Here is the recommended experience:
+
+Industry experience with database concepts and system management. 
+System administrator role and/or access to ServiceNow administrative applications and modules. 
+Some knowledge of IT Help Desk processes and the incident, problem, and change workflows are also helpful. 
+Three to six months of experience using and/or maintaining a ServiceNow instance.
+
+ 
+
+Exam Preparation
+
+Exam questions are based on official ServiceNow training materials and the ServiceNow Product documentation. Study materials posted elsewhere online are not official and should not be used to prepare for the examination.
+
+ServiceNow recommends completing these training course(s) in preparation for the Certified System Administrator exam.
+
+Welcome to ServiceNow
+ServiceNow Administration Fundamentals
+
+ 
+
+
+Additional Resources
+
+In addition to the above, these additional resources are valuable in preparation for the exam.
+
+Credentialing Program Guide – a resource to guide you through the entire certification process
+
+Official practice exams are available through our trusted partner, MeasureUp — please refer to Knowledge Article KB0013408 for more information on how to access them.
+
+ 
+
+Exam Scope
+
+This table shows the exam domains, weightings, sub-topics, and the percentage of questions represented in each domain. The listed sub-skills should NOT be considered an all-inclusive list of the exam content. 
+
+ 
+
+Number of Domains  
+
+	
+
+Exam Domain 
+
+	
+
+Percent of Exam
+
+
+
+
+1
+
+  	
+
+Platform Overview and Navigation
+
+ServiceNow Platform overview
+Platform capabilities and services
+The ServiceNow Instance
+Next Experience Unified Navigation
+	
+
+7%
+
+  
+
+
+2
+
+  	
+
+Instance Configuration
+
+Installing applications and plugins
+Personalizing/customizing the instance
+Common user interfaces in the Platform
+	
+
+10%
+
+  
+
+
+3
+
+  	
+
+Configuring Applications for Collaboration
+
+Lists, Filters, and Tags
+List and Form anatomy 
+Form Configuration
+Form templates and saving options
+Advanced Form Configuration
+Task Management
+Visual Task Boards (VTBs)
+Visualizations, Dashboards, and Platform Analytics
+Notifications
+	
+
+20%
+
+  
+
+
+4
+
+  	
+
+Self Service & Automation
+
+Knowledge Management 
+Service Catalog 
+Workflow Studio
+Virtual Agent
+	
+
+20%
+
+  
+
+
+5
+
+  	
+
+Database Management and Platform Security
+
+Data Schema
+Application/Access Control 
+Importing Data 
+CMDB and CSDM
+Security Center
+Shared Responsibility Model
+	
+
+30%
+
+  
+
+
+6
+
+  	
+
+Data Migration and Integration
+
+UI Policies 
+Business Rules 
+System update sets 
+Scripting in ServiceNow
+	
+
+13%
+
+  
+
+
+ Total
+
+	
+
+100%
+
+ 
+Exam Registration
+
+
+
+Step 1: Register for your exam 
+
+Registration = payment. This step secures your exam attempt. Learning credits and credit card payments are accepted. Instructor-led training completion includes one free exam attempt. Discounted exam pricing may be available through associated company benefits.  
+Click here to register for the CSA exam. 
+You can register at any time. Once registered, you have 90 days to schedule and complete your exam. 
+Exam fees are non-refundable. Register only when you are prepared to schedule your exam. 
+
+
+
+Step 2: Schedule your exam 
+
+Click here to register for the CSA exam. Note: ServiceNow provides reasonable accommodation to individuals with disabilities or English as a Second Language (ESL) while taking the certification exam. 
+
+
+Schedule within 90 days. After registration, you must schedule your exam appointment and complete your exam within 90 days. 
+ 
+
+Step 3: Choose your exam delivery method 
+
+From the My Exams page, you will be directed to Pearson.
+Choose to take your exam at a Pearson test center or online with OnVUE, where proctors observe via a webcam. 
+
+ 
+
+Step 4: Complete your exam  
+
+ If you do not complete your exam within 90 days, your registration will expire, and you will need to register and pay the full exam fee again (start at step 1 again). 
+
+ 
+
+Exam Structure
+Exam Duration
+
+The exam duration is 90 minutes.
+
+Number of Items
+
+The exam consists of 60 questions.
+
+ 
+
+Multiple Choice (single answer)
+
+For each multiple-choice question on the exam, there are at least three possible responses. Select the correct response. 
+
+
+
+Multiple Select (select all that apply)
+
+There are at least four possible responses for each multiple-select question on the exam. The question will state how many responses should be selected. Select ALL correct responses. Partial credit is not provided.
+
+ 
+
+Exam Result
+
+An exam result notification is immediately displayed as a *conditional pass or fail after completing and submitting the exam.  
+
+In addition, an exam result report is available and shows your exam result and the percentage of items in each section you answered correctly. Your exam result is conditional, meaning your results are preliminary and may be updated upon final review.  
+
+*A conditional result means the exam can be audited and reviewed at any time, and the certification may be revoked after investigation if it is found that the ServiceNow Test Security Policies have been violated.    
+
+ Understanding Your Results: 
+
+ 
+Each question on the exam is worth one point. Your total score is compared to a predetermined cut score - this score is not publicly shared and is not always 70%  - to determine a pass or fail outcome. The section percentages on the exam result notification show how you performed in each domain, but they do not determine your overall result, should not be averaged, and do not indicate expertise. 
+
+If You Pass: 
+You will earn the Certified System Administrator certification and receive a Credly digital badge to showcase your achievement. 
+
+
+To maintain your certification, complete annual maintenance exams (deltas) and pay the yearly Certification Maintenance Program (CMP) fee.
+
+ 
+
+If You Do Not Pass: 
+
+
+Review the exam blueprint and the recommended training before retaking the exam. 
+The retake policy requires a waiting period between attempts and payment of the exam fee for each attempt. 
+Refer to the Credentialing Program Guide for full retake details.
+ 
+
+ 
+
+Sample Questions
+Sample Item #1
+
+Which of these applications is available to all users? 
+
+A. Change 
+
+B. Incident 
+
+C. Facilities 
+
+D. Self Service 
+
+Answer: D
+
+ 
+
+Sample Item #2
+
+Which module displays a list of tasks assigned to a user’s group, but not yet assigned to an individual user? 
+
+A. My Teams Work 
+
+B. My Groups Work 
+
+C. My Groups Tasks 
+
+D. My Teams Tasks 
+
+Answer: B
+
+ 
+
+Sample Item #3
+
+What is the definition of transform maps in ServiceNow?
+
+A. A map that is used to store the history of the incident records 
+
+B. A map used to add data to encrypted fields 
+
+C. A map used to trigger Business Rules before the data is queued in the outbound Web Service 
+
+D. A map to determine relationships between fields displaying in an Import Set to fields in an existing table 
+
+Answer: D
+
+ 
+
+Sample Item #4
+
+Multiple Choice, Single Line Text, and Select Box are what type of elements in ServiceNow? 
+
+A. Order Guides 
+
+B. Request Types 
+
+C. Variable Types 
+
+D. Related Lists 
+
+Answer: C
+
+ 
+
+Sample Item #5
+
+What is the language used for scripting in ServiceNow? 
+
+A. Java 
+
+B. AngularJS 
+
+C. JavaScript 
+
+D. Jelly 
+
+Answer: C
+
+
+
+## [d1-platform] domain d1: The platform and your instance
+ServiceNow is a cloud platform that runs business workflows on one shared data model. IT service management is the best-known use, but the same platform runs HR, customer service, security and custom apps.
+### Key ideas
+- **Instance:** your own copy of the platform, with its own database and its own web address (name.service-now.com). Each customer has its own instance, not a shared one.
+- **Many instances per customer:** most companies have a development, a test and a production instance. Changes are built in dev, tested, then moved to production.
+- **One platform, one data model:** applications share tables, users, and the CMDB, so a change record can point at the same configuration item an incident uses.
+- **Capabilities and services:** workflow automation, low-code app building, service catalog, knowledge, reporting and analytics, integrations, AI assistance, and the CMDB.
+NOTE: Exam habit: "instance" means one customer's running copy of the platform. "Platform" means the product as a whole.
+
+## [d1-nav] domain d1: Next Experience navigation
+The Next Experience is the current look of the platform. Its navigation is called **Unified Navigation**.
+- **All menu / application navigator:** the list of applications and their modules. Type in the filter box to find a module fast.
+- **Favorites and history:** pin the modules you use most. History shows what you opened lately.
+- **Global search:** one search box in the banner that searches records, knowledge and more.
+- **Banner:** holds the logo, search, help and your profile. The profile menu is where you set preferences, **elevate roles** and **impersonate** another user if you have permission.
+- **Workspaces:** focused work screens for fulfillers, opened from the menu. Classic forms and lists still work.
+### Handy typing tricks
+- Type **incident.list** in the navigator filter to open the incident list.
+- Type **incident.do** to open a new incident form.
+NOTE: Applications group modules. A module is one link, such as a list, a form or a report.
+
+## [d2-install] domain d2: Installing applications and plugins
+An administrator adds features to an instance by installing applications and activating plugins.
+- **Application Manager:** shows installed apps, apps available from the ServiceNow Store, and updates. You can install, update and uninstall from there.
+- **Plugin:** optional platform features that an admin activates. Some are on by default, some are not. Activation can take time and installs tables, roles and settings.
+- **Scope:** an application's private namespace. A **scoped** app keeps its tables and scripts apart from other apps (names start with x_). The **global** scope is shared.
+- **Admin role needed:** installing and activating requires the admin role.
+- **Do it in a lower instance first:** try new apps in dev or test before production.
+NOTE: Installing an app is not the same as personalizing the instance. Installing adds features. Personalizing changes how they look and behave.
+
+## [d2-personalize] domain d2: Personalizing and customizing the instance
+- **System properties:** settings stored as name and value pairs that change platform behavior, set by an admin.
+- **Branding and themes:** logo, colors and the Next Experience look can be configured by admins. Users can pick light or dark mode in their preferences.
+- **User preferences:** each user can personalize their own list columns, form layout and settings. These affect only that user.
+- **Customize vs personalize:** customization is an admin change for everyone (layout, rules, tables). Personalization is one user's own view.
+- **Dashboards and homepages:** dashboards hold reports and widgets on tabs. Users can build their own and share them.
+NOTE: If a question says "for all users", think admin customization. If it says "only for me", think personalization.
+
+## [d2-ui] domain d2: Common user interfaces
+Interface | Who uses it | What it is
+Next Experience (platform UI) | Admins and fulfillers | The main UI with the navigator, lists and forms
+Workspaces | Fulfillers such as agents | Task-focused screens with lists and records side by side
+Service Portal / Employee Center | End users and employees | Self-service sites built from widgets and pages
+Mobile | Anyone on a phone | The ServiceNow mobile apps
+- End users usually use a **portal** to ask for help, search knowledge and open the catalog.
+- **Fulfillers** work records in the platform UI or a workspace.
+- The same record can be seen in different UIs. The data does not change.
+
+## [d3-lists] domain d3: Lists, filters and tags
+A **list** shows many records of one table in rows. A **form** shows one record.
+- **Filter:** a condition builder with fields, operators and values. Add AND or OR conditions. Run it to narrow the list.
+- **Breadcrumbs:** show the active filter. Click one to back out of a condition.
+- **Save a filter:** keep it as a personal or shared favorite for reuse.
+- **Column search and sort:** search a column, or sort ascending or descending.
+- **Group by:** group list rows by a column to see them in sections.
+- **Personalize the list:** the gear icon lets you add, remove and reorder columns for yourself.
+- **List editing:** double click a cell to edit in place, if allowed.
+### Tags
+- A **tag** is a label you add to records so you can find or group them later.
+- Tags can be private to you or visible to others, depending on how you set the tag.
+- Filter a list by tag to see all records carrying it.
+NOTE: Filter changes what you see. It never deletes data.
+
+## [d3-forms] domain d3: List and form anatomy
+- **Form header:** the record's identity and the form buttons (UI actions).
+- **Fields:** the data, grouped in **sections** (tabs).
+- **Related lists:** lists of records connected to this one, shown at the bottom, such as tasks linked to an incident.
+- **Context menu:** the form header menu has actions like Save and Copy.
+- **Mandatory, read-only and visible:** fields can be required, locked or hidden by form rules.
+- **Activity stream:** a time-ordered history of field changes, work notes and comments.
+### Parts of a list
+- Column headers, the filter bar, breadcrumbs and a row per record.
+- **New** button to create a record, and a context menu on each row.
+
+## [d3-formconfig] domain d3: Form configuration
+- **Form Layout:** choose which fields appear and their order. Admin change for everyone using that view.
+- **Form Designer:** drag-and-drop editor to add fields, sections and related lists.
+- **Personalize form (gear):** a user can hide optional fields for themselves only.
+- **Related lists:** you can add or remove them on a form.
+- **Fields vs types:** a field has a type such as string, choice, reference or date. A **reference** field points to a record in another table.
+- **Form sections:** group fields so a long form stays readable.
+NOTE: Admin layout changes are captured in an update set so they can be moved. A user's personalization is not.
+
+## [d3-templates] domain d3: Form templates and saving options
+- **Template:** saved field values that fill in a form with one click. Use it for repeat work, for example a standard password-reset incident.
+- Templates can be created from a filled form and shared with a group.
+- **Save:** saves the record and stays on the form.
+- **Submit** (new record) or **Update** (existing record): saves and goes back to the list.
+- **Insert / Insert and Stay:** save a copy of the current record as a new record. Insert returns to the list. Insert and Stay opens the copy.
+NOTE: Template fills values. It does not run rules. A rule still runs when you save.
+
+## [d3-advforms] domain d3: Advanced form configuration
+- **Views:** different layouts of the same form for different audiences, such as a simple self-service view and a detailed fulfiller view.
+- **UI actions:** buttons, links or context menu items on forms and lists that run a script.
+- **UI policies:** make fields mandatory, read-only or hidden depending on conditions, on the client side.
+- **Form formatters and annotations:** add extra elements, such as a label or a note, to a form.
+- **Dictionary:** each field's definition (type, length, default value, mandatory) lives in the dictionary. A child table can **override** a field's settings.
+- **Choice lists:** a field with fixed options. Choices come from the choice table.
+NOTE: Tip: a form view changes which fields show. It does not change who can read the data. ACLs do that.
+
+## [d3-task] domain d3: Task management
+Many process tables extend **task**: incident, problem, change request and others. They share fields like number, state, assigned to, assignment group and priority.
+- **Number:** auto-generated with a prefix (INC, PRB, CHG).
+- **Assignment:** records go to a group and then to a person. **Assignment rules** and **data lookup rules** can set these fields automatically.
+- **Priority:** commonly set from impact and urgency using a priority lookup.
+- **Work notes vs additional comments:** work notes are internal. Additional comments are visible to the customer.
+- **SLA:** a service level agreement tracks time against a target. It starts, pauses and stops based on conditions.
+- **Approvals:** an approval record asks a person or group to approve or reject. The record waits for the result.
+- **States:** commonly New, In Progress, On Hold, Resolved, Closed and Canceled.
+- **My Work** shows tasks assigned to you. **My Groups Work** shows tasks assigned to your groups.
+NOTE: When a field is defined on task, every child table has it too.
+
+## [d3-vtb] domain d3: Visual Task Boards
+A **Visual Task Board (VTB)** shows tasks as cards on a board, like a kanban board.
+- **Cards** are tasks or notes. **Lanes** are columns that group cards.
+- On a **flexible** board, cards are real records from a table and lanes group by a field such as state. Moving a card changes the field.
+- On a **freeform** board, you create your own cards and lanes. Cards are not tied to records.
+- Boards can be personal or shared with a team.
+NOTE: Dragging a card on a flexible board updates the underlying record.
+
+## [d3-viz] domain d3: Reports, dashboards and Platform Analytics
+- **Report:** a chart or list built from a table. Types include bar, pie, line, list, single score and pivot.
+- **Dashboard:** a page of visualizations. You can add tabs and share it with users or groups.
+- **Platform Analytics:** the current experience for building analytics dashboards and visualizations, and it brings Performance Analytics ideas such as indicators and trends into the same area.
+- **Performance Analytics:** tracks a metric over time (a time series) so you can see trends. It needs a license.
+- **Scheduled reports:** email a report on a schedule.
+- **Sharing:** reports can be private, shared with users or groups, or made visible to roles.
+NOTE: A report shows data as of now. Trends over time are what Performance Analytics adds.
+
+## [d3-notify] domain d3: Notifications
+A notification is an email, push or SMS message that the platform sends when something happens.
+FLOW: Something happens (record change or event) > Notification conditions match > Recipients are found > Message is built from the template > Email goes out
+### Three parts of a notification record
+Part | What it sets
+When to send | Record inserted or updated, or an event fired, plus conditions
+Who will receive | Users, groups, users in a field, or event parameters
+What it will contain | Subject, message, email template, email script
+- **Event:** a named signal. A notification can be set to send when an event fires. Events are registered in the event registry and queued by script.
+- **Email logs:** System Logs show every sent and received email, so you can trace why a message did or did not go out.
+- **User preferences:** users can turn some notifications off, but mandatory ones cannot be disabled.
+- **Inbound email actions:** rules that turn incoming emails into records or updates.
+NOTE: If an email did not send, check the active flag, the conditions, the recipients, and the email log.
+
+## [d4-knowledge] domain d4: Knowledge Management
+- **Knowledge base:** a container of articles with an owner and managers.
+- **Article:** one piece of content. It follows a workflow, for example Draft, Review, Published.
+- **User criteria:** who can read and who can contribute. It can use users, groups, roles, companies, or other conditions.
+- **Categories** organize articles inside a knowledge base.
+- **Versions:** an article keeps versions, and the published version is the one readers see.
+- **Feedback:** users can rate and comment on an article. Authors use it to improve content.
+- **Attach to a record:** a fulfiller can attach an article to an incident so the caller sees the answer, and can create a new article from an incident.
+- **Knowledge blocks:** reusable pieces of content shared by many articles.
+NOTE: Access to an article is controlled by user criteria on the knowledge base, not by the form view.
+
+## [d4-catalog] domain d4: Service Catalog
+The **Service Catalog** lets users request things from a menu, such as a laptop or software.
+Object | What it does
+Catalog item | One thing a user can order
+Variables | Questions asked when ordering (single line text, multiple choice, select box, reference, checkbox, date)
+Variable set | A reusable group of variables shared by several items
+Record producer | A catalog form that creates a record in another table, such as an incident
+Order guide | Several items ordered together in one request, with rules for what to include
+Catalog client script / UI policy | Change variable behavior on the order form
+### What gets created when someone orders
+FLOW: Request > Requested item (RITM) > Catalog task(s)
+- **Request [sc_request]:** the whole order. **Requested item [sc_req_item]:** one item in that order. **Catalog task [sc_task]:** a unit of work to fulfill an item.
+- **Fulfillment** is usually done with a flow that triggers on the catalog item.
+- **User criteria** can limit who sees an item or category.
+- **Approvals** can be added so the request waits for approval before fulfillment.
+NOTE: Record producer makes a record in a table. Catalog item makes a request and RITM. This is a favorite exam contrast.
+
+## [d4-flow] domain d4: Workflow Studio (formerly Flow Designer)
+**Workflow Studio** is the low-code automation builder. It replaced the older Workflow Editor. You build with clicks, not code.
+[DIAGRAM] caption: A flow: trigger, then actions and flow logic. Data pills pass values between steps. ; text in diagram: 
+ / Trigger / record created, schedule, catalog / 
+ / 
+ / Action / Look Up Records / 
+ / 
+ / Flow logic / If priority is 1 / 
+ / 
+ / Action: Ask for Approval / 
+ / Action: Send Email / 
+ / Data pills carry values from earlier steps to later steps. / 
+ / A subflow has no trigger and is called by flows or scripts.
+Part | Meaning
+Flow | A trigger plus a sequence of actions and flow logic
+Trigger | What starts the flow: record created or updated, a schedule, or an application trigger such as Service Catalog
+Action | A reusable operation, such as Create Record, Update Record, Look Up Records, Ask for Approval, Send Email
+Flow logic | If, Else, For Each, wait conditions, and ways to control the order
+Subflow | A reusable set of steps with no trigger, with inputs and outputs, called from a flow or script
+Data pill | A value from an earlier step that you drop into a later step
+- **Spokes** are packs of actions for an app or system, such as Slack. Integration Hub adds more integration actions.
+- Use a **flow** when the same trigger always starts the same work. Use a **subflow** when you need to start it on demand with inputs.
+- **Test** a flow before you activate it. **Publish** (activate) it so it runs.
+- Flows normally run as the user who triggers them. **Flow roles** can grant extra access to the flow only.
+- Record triggers do not fire for records changed by applying an update set or importing XML.
+- Review the **execution** details to see what ran and where it failed.
+NOTE: Flow has a trigger. Subflow has none. Action does one job. These three definitions are the core.
+
+## [d4-va] domain d4: Virtual Agent
+- **Virtual Agent** is a chat bot that helps users get answers or do tasks in a conversation.
+- **Topic:** a conversation flow built for one goal, such as resetting a password.
+- **Topic blocks:** reusable parts of a topic, such as a question or an action.
+- **NLU (natural language understanding):** helps the bot figure out which topic the user means from what they type.
+- **Channels:** where users chat, such as a portal or a messaging app.
+- **Live agent handoff:** passes the chat to a person when the bot cannot help.
+NOTE: Virtual Agent uses topics. Flows and the catalog can be used inside a topic.
+
+## [d5-schema] domain d5: Data schema: tables, fields and records
+[DIAGRAM] caption: Table extension: incident, problem and change request extend task and inherit its fields. ; text in diagram: 
+ / task / number, state, assigned_to / 
+ / incident / adds caller, category / 
+ / problem / adds known error / 
+ / change_request / adds risk, type / 
+ / 
+ / Child tables inherit every field of task, then add their own / 
+ / 
+ / Table = rows (records) and columns (fields) / 
+ / Record: number INC0010001 | state In Progress | sys_id 32 characters / 
+ / Field definitions live in the dictionary. sys_id is unique per record.
+- **Table:** stores records. **Field (column):** one data item. **Record (row):** one entry.
+- **sys_id:** a unique 32-character ID that every record gets.
+- **Extension:** a child table inherits the parent's fields. Task is the parent of incident, problem and change.
+- **Dictionary:** each field's definition lives in the dictionary. A child can **override** a field's attributes.
+- **Reference field:** stores the sys_id of a record in another table and shows its display value.
+- **Display value:** each table has one field marked as the display field.
+- **Choice list:** a field with a fixed set of values.
+- **Custom tables** get a prefix: u_ in global scope, or x_ plus the app scope in a scoped app.
+- **Schema map:** a diagram of a table and its relationships.
+NOTE: Extending a table does not copy records. Each child table holds its own rows. Common fields come from the parent.
+
+## [d5-access] domain d5: Users, groups and roles
+- **User:** a person with an account. **Group:** a set of users. **Role:** a named permission.
+- A user gets roles directly or through the groups they belong to.
+- **Role containment:** a role can contain other roles, so having the container role gives the contained ones.
+- **admin:** a very powerful role. Some actions also require **elevating** to the **security_admin** role.
+- **Impersonating** another user lets an admin test what they see.
+- Roles are checked by ACLs, so adding a role changes what a user can read and write.
+NOTE: Group membership is the clean way to give roles. Assign the role to the group, then add people.
+
+## [d5-acl] domain d5: Access control rules (ACLs)
+An **ACL** (access control rule) decides who can **create, read, write or delete** a table, record or field.
+[DIAGRAM] caption: ACL evaluation. Table ACLs are checked first, then field ACLs. A rule needs its role, condition and script to all pass. ; text in diagram: 
+ / User requests a record or field / 
+ / 
+ / 1. Table-level ACLs first / most specific table, then parent table, then * / 
+ / 
+ / 2. Then field-level ACLs / table.field, parent.field, *.field, table.*, parent.*, *.* / 
+ / 
+ / 3. In each level: Deny-Unless ACLs first / any one that fails means access denied / 
+ / 
+ / 4. Then Allow-If ACLs / at least one matching rule must pass / 
+ / Each ACL needs ALL that apply to pass: / 
+ / role (empty list passes)  +  condition  +  script (answer = true) / 
+ / Users must pass the table ACL and the field ACL.
+- **Decision type:** Allow-If grants access when the rule's requirements are met. Deny-Unless denies access unless they are met.
+- **Requirements:** the user must have one of the listed roles (an empty list passes), meet the condition, and the script must evaluate to true. All of them must pass.
+- **Order:** Deny-Unless ACLs are checked before Allow-If ACLs. Rules are matched from the most specific to the most general.
+- **Field order:** table.field, then parent.field, then *.field, then table.*, then parent.*, then *.*.
+- **Table first:** a user must pass the table ACL before the field ACL is checked.
+- **Admin overrides:** a setting that lets the admin role pass that rule automatically.
+- **Wildcards:** * means all tables or all fields. For example incident.* covers every incident field.
+- **Several rules can apply.** If the user fails every matching rule, access is denied. If nothing matches, access is granted.
+NOTE: A wrong ACL can lock out everyone, so test as a normal user by impersonating one. Admin does not always bypass an ACL.
+
+## [d5-security] domain d5: Security Center and the shared responsibility model
+- **Security Center:** a place to review how secure your instance is, with security posture dashboards and recommendations. Admins use it, and a read-only role is available.
+- **Shared responsibility model:** ServiceNow and the customer split security duties.
+ServiceNow is responsible for | The customer is responsible for
+The cloud platform, data centers and infrastructure | Who has access: users, roles and ACLs
+Providing security tools and monitoring features | Secure configuration and settings of the instance
+Platform upgrades and patches being available | Applying upgrades and patches, and securing integrations and MID Servers
+NOTE: If the question is about who can see a record, it is the customer's job. If it is about the data center, it is ServiceNow's.
+
+## [d5-import] domain d5: Importing data: import sets and transform maps
+Imports bring outside data into ServiceNow tables safely. The data always goes through a staging table first.
+[DIAGRAM] caption: Import flow: data source, import set table (staging), transform map, then the target table. ; text in diagram: 
+ / Data source / file, JDBC, REST / 
+ / Load data / creates an import set / 
+ / Import set table / staging rows / 
+ / 
+ / Transform map / field maps + scripts / 
+ / 
+ / Coalesce? / match on key field / 
+ / 
+ / Target table / sys_user, incident / 
+ / 
+ / match: update / no match: insert / 
+ / Raw data never goes straight to the target table. / 
+ / It lands in a staging table, then a transform map moves it.
+Piece | What it is
+Data source | Where data comes from: a file such as CSV or Excel, a database via JDBC, or a REST call
+Load data | Reads the source and fills a new import set
+Import set table | A staging table that holds raw rows
+Transform map | A set of field maps that decide which source column goes to which target field
+Field map | One link from a source field to a target field
+Coalesce | Match on a unique target field. A match updates the record. No match inserts a new one
+Transform script | Script that runs at a point in the transform, such as onBefore
+- The import set table is created from the first load. Data lands as raw text rows.
+- **Coalesce** only on fields that are truly unique. If more than one record matches, only the first is updated.
+- For updates only, an onBefore script can ignore rows when the action is insert.
+- **Scheduled imports** run a data source on a schedule and transform automatically.
+- The transform result for each row can be inserted, updated, ignored, skipped or an error.
+NOTE: Know the order: data source, load, import set table, transform map, target table.
+
+## [d5-cmdb] domain d5: CMDB and CSDM
+- **CMDB:** the Configuration Management Database. It stores **configuration items (CIs)** such as servers, apps and network devices, and the **relationships** between them.
+- **CI class:** CIs sit in a class hierarchy. Servers and computers are classes that extend a base CI table.
+- **Relationships:** show dependencies. For example an app runs on a server. These help in impact analysis for incidents and changes.
+- **Discovery and Service Mapping:** tools that find CIs and map services automatically.
+- **CMDB Health:** checks data quality with measures such as completeness, correctness and compliance.
+- **Identification and reconciliation:** rules that prevent duplicate CIs and decide which data source wins.
+- **CSDM (Common Service Data Model):** ServiceNow's standard way of organizing CMDB data and services so products work together. It groups data into domains such as foundation data, design, build, service delivery and consumption. Names changed across versions, so learn the idea: a shared model that links business services to the technology that runs them.
+NOTE: CMDB = the data. CSDM = the recommended structure for that data.
+
+## [d6-uipolicy] domain d6: UI policies and client scripts
+- **UI policy:** rules that run **in the browser** to make fields mandatory, read-only or visible when a condition is true.
+- **Reverse if false:** undoes the actions when the condition becomes false.
+- **On load:** run the policy when the form loads, not only on change.
+- **Scripts:** a UI policy can also run a script for more complex needs.
+- **Client script:** JavaScript in the browser. Types are onLoad, onChange, onSubmit and onCellEdit.
+- **Data policy:** enforces rules **on the server**, so it applies to imports and web services too, not only the form.
+Need | Use
+Show, hide or require a field, no code | UI policy
+Browser logic that needs code | Client script
+Rule that must hold for imports and APIs | Data policy
+NOTE: UI policies work only in the browser forms. A data policy is the one that also guards imports.
+
+## [d6-br] domain d6: Business rules
+A **business rule** is server-side script that runs when a record is displayed, inserted, updated, deleted or queried.
+When | Runs | Typical use
+Display | When a form loads, before it shows | Pass data to a client script
+Before | Before the record is saved | Change or validate field values
+After | After the record is saved | Update other records
+Async | After saving, in the background | Slow or non-urgent work
+- **Condition:** decide whether the rule runs at all.
+- **current:** the record being saved. **previous:** the record's values before the change.
+- **Order:** a number that sets the run order. Lower runs first.
+- Do not call current.update() in a before rule. Saving happens anyway.
+- Use a flow for no-code automation. Use a business rule when you need server-side script.
+NOTE: Before rules change the record before it is written. After rules react to a change that is already saved.
+
+## [d6-updatesets] domain d6: Update sets
+An **update set** is a package that records configuration changes so you can move them to another instance.
+[DIAGRAM] caption: Update set life: build in dev, mark Complete, retrieve into test, preview, then commit. ; text in diagram: 
+ / Dev instance / current update set captures changes / 
+ / Mark Complete / state In progress to Complete / 
+ / 
+ / Export XML or retrieve / from the remote instance / 
+ / 
+ / Test: Loaded / retrieved update set / 
+ / 
+ / Preview / finds collisions and missing items / 
+ / Commit / applies changes to this instance / 
+ / 
+ / 
+ / Resolve every preview problem first. A committed set can be backed out.
+- You work in a **current** update set. Changes to configuration (forms, rules, scripts, tables) are captured in it.
+- **Complete** it when finished. Then move it by retrieving it from the dev instance, or exporting and importing an XML file.
+- On the target instance it is **Loaded**, then **Previewed**, then **Committed**.
+- **Preview** checks for problems such as a newer local version of the same item, or missing items the update needs. Resolve them before committing.
+- **Commit** applies the changes. A committed update set can be **backed out**.
+- **Not captured:** most data (records like incidents and users), so move that with imports instead.
+- **Update set batches** group related update sets to preview and commit them in order.
+- **Default update set** exists for each application scope if you have not picked another. Choose the right one before you start.
+NOTE: Update sets move configuration, not data. Preview before commit.
+
+## [d6-scripting] domain d6: Scripting in ServiceNow
+- The scripting language is **JavaScript**.
+- **Server-side:** business rules, script includes, scheduled jobs. Runs on the instance.
+- **Client-side:** client scripts and UI policy scripts. Runs in the browser.
+- **GlideRecord:** server class to query and change records, for example to find incidents and read fields.
+- **GlideSystem (gs):** server helper with methods such as gs.getUserID() and gs.info() for logging.
+- **Script include:** reusable server-side JavaScript that other scripts can call.
+- **GlideAjax:** lets a client script call a server script include.
+- **Scoped vs global:** scoped apps have their own namespace and use scoped APIs.
+- **Scripts - Background:** an admin tool to run server script for testing. Use with great care.
+NOTE: Know where it runs. Business rule = server. Client script = browser. Script include = server, reusable.
+
+# CHEAT SHEETS
+## d1 Platform and navigation (7%)
+- Instance = one customer's own copy of the platform. Typical set: dev, test, prod.
+- One platform, one data model, many applications.
+- Next Experience Unified Navigation: All menu / application navigator, favorites, history, global search, banner.
+- **incident.list** opens the list. **incident.do** opens a new form.
+- Profile menu: preferences, **elevate role**, **impersonate user**.
+- Workspaces are focused screens for fulfillers.
+## d2 Instance configuration (10%)
+- **Application Manager**: install, update, uninstall apps (including Store apps).
+- **Plugins** are optional features an admin activates. Needs the admin role.
+- **Scoped** app has its own namespace (x_). **Global** is shared.
+- System properties change platform behavior. Branding and themes are admin settings.
+- Personalize = just me. Customize = everyone.
+- UIs: platform UI and workspaces for fulfillers. Portal / Employee Center for end users.
+## d3 Collaboration (20%)
+- List = many records. Form = one record. Filters never delete data.
+- Tags label records. Related lists show connected records.
+- **Form Layout** / **Form Designer** (admin). **Personalize** (user).
+- Template fills values. **Save** stays. **Submit** / **Update** returns to the list.
+- Task table: parent of incident, problem, change. Work notes internal, additional comments for customer.
+- **Assignment rule** sets who. **Data lookup rule** sets values. **SLA** tracks time. **Approval** waits for a decision.
+- VTB: flexible (real records) vs freeform (own cards).
+- Report = one chart. Dashboard = page of visuals. Performance Analytics = trends.
+- Notification: when to send, who will receive, what it will contain. Event can trigger it. Check the email log.
+## d4 Self service and automation (20%)
+- Knowledge: knowledge base, article workflow, **user criteria** (read and contribute), feedback, versions.
+- Catalog: item, variables, variable set, **record producer** (makes a record), **order guide** (many items).
+- Order creates: **Request, then RITM, then catalog task**.
+- **Workflow Studio** (formerly Flow Designer): flow = trigger + actions + flow logic. Subflow = no trigger, inputs and outputs.
+- Actions are reusable. Spokes bundle actions. Data pills pass values. Test, then publish.
+- Record triggers do not fire for update set or XML import changes.
+- Virtual Agent: topics, topic blocks, NLU, channels, live agent handoff.
+## d5 Database and security (30%)
+- Table, field, record. **sys_id** is unique. Task is parent of incident, problem, change.
+- Dictionary holds field definitions. Reference fields hold a sys_id.
+- Custom tables: u_ (global) or x_ (scoped).
+- **ACL order**: table ACLs, then field ACLs. Deny-Unless before Allow-If. Role + condition + script must all pass.
+- Field match order: table.field, parent.field, *.field, table.*, parent.*, *.*.
+- Groups give roles to members. Role containment passes roles down. security_admin is elevated.
+- **Import**: data source, load, import set table (staging), transform map, target table. **Coalesce** matches, then update or insert.
+- CMDB = CIs and relationships. CMDB Health = completeness, correctness, compliance. CSDM = standard structure.
+- Shared responsibility: ServiceNow secures platform and infrastructure. Customer secures access, config, patching.
+## d6 Data migration and integration (13%)
+- **UI policy**: browser, no code. **Client script**: browser, code (onLoad, onChange, onSubmit, onCellEdit). **Data policy**: server, also for imports.
+- **Business rule**: server. Before (change before save), after (react after save), async (background), display (on load).
+- **current** and **previous** objects. Avoid current.update().
+- **Update sets**: configuration only, not most data. Dev: In progress, Complete. Target: Loaded, Previewed, Committed.
+- Preview, fix collisions and missing items, then commit. Committed sets can be backed out.
+- JavaScript everywhere. **GlideRecord** and **gs** are server-side. **GlideAjax** calls a script include.
+# FLASHCARDS
+d1 | Instance | One customer's own running copy of the ServiceNow platform, with its own database and URL.
+d1 | Dev, test, prod | The usual instances. Build in dev, test, then move to production.
+d1 | Application navigator | The Unified Navigation list of applications and modules. Has a filter box, favorites and history.
+d1 | incident.list | Typed in the navigator filter, opens the incident list. incident.do opens a new form.
+d1 | Elevate roles | Gain a higher role such as security_admin for a session when you have permission.
+d1 | Impersonate user | Test what another user sees. Needs the right to do so.
+d1 | Global search | The search box in the banner that searches across records and knowledge.
+d1 | Workspace | A focused work screen for fulfillers, opened from the menu.
+d2 | Application Manager | Where admins see, install and update apps, including those from the Store.
+d2 | Plugin | An optional platform feature an admin activates.
+d2 | Scoped application | An app with its own namespace (x_). Its tables and scripts are kept apart from other apps.
+d2 | System property | A named setting an admin changes to alter platform behavior.
+d2 | Personalize vs customize | Personalize changes your own view. Customize is an admin change for everyone.
+d2 | Service Portal / Employee Center | Self-service sites for end users, built from widgets and pages.
+d3 | Filter breadcrumbs | Show active filter conditions above a list. Click one to back out.
+d3 | Tag | A label on records to find or group them later.
+d3 | Related list | A list of records connected to the record on the form.
+d3 | Form section | A tab or group of fields on a form.
+d3 | Form Layout | Admin tool to choose fields and their order on a form view.
+d3 | Form Designer | Drag-and-drop editor for form fields, sections and related lists.
+d3 | Template | Saved field values that fill a form with one click.
+d3 | Save vs Submit | Save stays on the form. Submit (new) or Update (existing) returns to the list.
+d3 | Form view | A different layout of the same form for a different audience.
+d3 | UI action | A button, link or menu item that runs a script on a form or list.
+d3 | Task table | Parent of incident, problem and change. Provides number, state, assigned to and more.
+d3 | Work notes vs additional comments | Work notes are internal. Additional comments are visible to the customer.
+d3 | SLA | Tracks time against a service target. Starts, pauses and stops on conditions.
+d3 | Assignment rule | Automatically sets the assignment group or person when conditions match.
+d3 | Data lookup rule | Sets field values from a lookup table, for example priority from impact and urgency.
+d3 | Visual Task Board | A kanban-style board of cards in lanes. Flexible boards use real records. Freeform boards use your own cards.
+d3 | Report vs dashboard | A report is one chart or list. A dashboard is a page of visualizations.
+d3 | Performance Analytics | Tracks metrics over time to show trends. Needs a license.
+d3 | Notification: when, who, what | The three parts: when to send, who will receive, what it will contain.
+d3 | Event | A named signal. A notification can send when an event is fired.
+d3 | Email logs | Show sent and received emails. First place to look when a notification fails.
+d3 | Inbound email action | A rule that turns an incoming email into a record or update.
+d4 | Knowledge base | A container of articles with an owner and managers.
+d4 | User criteria | Controls who can read and who can contribute to knowledge or catalog items.
+d4 | Knowledge article workflow | Draft, review, then published. Readers see the published version.
+d4 | Knowledge block | Reusable content that many articles can include.
+d4 | Catalog item | One thing a user can order from the Service Catalog.
+d4 | Variable set | A reusable group of variables shared across catalog items.
+d4 | Record producer | A catalog form that creates a record in a table, such as an incident.
+d4 | Order guide | Several items ordered together as one request.
+d4 | Request, RITM, catalog task | Request is the order. RITM is one item. Catalog task is the work to fulfill it.
+d4 | Catalog client script | Changes behavior of variables on an order form in the browser.
+d4 | Workflow Studio | Low-code automation builder, formerly Flow Designer. Replaces the Workflow Editor.
+d4 | Flow | A trigger plus a sequence of actions and flow logic.
+d4 | Subflow | Reusable steps with inputs and outputs and no trigger.
+d4 | Action | A reusable operation in a flow, such as Create Record or Send Email.
+d4 | Trigger | What starts a flow: record change, schedule or application event.
+d4 | Data pill | A value from an earlier flow step, used in a later step.
+d4 | Spoke | A pack of actions for an app or system, such as Slack.
+d4 | Flow role | Grants a flow extra access without giving those roles to the user.
+d4 | Virtual Agent topic | A conversation flow built for one goal.
+d4 | NLU | Natural language understanding. Helps the bot match what a user types to a topic.
+d5 | Table, field, record | A table holds records (rows). A field (column) is one data item.
+d5 | sys_id | Unique 32-character ID of a record.
+d5 | Table extension | A child table inherits the parent's fields. Incident extends task.
+d5 | Dictionary | Holds the definition of each field. A child table can override attributes.
+d5 | Reference field | Stores the sys_id of a record in another table and shows its display value.
+d5 | Display value | The one field per table that shows as the record's name in references.
+d5 | Custom table prefix | u_ in the global scope, or x_ plus scope in a scoped app.
+d5 | Schema map | A diagram of a table and its relationships.
+d5 | Role containment | A role that contains other roles gives them too.
+d5 | Group roles | Roles given to a group are inherited by its members.
+d5 | security_admin | A role needed to manage ACLs. Admins elevate to it.
+d5 | ACL | Access control rule. Secures create, read, write or delete on a table, record or field.
+d5 | Allow-If vs Deny-Unless | Allow-If grants when requirements pass. Deny-Unless denies unless they pass. Deny-Unless is evaluated first.
+d5 | ACL requirements | Role (empty passes), condition and script must all pass.
+d5 | Table ACL then field ACL | A user must pass the table ACL, then the field ACL.
+d5 | Field ACL match order | table.field, parent.field, *.field, table.*, parent.*, *.*.
+d5 | Admin overrides | ACL option that lets the admin role pass that rule.
+d5 | Security Center | Shows instance security posture with dashboards and recommendations.
+d5 | Shared responsibility | ServiceNow secures the platform and infrastructure. The customer secures access, configuration and patching.
+d5 | Data source | Where imported data comes from: a file, JDBC or REST.
+d5 | Import set table | A staging table that holds raw imported rows.
+d5 | Transform map | Maps source fields in an import set to target table fields.
+d5 | Field map | One link from a source field to a target field.
+d5 | Coalesce | A field used to match existing records. Match updates, no match inserts.
+d5 | Transform script onBefore | Runs at the start of a row transform, after coalesce decides insert or update.
+d5 | Scheduled import | Runs a data source and transform on a schedule.
+d5 | CI | Configuration item. A thing the CMDB tracks, such as a server or app.
+d5 | CMDB | The database of CIs and their relationships.
+d5 | CI relationship | Shows how CIs depend on each other. Used for impact analysis.
+d5 | CMDB Health | Checks CMDB data quality: completeness, correctness, compliance.
+d5 | Identification and reconciliation | Prevents duplicate CIs and decides which source wins.
+d5 | CSDM | Common Service Data Model. Standard structure for CMDB data and services.
+d5 | Discovery | Finds devices and software on the network and adds them to the CMDB.
+d6 | UI policy | Browser rules that make fields mandatory, read-only or visible.
+d6 | Reverse if false | Undo UI policy actions when the condition stops being true.
+d6 | Data policy | Server-side rule that also applies to imports and web services.
+d6 | Client script types | onLoad, onChange, onSubmit, onCellEdit.
+d6 | Business rule | Server-side script that runs on display, insert, update, delete or query.
+d6 | Before vs after rule | Before runs before saving and can change values. After runs after saving.
+d6 | Async rule | Runs in the background after saving.
+d6 | current and previous | current is the record now. previous holds the values before the change.
+d6 | Update set | A package of configuration changes you move between instances.
+d6 | Update set states | Dev: In progress, Complete. Target: Loaded, Previewed, Committed.
+d6 | Preview | Checks a retrieved update set for problems before commit.
+d6 | Back out | Reverse a committed update set.
+d6 | Update set limits | Moves configuration, not most data records.
+d6 | GlideRecord | Server class to query and update records.
+d6 | gs | GlideSystem, server helper for logging, user info and more.
+d6 | Script include | Reusable server-side JavaScript.
+d6 | GlideAjax | Lets a client script call a server script include.
+d6 | Scripting language | JavaScript, on both server and client.
+exec
+/bin/bash -lc 'nl -ba review/csa-notes-input.md' in /workspace/cert-prep
+ succeeded in 0ms:
+     1	
+     2	## [d1-platform] domain d1: The platform and your instance
+     3	ServiceNow is a cloud platform that runs business workflows on one shared data model. IT service management is the best-known use, but the same platform runs HR, customer service, security and custom apps.
+     4	### Key ideas
+     5	- **Instance:** your own copy of the platform, with its own database and its own web address (name.service-now.com). Each customer has its own instance, not a shared one.
+     6	- **Many instances per customer:** most companies have a development, a test and a production instance. Changes are built in dev, tested, then moved to production.
+     7	- **One platform, one data model:** applications share tables, users, and the CMDB, so a change record can point at the same configuration item an incident uses.
+     8	- **Capabilities and services:** workflow automation, low-code app building, service catalog, knowledge, reporting and analytics, integrations, AI assistance, and the CMDB.
+     9	NOTE: Exam habit: "instance" means one customer's running copy of the platform. "Platform" means the product as a whole.
+    10	
+    11	## [d1-nav] domain d1: Next Experience navigation
+    12	The Next Experience is the current look of the platform. Its navigation is called **Unified Navigation**.
+    13	- **All menu / application navigator:** the list of applications and their modules. Type in the filter box to find a module fast.
+    14	- **Favorites and history:** pin the modules you use most. History shows what you opened lately.
+    15	- **Global search:** one search box in the banner that searches records, knowledge and more.
+    16	- **Banner:** holds the logo, search, help and your profile. The profile menu is where you set preferences, **elevate roles** and **impersonate** another user if you have permission.
+    17	- **Workspaces:** focused work screens for fulfillers, opened from the menu. Classic forms and lists still work.
+    18	### Handy typing tricks
+    19	- Type **incident.list** in the navigator filter to open the incident list.
+    20	- Type **incident.do** to open a new incident form.
+    21	NOTE: Applications group modules. A module is one link, such as a list, a form or a report.
+    22	
+    23	## [d2-install] domain d2: Installing applications and plugins
+    24	An administrator adds features to an instance by installing applications and activating plugins.
+    25	- **Application Manager:** shows installed apps, apps available from the ServiceNow Store, and updates. You can install, update and uninstall from there.
+    26	- **Plugin:** optional platform features that an admin activates. Some are on by default, some are not. Activation can take time and installs tables, roles and settings.
+    27	- **Scope:** an application's private namespace. A **scoped** app keeps its tables and scripts apart from other apps (names start with x_). The **global** scope is shared.
+    28	- **Admin role needed:** installing and activating requires the admin role.
+    29	- **Do it in a lower instance first:** try new apps in dev or test before production.
+    30	NOTE: Installing an app is not the same as personalizing the instance. Installing adds features. Personalizing changes how they look and behave.
+    31	
+    32	## [d2-personalize] domain d2: Personalizing and customizing the instance
+    33	- **System properties:** settings stored as name and value pairs that change platform behavior, set by an admin.
+    34	- **Branding and themes:** logo, colors and the Next Experience look can be configured by admins. Users can pick light or dark mode in their preferences.
+    35	- **User preferences:** each user can personalize their own list columns, form layout and settings. These affect only that user.
+    36	- **Customize vs personalize:** customization is an admin change for everyone (layout, rules, tables). Personalization is one user's own view.
+    37	- **Dashboards and homepages:** dashboards hold reports and widgets on tabs. Users can build their own and share them.
+    38	NOTE: If a question says "for all users", think admin customization. If it says "only for me", think personalization.
+    39	
+    40	## [d2-ui] domain d2: Common user interfaces
+    41	Interface | Who uses it | What it is
+    42	Next Experience (platform UI) | Admins and fulfillers | The main UI with the navigator, lists and forms
+    43	Workspaces | Fulfillers such as agents | Task-focused screens with lists and records side by side
+    44	Service Portal / Employee Center | End users and employees | Self-service sites built from widgets and pages
+    45	Mobile | Anyone on a phone | The ServiceNow mobile apps
+    46	- End users usually use a **portal** to ask for help, search knowledge and open the catalog.
+    47	- **Fulfillers** work records in the platform UI or a workspace.
+    48	- The same record can be seen in different UIs. The data does not change.
+    49	
+    50	## [d3-lists] domain d3: Lists, filters and tags
+    51	A **list** shows many records of one table in rows. A **form** shows one record.
+    52	- **Filter:** a condition builder with fields, operators and values. Add AND or OR conditions. Run it to narrow the list.
+    53	- **Breadcrumbs:** show the active filter. Click one to back out of a condition.
+    54	- **Save a filter:** keep it as a personal or shared favorite for reuse.
+    55	- **Column search and sort:** search a column, or sort ascending or descending.
+    56	- **Group by:** group list rows by a column to see them in sections.
+    57	- **Personalize the list:** the gear icon lets you add, remove and reorder columns for yourself.
+    58	- **List editing:** double click a cell to edit in place, if allowed.
+    59	### Tags
+    60	- A **tag** is a label you add to records so you can find or group them later.
+    61	- Tags can be private to you or visible to others, depending on how you set the tag.
+    62	- Filter a list by tag to see all records carrying it.
+    63	NOTE: Filter changes what you see. It never deletes data.
+    64	
+    65	## [d3-forms] domain d3: List and form anatomy
+    66	- **Form header:** the record's identity and the form buttons (UI actions).
+    67	- **Fields:** the data, grouped in **sections** (tabs).
+    68	- **Related lists:** lists of records connected to this one, shown at the bottom, such as tasks linked to an incident.
+    69	- **Context menu:** the form header menu has actions like Save and Copy.
+    70	- **Mandatory, read-only and visible:** fields can be required, locked or hidden by form rules.
+    71	- **Activity stream:** a time-ordered history of field changes, work notes and comments.
+    72	### Parts of a list
+    73	- Column headers, the filter bar, breadcrumbs and a row per record.
+    74	- **New** button to create a record, and a context menu on each row.
+    75	
+    76	## [d3-formconfig] domain d3: Form configuration
+    77	- **Form Layout:** choose which fields appear and their order. Admin change for everyone using that view.
+    78	- **Form Designer:** drag-and-drop editor to add fields, sections and related lists.
+    79	- **Personalize form (gear):** a user can hide optional fields for themselves only.
+    80	- **Related lists:** you can add or remove them on a form.
+    81	- **Fields vs types:** a field has a type such as string, choice, reference or date. A **reference** field points to a record in another table.
+    82	- **Form sections:** group fields so a long form stays readable.
+    83	NOTE: Admin layout changes are captured in an update set so they can be moved. A user's personalization is not.
+    84	
+    85	## [d3-templates] domain d3: Form templates and saving options
+    86	- **Template:** saved field values that fill in a form with one click. Use it for repeat work, for example a standard password-reset incident.
+    87	- Templates can be created from a filled form and shared with a group.
+    88	- **Save:** saves the record and stays on the form.
+    89	- **Submit** (new record) or **Update** (existing record): saves and goes back to the list.
+    90	- **Insert / Insert and Stay:** save a copy of the current record as a new record. Insert returns to the list. Insert and Stay opens the copy.
+    91	NOTE: Template fills values. It does not run rules. A rule still runs when you save.
+    92	
+    93	## [d3-advforms] domain d3: Advanced form configuration
+    94	- **Views:** different layouts of the same form for different audiences, such as a simple self-service view and a detailed fulfiller view.
+    95	- **UI actions:** buttons, links or context menu items on forms and lists that run a script.
+    96	- **UI policies:** make fields mandatory, read-only or hidden depending on conditions, on the client side.
+    97	- **Form formatters and annotations:** add extra elements, such as a label or a note, to a form.
+    98	- **Dictionary:** each field's definition (type, length, default value, mandatory) lives in the dictionary. A child table can **override** a field's settings.
+    99	- **Choice lists:** a field with fixed options. Choices come from the choice table.
+   100	NOTE: Tip: a form view changes which fields show. It does not change who can read the data. ACLs do that.
+   101	
+   102	## [d3-task] domain d3: Task management
+   103	Many process tables extend **task**: incident, problem, change request and others. They share fields like number, state, assigned to, assignment group and priority.
+   104	- **Number:** auto-generated with a prefix (INC, PRB, CHG).
+   105	- **Assignment:** records go to a group and then to a person. **Assignment rules** and **data lookup rules** can set these fields automatically.
+   106	- **Priority:** commonly set from impact and urgency using a priority lookup.
+   107	- **Work notes vs additional comments:** work notes are internal. Additional comments are visible to the customer.
+   108	- **SLA:** a service level agreement tracks time against a target. It starts, pauses and stops based on conditions.
+   109	- **Approvals:** an approval record asks a person or group to approve or reject. The record waits for the result.
+   110	- **States:** commonly New, In Progress, On Hold, Resolved, Closed and Canceled.
+   111	- **My Work** shows tasks assigned to you. **My Groups Work** shows tasks assigned to your groups.
+   112	NOTE: When a field is defined on task, every child table has it too.
+   113	
+   114	## [d3-vtb] domain d3: Visual Task Boards
+   115	A **Visual Task Board (VTB)** shows tasks as cards on a board, like a kanban board.
+   116	- **Cards** are tasks or notes. **Lanes** are columns that group cards.
+   117	- On a **flexible** board, cards are real records from a table and lanes group by a field such as state. Moving a card changes the field.
+   118	- On a **freeform** board, you create your own cards and lanes. Cards are not tied to records.
+   119	- Boards can be personal or shared with a team.
+   120	NOTE: Dragging a card on a flexible board updates the underlying record.
+   121	
+   122	## [d3-viz] domain d3: Reports, dashboards and Platform Analytics
+   123	- **Report:** a chart or list built from a table. Types include bar, pie, line, list, single score and pivot.
+   124	- **Dashboard:** a page of visualizations. You can add tabs and share it with users or groups.
+   125	- **Platform Analytics:** the current experience for building analytics dashboards and visualizations, and it brings Performance Analytics ideas such as indicators and trends into the same area.
+   126	- **Performance Analytics:** tracks a metric over time (a time series) so you can see trends. It needs a license.
+   127	- **Scheduled reports:** email a report on a schedule.
+   128	- **Sharing:** reports can be private, shared with users or groups, or made visible to roles.
+   129	NOTE: A report shows data as of now. Trends over time are what Performance Analytics adds.
+   130	
+   131	## [d3-notify] domain d3: Notifications
+   132	A notification is an email, push or SMS message that the platform sends when something happens.
+   133	FLOW: Something happens (record change or event) > Notification conditions match > Recipients are found > Message is built from the template > Email goes out
+   134	### Three parts of a notification record
+   135	Part | What it sets
+   136	When to send | Record inserted or updated, or an event fired, plus conditions
+   137	Who will receive | Users, groups, users in a field, or event parameters
+   138	What it will contain | Subject, message, email template, email script
+   139	- **Event:** a named signal. A notification can be set to send when an event fires. Events are registered in the event registry and queued by script.
+   140	- **Email logs:** System Logs show every sent and received email, so you can trace why a message did or did not go out.
+   141	- **User preferences:** users can turn some notifications off, but mandatory ones cannot be disabled.
+   142	- **Inbound email actions:** rules that turn incoming emails into records or updates.
+   143	NOTE: If an email did not send, check the active flag, the conditions, the recipients, and the email log.
+   144	
+   145	## [d4-knowledge] domain d4: Knowledge Management
+   146	- **Knowledge base:** a container of articles with an owner and managers.
+   147	- **Article:** one piece of content. It follows a workflow, for example Draft, Review, Published.
+   148	- **User criteria:** who can read and who can contribute. It can use users, groups, roles, companies, or other conditions.
+   149	- **Categories** organize articles inside a knowledge base.
+   150	- **Versions:** an article keeps versions, and the published version is the one readers see.
+   151	- **Feedback:** users can rate and comment on an article. Authors use it to improve content.
+   152	- **Attach to a record:** a fulfiller can attach an article to an incident so the caller sees the answer, and can create a new article from an incident.
+   153	- **Knowledge blocks:** reusable pieces of content shared by many articles.
+   154	NOTE: Access to an article is controlled by user criteria on the knowledge base, not by the form view.
+   155	
+   156	## [d4-catalog] domain d4: Service Catalog
+   157	The **Service Catalog** lets users request things from a menu, such as a laptop or software.
+   158	Object | What it does
+   159	Catalog item | One thing a user can order
+   160	Variables | Questions asked when ordering (single line text, multiple choice, select box, reference, checkbox, date)
+   161	Variable set | A reusable group of variables shared by several items
+   162	Record producer | A catalog form that creates a record in another table, such as an incident
+   163	Order guide | Several items ordered together in one request, with rules for what to include
+   164	Catalog client script / UI policy | Change variable behavior on the order form
+   165	### What gets created when someone orders
+   166	FLOW: Request > Requested item (RITM) > Catalog task(s)
+   167	- **Request [sc_request]:** the whole order. **Requested item [sc_req_item]:** one item in that order. **Catalog task [sc_task]:** a unit of work to fulfill an item.
+   168	- **Fulfillment** is usually done with a flow that triggers on the catalog item.
+   169	- **User criteria** can limit who sees an item or category.
+   170	- **Approvals** can be added so the request waits for approval before fulfillment.
+   171	NOTE: Record producer makes a record in a table. Catalog item makes a request and RITM. This is a favorite exam contrast.
+   172	
+   173	## [d4-flow] domain d4: Workflow Studio (formerly Flow Designer)
+   174	**Workflow Studio** is the low-code automation builder. It replaced the older Workflow Editor. You build with clicks, not code.
+   175	[DIAGRAM] caption: A flow: trigger, then actions and flow logic. Data pills pass values between steps. ; text in diagram: 
+   176	 / Trigger / record created, schedule, catalog / 
+   177	 / 
+   178	 / Action / Look Up Records / 
+   179	 / 
+   180	 / Flow logic / If priority is 1 / 
+   181	 / 
+   182	 / Action: Ask for Approval / 
+   183	 / Action: Send Email / 
+   184	 / Data pills carry values from earlier steps to later steps. / 
+   185	 / A subflow has no trigger and is called by flows or scripts.
+   186	Part | Meaning
+   187	Flow | A trigger plus a sequence of actions and flow logic
+   188	Trigger | What starts the flow: record created or updated, a schedule, or an application trigger such as Service Catalog
+   189	Action | A reusable operation, such as Create Record, Update Record, Look Up Records, Ask for Approval, Send Email
+   190	Flow logic | If, Else, For Each, wait conditions, and ways to control the order
+   191	Subflow | A reusable set of steps with no trigger, with inputs and outputs, called from a flow or script
+   192	Data pill | A value from an earlier step that you drop into a later step
+   193	- **Spokes** are packs of actions for an app or system, such as Slack. Integration Hub adds more integration actions.
+   194	- Use a **flow** when the same trigger always starts the same work. Use a **subflow** when you need to start it on demand with inputs.
+   195	- **Test** a flow before you activate it. **Publish** (activate) it so it runs.
+   196	- Flows normally run as the user who triggers them. **Flow roles** can grant extra access to the flow only.
+   197	- Record triggers do not fire for records changed by applying an update set or importing XML.
+   198	- Review the **execution** details to see what ran and where it failed.
+   199	NOTE: Flow has a trigger. Subflow has none. Action does one job. These three definitions are the core.
+   200	
+   201	## [d4-va] domain d4: Virtual Agent
+   202	- **Virtual Agent** is a chat bot that helps users get answers or do tasks in a conversation.
+   203	- **Topic:** a conversation flow built for one goal, such as resetting a password.
+   204	- **Topic blocks:** reusable parts of a topic, such as a question or an action.
+   205	- **NLU (natural language understanding):** helps the bot figure out which topic the user means from what they type.
+   206	- **Channels:** where users chat, such as a portal or a messaging app.
+   207	- **Live agent handoff:** passes the chat to a person when the bot cannot help.
+   208	NOTE: Virtual Agent uses topics. Flows and the catalog can be used inside a topic.
+   209	
+   210	## [d5-schema] domain d5: Data schema: tables, fields and records
+   211	[DIAGRAM] caption: Table extension: incident, problem and change request extend task and inherit its fields. ; text in diagram: 
+   212	 / task / number, state, assigned_to / 
+   213	 / incident / adds caller, category / 
+   214	 / problem / adds known error / 
+   215	 / change_request / adds risk, type / 
+   216	 / 
+   217	 / Child tables inherit every field of task, then add their own / 
+   218	 / 
+   219	 / Table = rows (records) and columns (fields) / 
+   220	 / Record: number INC0010001 | state In Progress | sys_id 32 characters / 
+   221	 / Field definitions live in the dictionary. sys_id is unique per record.
+   222	- **Table:** stores records. **Field (column):** one data item. **Record (row):** one entry.
+   223	- **sys_id:** a unique 32-character ID that every record gets.
+   224	- **Extension:** a child table inherits the parent's fields. Task is the parent of incident, problem and change.
+   225	- **Dictionary:** each field's definition lives in the dictionary. A child can **override** a field's attributes.
+   226	- **Reference field:** stores the sys_id of a record in another table and shows its display value.
+   227	- **Display value:** each table has one field marked as the display field.
+   228	- **Choice list:** a field with a fixed set of values.
+   229	- **Custom tables** get a prefix: u_ in global scope, or x_ plus the app scope in a scoped app.
+   230	- **Schema map:** a diagram of a table and its relationships.
+   231	NOTE: Extending a table does not copy records. Each child table holds its own rows. Common fields come from the parent.
+   232	
+   233	## [d5-access] domain d5: Users, groups and roles
+   234	- **User:** a person with an account. **Group:** a set of users. **Role:** a named permission.
+   235	- A user gets roles directly or through the groups they belong to.
+   236	- **Role containment:** a role can contain other roles, so having the container role gives the contained ones.
+   237	- **admin:** a very powerful role. Some actions also require **elevating** to the **security_admin** role.
+   238	- **Impersonating** another user lets an admin test what they see.
+   239	- Roles are checked by ACLs, so adding a role changes what a user can read and write.
+   240	NOTE: Group membership is the clean way to give roles. Assign the role to the group, then add people.
+   241	
+   242	## [d5-acl] domain d5: Access control rules (ACLs)
+   243	An **ACL** (access control rule) decides who can **create, read, write or delete** a table, record or field.
+   244	[DIAGRAM] caption: ACL evaluation. Table ACLs are checked first, then field ACLs. A rule needs its role, condition and script to all pass. ; text in diagram: 
+   245	 / User requests a record or field / 
+   246	 / 
+   247	 / 1. Table-level ACLs first / most specific table, then parent table, then * / 
+   248	 / 
+   249	 / 2. Then field-level ACLs / table.field, parent.field, *.field, table.*, parent.*, *.* / 
+   250	 / 
+   251	 / 3. In each level: Deny-Unless ACLs first / any one that fails means access denied / 
+   252	 / 
+   253	 / 4. Then Allow-If ACLs / at least one matching rule must pass / 
+   254	 / Each ACL needs ALL that apply to pass: / 
+   255	 / role (empty list passes)  +  condition  +  script (answer = true) / 
+   256	 / Users must pass the table ACL and the field ACL.
+   257	- **Decision type:** Allow-If grants access when the rule's requirements are met. Deny-Unless denies access unless they are met.
+   258	- **Requirements:** the user must have one of the listed roles (an empty list passes), meet the condition, and the script must evaluate to true. All of them must pass.
+   259	- **Order:** Deny-Unless ACLs are checked before Allow-If ACLs. Rules are matched from the most specific to the most general.
+   260	- **Field order:** table.field, then parent.field, then *.field, then table.*, then parent.*, then *.*.
+   261	- **Table first:** a user must pass the table ACL before the field ACL is checked.
+   262	- **Admin overrides:** a setting that lets the admin role pass that rule automatically.
+   263	- **Wildcards:** * means all tables or all fields. For example incident.* covers every incident field.
+   264	- **Several rules can apply.** If the user fails every matching rule, access is denied. If nothing matches, access is granted.
+   265	NOTE: A wrong ACL can lock out everyone, so test as a normal user by impersonating one. Admin does not always bypass an ACL.
+   266	
+   267	## [d5-security] domain d5: Security Center and the shared responsibility model
+   268	- **Security Center:** a place to review how secure your instance is, with security posture dashboards and recommendations. Admins use it, and a read-only role is available.
+   269	- **Shared responsibility model:** ServiceNow and the customer split security duties.
+   270	ServiceNow is responsible for | The customer is responsible for
+   271	The cloud platform, data centers and infrastructure | Who has access: users, roles and ACLs
+   272	Providing security tools and monitoring features | Secure configuration and settings of the instance
+   273	Platform upgrades and patches being available | Applying upgrades and patches, and securing integrations and MID Servers
+   274	NOTE: If the question is about who can see a record, it is the customer's job. If it is about the data center, it is ServiceNow's.
+   275	
+   276	## [d5-import] domain d5: Importing data: import sets and transform maps
+   277	Imports bring outside data into ServiceNow tables safely. The data always goes through a staging table first.
+   278	[DIAGRAM] caption: Import flow: data source, import set table (staging), transform map, then the target table. ; text in diagram: 
+   279	 / Data source / file, JDBC, REST / 
+   280	 / Load data / creates an import set / 
+   281	 / Import set table / staging rows / 
+   282	 / 
+   283	 / Transform map / field maps + scripts / 
+   284	 / 
+   285	 / Coalesce? / match on key field / 
+   286	 / 
+   287	 / Target table / sys_user, incident / 
+   288	 / 
+   289	 / match: update / no match: insert / 
+   290	 / Raw data never goes straight to the target table. / 
+   291	 / It lands in a staging table, then a transform map moves it.
+   292	Piece | What it is
+   293	Data source | Where data comes from: a file such as CSV or Excel, a database via JDBC, or a REST call
+   294	Load data | Reads the source and fills a new import set
+   295	Import set table | A staging table that holds raw rows
+   296	Transform map | A set of field maps that decide which source column goes to which target field
+   297	Field map | One link from a source field to a target field
+   298	Coalesce | Match on a unique target field. A match updates the record. No match inserts a new one
+   299	Transform script | Script that runs at a point in the transform, such as onBefore
+   300	- The import set table is created from the first load. Data lands as raw text rows.
+   301	- **Coalesce** only on fields that are truly unique. If more than one record matches, only the first is updated.
+   302	- For updates only, an onBefore script can ignore rows when the action is insert.
+   303	- **Scheduled imports** run a data source on a schedule and transform automatically.
+   304	- The transform result for each row can be inserted, updated, ignored, skipped or an error.
+   305	NOTE: Know the order: data source, load, import set table, transform map, target table.
+   306	
+   307	## [d5-cmdb] domain d5: CMDB and CSDM
+   308	- **CMDB:** the Configuration Management Database. It stores **configuration items (CIs)** such as servers, apps and network devices, and the **relationships** between them.
+   309	- **CI class:** CIs sit in a class hierarchy. Servers and computers are classes that extend a base CI table.
+   310	- **Relationships:** show dependencies. For example an app runs on a server. These help in impact analysis for incidents and changes.
+   311	- **Discovery and Service Mapping:** tools that find CIs and map services automatically.
+   312	- **CMDB Health:** checks data quality with measures such as completeness, correctness and compliance.
+   313	- **Identification and reconciliation:** rules that prevent duplicate CIs and decide which data source wins.
+   314	- **CSDM (Common Service Data Model):** ServiceNow's standard way of organizing CMDB data and services so products work together. It groups data into domains such as foundation data, design, build, service delivery and consumption. Names changed across versions, so learn the idea: a shared model that links business services to the technology that runs them.
+   315	NOTE: CMDB = the data. CSDM = the recommended structure for that data.
+   316	
+   317	## [d6-uipolicy] domain d6: UI policies and client scripts
+   318	- **UI policy:** rules that run **in the browser** to make fields mandatory, read-only or visible when a condition is true.
+   319	- **Reverse if false:** undoes the actions when the condition becomes false.
+   320	- **On load:** run the policy when the form loads, not only on change.
+   321	- **Scripts:** a UI policy can also run a script for more complex needs.
+   322	- **Client script:** JavaScript in the browser. Types are onLoad, onChange, onSubmit and onCellEdit.
+   323	- **Data policy:** enforces rules **on the server**, so it applies to imports and web services too, not only the form.
+   324	Need | Use
+   325	Show, hide or require a field, no code | UI policy
+   326	Browser logic that needs code | Client script
+   327	Rule that must hold for imports and APIs | Data policy
+   328	NOTE: UI policies work only in the browser forms. A data policy is the one that also guards imports.
+   329	
+   330	## [d6-br] domain d6: Business rules
+   331	A **business rule** is server-side script that runs when a record is displayed, inserted, updated, deleted or queried.
+   332	When | Runs | Typical use
+   333	Display | When a form loads, before it shows | Pass data to a client script
+   334	Before | Before the record is saved | Change or validate field values
+   335	After | After the record is saved | Update other records
+   336	Async | After saving, in the background | Slow or non-urgent work
+   337	- **Condition:** decide whether the rule runs at all.
+   338	- **current:** the record being saved. **previous:** the record's values before the change.
+   339	- **Order:** a number that sets the run order. Lower runs first.
+   340	- Do not call current.update() in a before rule. Saving happens anyway.
+   341	- Use a flow for no-code automation. Use a business rule when you need server-side script.
+   342	NOTE: Before rules change the record before it is written. After rules react to a change that is already saved.
+   343	
+   344	## [d6-updatesets] domain d6: Update sets
+   345	An **update set** is a package that records configuration changes so you can move them to another instance.
+   346	[DIAGRAM] caption: Update set life: build in dev, mark Complete, retrieve into test, preview, then commit. ; text in diagram: 
+   347	 / Dev instance / current update set captures changes / 
+   348	 / Mark Complete / state In progress to Complete / 
+   349	 / 
+   350	 / Export XML or retrieve / from the remote instance / 
+   351	 / 
+   352	 / Test: Loaded / retrieved update set / 
+   353	 / 
+   354	 / Preview / finds collisions and missing items / 
+   355	 / Commit / applies changes to this instance / 
+   356	 / 
+   357	 / 
+   358	 / Resolve every preview problem first. A committed set can be backed out.
+   359	- You work in a **current** update set. Changes to configuration (forms, rules, scripts, tables) are captured in it.
+   360	- **Complete** it when finished. Then move it by retrieving it from the dev instance, or exporting and importing an XML file.
+   361	- On the target instance it is **Loaded**, then **Previewed**, then **Committed**.
+   362	- **Preview** checks for problems such as a newer local version of the same item, or missing items the update needs. Resolve them before committing.
+   363	- **Commit** applies the changes. A committed update set can be **backed out**.
+   364	- **Not captured:** most data (records like incidents and users), so move that with imports instead.
+   365	- **Update set batches** group related update sets to preview and commit them in order.
+   366	- **Default update set** exists for each application scope if you have not picked another. Choose the right one before you start.
+   367	NOTE: Update sets move configuration, not data. Preview before commit.
+   368	
+   369	## [d6-scripting] domain d6: Scripting in ServiceNow
+   370	- The scripting language is **JavaScript**.
+   371	- **Server-side:** business rules, script includes, scheduled jobs. Runs on the instance.
+   372	- **Client-side:** client scripts and UI policy scripts. Runs in the browser.
+   373	- **GlideRecord:** server class to query and change records, for example to find incidents and read fields.
+   374	- **GlideSystem (gs):** server helper with methods such as gs.getUserID() and gs.info() for logging.
+   375	- **Script include:** reusable server-side JavaScript that other scripts can call.
+   376	- **GlideAjax:** lets a client script call a server script include.
+   377	- **Scoped vs global:** scoped apps have their own namespace and use scoped APIs.
+   378	- **Scripts - Background:** an admin tool to run server script for testing. Use with great care.
+   379	NOTE: Know where it runs. Business rule = server. Client script = browser. Script include = server, reusable.
+   380	
+   381	# CHEAT SHEETS
+   382	## d1 Platform and navigation (7%)
+   383	- Instance = one customer's own copy of the platform. Typical set: dev, test, prod.
+   384	- One platform, one data model, many applications.
+   385	- Next Experience Unified Navigation: All menu / application navigator, favorites, history, global search, banner.
+   386	- **incident.list** opens the list. **incident.do** opens a new form.
+   387	- Profile menu: preferences, **elevate role**, **impersonate user**.
+   388	- Workspaces are focused screens for fulfillers.
+   389	## d2 Instance configuration (10%)
+   390	- **Application Manager**: install, update, uninstall apps (including Store apps).
+   391	- **Plugins** are optional features an admin activates. Needs the admin role.
+   392	- **Scoped** app has its own namespace (x_). **Global** is shared.
+   393	- System properties change platform behavior. Branding and themes are admin settings.
+   394	- Personalize = just me. Customize = everyone.
+   395	- UIs: platform UI and workspaces for fulfillers. Portal / Employee Center for end users.
+   396	## d3 Collaboration (20%)
+   397	- List = many records. Form = one record. Filters never delete data.
+   398	- Tags label records. Related lists show connected records.
+   399	- **Form Layout** / **Form Designer** (admin). **Personalize** (user).
+   400	- Template fills values. **Save** stays. **Submit** / **Update** returns to the list.
+   401	- Task table: parent of incident, problem, change. Work notes internal, additional comments for customer.
+   402	- **Assignment rule** sets who. **Data lookup rule** sets values. **SLA** tracks time. **Approval** waits for a decision.
+   403	- VTB: flexible (real records) vs freeform (own cards).
+   404	- Report = one chart. Dashboard = page of visuals. Performance Analytics = trends.
+   405	- Notification: when to send, who will receive, what it will contain. Event can trigger it. Check the email log.
+   406	## d4 Self service and automation (20%)
+   407	- Knowledge: knowledge base, article workflow, **user criteria** (read and contribute), feedback, versions.
+   408	- Catalog: item, variables, variable set, **record producer** (makes a record), **order guide** (many items).
+   409	- Order creates: **Request, then RITM, then catalog task**.
+   410	- **Workflow Studio** (formerly Flow Designer): flow = trigger + actions + flow logic. Subflow = no trigger, inputs and outputs.
+   411	- Actions are reusable. Spokes bundle actions. Data pills pass values. Test, then publish.
+   412	- Record triggers do not fire for update set or XML import changes.
+   413	- Virtual Agent: topics, topic blocks, NLU, channels, live agent handoff.
+   414	## d5 Database and security (30%)
+   415	- Table, field, record. **sys_id** is unique. Task is parent of incident, problem, change.
+   416	- Dictionary holds field definitions. Reference fields hold a sys_id.
+   417	- Custom tables: u_ (global) or x_ (scoped).
+   418	- **ACL order**: table ACLs, then field ACLs. Deny-Unless before Allow-If. Role + condition + script must all pass.
+   419	- Field match order: table.field, parent.field, *.field, table.*, parent.*, *.*.
+   420	- Groups give roles to members. Role containment passes roles down. security_admin is elevated.
+   421	- **Import**: data source, load, import set table (staging), transform map, target table. **Coalesce** matches, then update or insert.
+   422	- CMDB = CIs and relationships. CMDB Health = completeness, correctness, compliance. CSDM = standard structure.
+   423	- Shared responsibility: ServiceNow secures platform and infrastructure. Customer secures access, config, patching.
+   424	## d6 Data migration and integration (13%)
+   425	- **UI policy**: browser, no code. **Client script**: browser, code (onLoad, onChange, onSubmit, onCellEdit). **Data policy**: server, also for imports.
+   426	- **Business rule**: server. Before (change before save), after (react after save), async (background), display (on load).
+   427	- **current** and **previous** objects. Avoid current.update().
+   428	- **Update sets**: configuration only, not most data. Dev: In progress, Complete. Target: Loaded, Previewed, Committed.
+   429	- Preview, fix collisions and missing items, then commit. Committed sets can be backed out.
+   430	- JavaScript everywhere. **GlideRecord** and **gs** are server-side. **GlideAjax** calls a script include.
+   431	# FLASHCARDS
+   432	d1 | Instance | One customer's own running copy of the ServiceNow platform, with its own database and URL.
+   433	d1 | Dev, test, prod | The usual instances. Build in dev, test, then move to production.
+   434	d1 | Application navigator | The Unified Navigation list of applications and modules. Has a filter box, favorites and history.
+   435	d1 | incident.list | Typed in the navigator filter, opens the incident list. incident.do opens a new form.
+   436	d1 | Elevate roles | Gain a higher role such as security_admin for a session when you have permission.
+   437	d1 | Impersonate user | Test what another user sees. Needs the right to do so.
+   438	d1 | Global search | The search box in the banner that searches across records and knowledge.
+   439	d1 | Workspace | A focused work screen for fulfillers, opened from the menu.
+   440	d2 | Application Manager | Where admins see, install and update apps, including those from the Store.
+   441	d2 | Plugin | An optional platform feature an admin activates.
+   442	d2 | Scoped application | An app with its own namespace (x_). Its tables and scripts are kept apart from other apps.
+   443	d2 | System property | A named setting an admin changes to alter platform behavior.
+   444	d2 | Personalize vs customize | Personalize changes your own view. Customize is an admin change for everyone.
+   445	d2 | Service Portal / Employee Center | Self-service sites for end users, built from widgets and pages.
+   446	d3 | Filter breadcrumbs | Show active filter conditions above a list. Click one to back out.
+   447	d3 | Tag | A label on records to find or group them later.
+   448	d3 | Related list | A list of records connected to the record on the form.
+   449	d3 | Form section | A tab or group of fields on a form.
+   450	d3 | Form Layout | Admin tool to choose fields and their order on a form view.
+   451	d3 | Form Designer | Drag-and-drop editor for form fields, sections and related lists.
+   452	d3 | Template | Saved field values that fill a form with one click.
+   453	d3 | Save vs Submit | Save stays on the form. Submit (new) or Update (existing) returns to the list.
+   454	d3 | Form view | A different layout of the same form for a different audience.
+   455	d3 | UI action | A button, link or menu item that runs a script on a form or list.
+   456	d3 | Task table | Parent of incident, problem and change. Provides number, state, assigned to and more.
+   457	d3 | Work notes vs additional comments | Work notes are internal. Additional comments are visible to the customer.
+   458	d3 | SLA | Tracks time against a service target. Starts, pauses and stops on conditions.
+   459	d3 | Assignment rule | Automatically sets the assignment group or person when conditions match.
+   460	d3 | Data lookup rule | Sets field values from a lookup table, for example priority from impact and urgency.
+   461	d3 | Visual Task Board | A kanban-style board of cards in lanes. Flexible boards use real records. Freeform boards use your own cards.
+   462	d3 | Report vs dashboard | A report is one chart or list. A dashboard is a page of visualizations.
+   463	d3 | Performance Analytics | Tracks metrics over time to show trends. Needs a license.
+   464	d3 | Notification: when, who, what | The three parts: when to send, who will receive, what it will contain.
+   465	d3 | Event | A named signal. A notification can send when an event is fired.
+   466	d3 | Email logs | Show sent and received emails. First place to look when a notification fails.
+   467	d3 | Inbound email action | A rule that turns an incoming email into a record or update.
+   468	d4 | Knowledge base | A container of articles with an owner and managers.
+   469	d4 | User criteria | Controls who can read and who can contribute to knowledge or catalog items.
+   470	d4 | Knowledge article workflow | Draft, review, then published. Readers see the published version.
+   471	d4 | Knowledge block | Reusable content that many articles can include.
+   472	d4 | Catalog item | One thing a user can order from the Service Catalog.
+   473	d4 | Variable set | A reusable group of variables shared across catalog items.
+   474	d4 | Record producer | A catalog form that creates a record in a table, such as an incident.
+   475	d4 | Order guide | Several items ordered together as one request.
+   476	d4 | Request, RITM, catalog task | Request is the order. RITM is one item. Catalog task is the work to fulfill it.
+   477	d4 | Catalog client script | Changes behavior of variables on an order form in the browser.
+   478	d4 | Workflow Studio | Low-code automation builder, formerly Flow Designer. Replaces the Workflow Editor.
+   479	d4 | Flow | A trigger plus a sequence of actions and flow logic.
+   480	d4 | Subflow | Reusable steps with inputs and outputs and no trigger.
+   481	d4 | Action | A reusable operation in a flow, such as Create Record or Send Email.
+   482	d4 | Trigger | What starts a flow: record change, schedule or application event.
+   483	d4 | Data pill | A value from an earlier flow step, used in a later step.
+   484	d4 | Spoke | A pack of actions for an app or system, such as Slack.
+   485	d4 | Flow role | Grants a flow extra access without giving those roles to the user.
+   486	d4 | Virtual Agent topic | A conversation flow built for one goal.
+   487	d4 | NLU | Natural language understanding. Helps the bot match what a user types to a topic.
+   488	d5 | Table, field, record | A table holds records (rows). A field (column) is one data item.
+   489	d5 | sys_id | Unique 32-character ID of a record.
+   490	d5 | Table extension | A child table inherits the parent's fields. Incident extends task.
+   491	d5 | Dictionary | Holds the definition of each field. A child table can override attributes.
+   492	d5 | Reference field | Stores the sys_id of a record in another table and shows its display value.
+   493	d5 | Display value | The one field per table that shows as the record's name in references.
+   494	d5 | Custom table prefix | u_ in the global scope, or x_ plus scope in a scoped app.
+   495	d5 | Schema map | A diagram of a table and its relationships.
+   496	d5 | Role containment | A role that contains other roles gives them too.
+   497	d5 | Group roles | Roles given to a group are inherited by its members.
+   498	d5 | security_admin | A role needed to manage ACLs. Admins elevate to it.
+   499	d5 | ACL | Access control rule. Secures create, read, write or delete on a table, record or field.
+   500	d5 | Allow-If vs Deny-Unless | Allow-If grants when requirements pass. Deny-Unless denies unless they pass. Deny-Unless is evaluated first.
+   501	d5 | ACL requirements | Role (empty passes), condition and script must all pass.
+   502	d5 | Table ACL then field ACL | A user must pass the table ACL, then the field ACL.
+   503	d5 | Field ACL match order | table.field, parent.field, *.field, table.*, parent.*, *.*.
+   504	d5 | Admin overrides | ACL option that lets the admin role pass that rule.
+   505	d5 | Security Center | Shows instance security posture with dashboards and recommendations.
+   506	d5 | Shared responsibility | ServiceNow secures the platform and infrastructure. The customer secures access, configuration and patching.
+   507	d5 | Data source | Where imported data comes from: a file, JDBC or REST.
+   508	d5 | Import set table | A staging table that holds raw imported rows.
+   509	d5 | Transform map | Maps source fields in an import set to target table fields.
+   510	d5 | Field map | One link from a source field to a target field.
+   511	d5 | Coalesce | A field used to match existing records. Match updates, no match inserts.
+   512	d5 | Transform script onBefore | Runs at the start of a row transform, after coalesce decides insert or update.
+   513	d5 | Scheduled import | Runs a data source and transform on a schedule.
+   514	d5 | CI | Configuration item. A thing the CMDB tracks, such as a server or app.
+   515	d5 | CMDB | The database of CIs and their relationships.
+   516	d5 | CI relationship | Shows how CIs depend on each other. Used for impact analysis.
+   517	d5 | CMDB Health | Checks CMDB data quality: completeness, correctness, compliance.
+   518	d5 | Identification and reconciliation | Prevents duplicate CIs and decides which source wins.
+   519	d5 | CSDM | Common Service Data Model. Standard structure for CMDB data and services.
+   520	d5 | Discovery | Finds devices and software on the network and adds them to the CMDB.
+   521	d6 | UI policy | Browser rules that make fields mandatory, read-only or visible.
+   522	d6 | Reverse if false | Undo UI policy actions when the condition stops being true.
+   523	d6 | Data policy | Server-side rule that also applies to imports and web services.
+   524	d6 | Client script types | onLoad, onChange, onSubmit, onCellEdit.
+   525	d6 | Business rule | Server-side script that runs on display, insert, update, delete or query.
+   526	d6 | Before vs after rule | Before runs before saving and can change values. After runs after saving.
+   527	d6 | Async rule | Runs in the background after saving.
+   528	d6 | current and previous | current is the record now. previous holds the values before the change.
+   529	d6 | Update set | A package of configuration changes you move between instances.
+   530	d6 | Update set states | Dev: In progress, Complete. Target: Loaded, Previewed, Committed.
+   531	d6 | Preview | Checks a retrieved update set for problems before commit.
+   532	d6 | Back out | Reverse a committed update set.
+   533	d6 | Update set limits | Moves configuration, not most data records.
+   534	d6 | GlideRecord | Server class to query and update records.
+   535	d6 | gs | GlideSystem, server helper for logging, user info and more.
+   536	d6 | Script include | Reusable server-side JavaScript.
+   537	d6 | GlideAjax | Lets a client script call a server script include.
+   538	d6 | Scripting language | JavaScript, on both server and client.
+
+web search: 
+web search: site:servicenow.com/docs ACL evaluation order Deny-Unless Allow-If field ACL wildcard order ServiceNow ...
+exec
+/bin/bash -lc "nl -ba review/csa-notes-input.md | sed -n '230,330p'; nl -ba sources/csa-blueprint-2026-01.txt | sed -n '45,125p'" in /workspace/cert-prep
+ succeeded in 0ms:
+   230	- **Schema map:** a diagram of a table and its relationships.
+   231	NOTE: Extending a table does not copy records. Each child table holds its own rows. Common fields come from the parent.
+   232	
+   233	## [d5-access] domain d5: Users, groups and roles
+   234	- **User:** a person with an account. **Group:** a set of users. **Role:** a named permission.
+   235	- A user gets roles directly or through the groups they belong to.
+   236	- **Role containment:** a role can contain other roles, so having the container role gives the contained ones.
+   237	- **admin:** a very powerful role. Some actions also require **elevating** to the **security_admin** role.
+   238	- **Impersonating** another user lets an admin test what they see.
+   239	- Roles are checked by ACLs, so adding a role changes what a user can read and write.
+   240	NOTE: Group membership is the clean way to give roles. Assign the role to the group, then add people.
+   241	
+   242	## [d5-acl] domain d5: Access control rules (ACLs)
+   243	An **ACL** (access control rule) decides who can **create, read, write or delete** a table, record or field.
+   244	[DIAGRAM] caption: ACL evaluation. Table ACLs are checked first, then field ACLs. A rule needs its role, condition and script to all pass. ; text in diagram: 
+   245	 / User requests a record or field / 
+   246	 / 
+   247	 / 1. Table-level ACLs first / most specific table, then parent table, then * / 
+   248	 / 
+   249	 / 2. Then field-level ACLs / table.field, parent.field, *.field, table.*, parent.*, *.* / 
+   250	 / 
+   251	 / 3. In each level: Deny-Unless ACLs first / any one that fails means access denied / 
+   252	 / 
+   253	 / 4. Then Allow-If ACLs / at least one matching rule must pass / 
+   254	 / Each ACL needs ALL that apply to pass: / 
+   255	 / role (empty list passes)  +  condition  +  script (answer = true) / 
+   256	 / Users must pass the table ACL and the field ACL.
+   257	- **Decision type:** Allow-If grants access when the rule's requirements are met. Deny-Unless denies access unless they are met.
+   258	- **Requirements:** the user must have one of the listed roles (an empty list passes), meet the condition, and the script must evaluate to true. All of them must pass.
+   259	- **Order:** Deny-Unless ACLs are checked before Allow-If ACLs. Rules are matched from the most specific to the most general.
+   260	- **Field order:** table.field, then parent.field, then *.field, then table.*, then parent.*, then *.*.
+   261	- **Table first:** a user must pass the table ACL before the field ACL is checked.
+   262	- **Admin overrides:** a setting that lets the admin role pass that rule automatically.
+   263	- **Wildcards:** * means all tables or all fields. For example incident.* covers every incident field.
+   264	- **Several rules can apply.** If the user fails every matching rule, access is denied. If nothing matches, access is granted.
+   265	NOTE: A wrong ACL can lock out everyone, so test as a normal user by impersonating one. Admin does not always bypass an ACL.
+   266	
+   267	## [d5-security] domain d5: Security Center and the shared responsibility model
+   268	- **Security Center:** a place to review how secure your instance is, with security posture dashboards and recommendations. Admins use it, and a read-only role is available.
+   269	- **Shared responsibility model:** ServiceNow and the customer split security duties.
+   270	ServiceNow is responsible for | The customer is responsible for
+   271	The cloud platform, data centers and infrastructure | Who has access: users, roles and ACLs
+   272	Providing security tools and monitoring features | Secure configuration and settings of the instance
+   273	Platform upgrades and patches being available | Applying upgrades and patches, and securing integrations and MID Servers
+   274	NOTE: If the question is about who can see a record, it is the customer's job. If it is about the data center, it is ServiceNow's.
+   275	
+   276	## [d5-import] domain d5: Importing data: import sets and transform maps
+   277	Imports bring outside data into ServiceNow tables safely. The data always goes through a staging table first.
+   278	[DIAGRAM] caption: Import flow: data source, import set table (staging), transform map, then the target table. ; text in diagram: 
+   279	 / Data source / file, JDBC, REST / 
+   280	 / Load data / creates an import set / 
+   281	 / Import set table / staging rows / 
+   282	 / 
+   283	 / Transform map / field maps + scripts / 
+   284	 / 
+   285	 / Coalesce? / match on key field / 
+   286	 / 
+   287	 / Target table / sys_user, incident / 
+   288	 / 
+   289	 / match: update / no match: insert / 
+   290	 / Raw data never goes straight to the target table. / 
+   291	 / It lands in a staging table, then a transform map moves it.
+   292	Piece | What it is
+   293	Data source | Where data comes from: a file such as CSV or Excel, a database via JDBC, or a REST call
+   294	Load data | Reads the source and fills a new import set
+   295	Import set table | A staging table that holds raw rows
+   296	Transform map | A set of field maps that decide which source column goes to which target field
+   297	Field map | One link from a source field to a target field
+   298	Coalesce | Match on a unique target field. A match updates the record. No match inserts a new one
+   299	Transform script | Script that runs at a point in the transform, such as onBefore
+   300	- The import set table is created from the first load. Data lands as raw text rows.
+   301	- **Coalesce** only on fields that are truly unique. If more than one record matches, only the first is updated.
+   302	- For updates only, an onBefore script can ignore rows when the action is insert.
+   303	- **Scheduled imports** run a data source on a schedule and transform automatically.
+   304	- The transform result for each row can be inserted, updated, ignored, skipped or an error.
+   305	NOTE: Know the order: data source, load, import set table, transform map, target table.
+   306	
+   307	## [d5-cmdb] domain d5: CMDB and CSDM
+   308	- **CMDB:** the Configuration Management Database. It stores **configuration items (CIs)** such as servers, apps and network devices, and the **relationships** between them.
+   309	- **CI class:** CIs sit in a class hierarchy. Servers and computers are classes that extend a base CI table.
+   310	- **Relationships:** show dependencies. For example an app runs on a server. These help in impact analysis for incidents and changes.
+   311	- **Discovery and Service Mapping:** tools that find CIs and map services automatically.
+   312	- **CMDB Health:** checks data quality with measures such as completeness, correctness and compliance.
+   313	- **Identification and reconciliation:** rules that prevent duplicate CIs and decide which data source wins.
+   314	- **CSDM (Common Service Data Model):** ServiceNow's standard way of organizing CMDB data and services so products work together. It groups data into domains such as foundation data, design, build, service delivery and consumption. Names changed across versions, so learn the idea: a shared model that links business services to the technology that runs them.
+   315	NOTE: CMDB = the data. CSDM = the recommended structure for that data.
+   316	
+   317	## [d6-uipolicy] domain d6: UI policies and client scripts
+   318	- **UI policy:** rules that run **in the browser** to make fields mandatory, read-only or visible when a condition is true.
+   319	- **Reverse if false:** undoes the actions when the condition becomes false.
+   320	- **On load:** run the policy when the form loads, not only on change.
+   321	- **Scripts:** a UI policy can also run a script for more complex needs.
+   322	- **Client script:** JavaScript in the browser. Types are onLoad, onChange, onSubmit and onCellEdit.
+   323	- **Data policy:** enforces rules **on the server**, so it applies to imports and web services too, not only the form.
+   324	Need | Use
+   325	Show, hide or require a field, no code | UI policy
+   326	Browser logic that needs code | Client script
+   327	Rule that must hold for imports and APIs | Data policy
+   328	NOTE: UI policies work only in the browser forms. A data policy is the one that also guards imports.
+   329	
+   330	## [d6-br] domain d6: Business rules
+    45	In addition to the above, these additional resources are valuable in preparation for the exam.
+    46	
+    47	Credentialing Program Guide – a resource to guide you through the entire certification process
+    48	
+    49	Official practice exams are available through our trusted partner, MeasureUp — please refer to Knowledge Article KB0013408 for more information on how to access them.
+    50	
+    51	 
+    52	
+    53	Exam Scope
+    54	
+    55	This table shows the exam domains, weightings, sub-topics, and the percentage of questions represented in each domain. The listed sub-skills should NOT be considered an all-inclusive list of the exam content. 
+    56	
+    57	 
+    58	
+    59	Number of Domains  
+    60	
+    61		
+    62	
+    63	Exam Domain 
+    64	
+    65		
+    66	
+    67	Percent of Exam
+    68	
+    69	
+    70	
+    71	
+    72	1
+    73	
+    74	  	
+    75	
+    76	Platform Overview and Navigation
+    77	
+    78	ServiceNow Platform overview
+    79	Platform capabilities and services
+    80	The ServiceNow Instance
+    81	Next Experience Unified Navigation
+    82		
+    83	
+    84	7%
+    85	
+    86	  
+    87	
+    88	
+    89	2
+    90	
+    91	  	
+    92	
+    93	Instance Configuration
+    94	
+    95	Installing applications and plugins
+    96	Personalizing/customizing the instance
+    97	Common user interfaces in the Platform
+    98		
+    99	
+   100	10%
+   101	
+   102	  
+   103	
+   104	
+   105	3
+   106	
+   107	  	
+   108	
+   109	Configuring Applications for Collaboration
+   110	
+   111	Lists, Filters, and Tags
+   112	List and Form anatomy 
+   113	Form Configuration
+   114	Form templates and saving options
+   115	Advanced Form Configuration
+   116	Task Management
+   117	Visual Task Boards (VTBs)
+   118	Visualizations, Dashboards, and Platform Analytics
+   119	Notifications
+   120		
+   121	
+   122	20%
+   123	
+   124	  
+   125	
+
+web search: 
+web search: site:servicenow.com/docs "Workflow Studio" "Flow Designer" replaced name ...
+codex
+## 1. Factual or terminology errors
+
+- **Lines 251–253:** “In each level: Deny-Unless ACLs first / any one that fails means access denied … Then Allow-If ACLs / at least one matching rule must pass.” **Fix:** A failing Deny-Unless ACL denies access; passing one only avoids that denial and does not itself grant access. Allow-If ACLs can grant access when their requirements pass. Don’t treat all matching ACLs as a single “any failure denies” check. [ServiceNow ACL evaluation](https://www.servicenow.com/docs/r/platform-security/access-control/exploring-access-control-list.html)
+- **Line 258:** “the user must have one of the listed roles (an empty list passes)” **Fix:** The role check passes if the user has a required role, or if no roles are specified; the ACL’s other configured checks must also pass. An empty or invalid ACL is not an unconditional grant. [ServiceNow ACL evaluation](https://www.servicenow.com/docs/r/platform-security/access-control/exploring-access-control-list.html)
+- **Line 264:** “If the user fails every matching rule, access is denied. If nothing matches, access is granted.” **Fix:** Clarify that the engine checks matching ACLs in their defined processing order, and that unmatched access can be subject to default and wildcard ACL behavior. This wording is too broad for exam notes. [ACL types and processing order](https://www.servicenow.com/docs/r/platform-security/access-control/acl-rule-types.html)
+- **Lines 298, 511:** “No match inserts a new one.” **Fix:** That is the usual coalesce behavior, but an onBefore transform script can ignore insert rows, and transform options affect handling of empty coalesce values. Say “normally inserts unless transform logic/options skip or change the row.” [Coalesce behavior](https://www.servicenow.com/docs/r/xanadu/integrate-applications/system-import-sets/c_ImportSetCoalesce.html)
+- **Lines 197, 412:** “Record triggers do not fire for records changed by applying an update set or importing XML.” **Fix:** Name the specific trigger behavior and scope carefully; this is too absolute as a general statement about all record changes and automation.
+- **Lines 174, 478:** “Workflow Studio … replaced the older Workflow Editor.” / “Replaces the Workflow Editor.” **Fix:** Workflow Studio is the current unified builder for flows, subflows, and actions; the legacy Workflow Editor is a separate legacy technology. “Replaced” can imply existing workflows were removed. [Workflow Studio flows](https://www.servicenow.com/docs/r/build-workflows/workflow-studio/flows.html)
+- **Line 273:** “Applying upgrades and patches” is entirely the customer’s responsibility. **Fix:** Separate ServiceNow’s provision of platform upgrades/patches from customer responsibilities for instance configuration, integrations, and MID Servers; this sentence overstates the customer’s platform-patching role.
+- **Line 340:** “Do not call current.update() in a before rule. Saving happens anyway.” **Fix:** The advice is sound, but say the platform saves the current record after a before rule; calling `current.update()` can cause recursion or duplicate processing.
+- **Line 359:** “Changes to configuration (forms, rules, scripts, tables) are captured in it.” **Fix:** Update sets capture supported tracked customizations, not every configuration change. Some items require other deployment methods. ServiceNow says update sets exclude task/process data and have table-specific tracking. [Tracked customizations](https://www.servicenow.com/docs/r/application-development/system-update-sets/customizations-tracked-update-sets.html)
+- **Line 366:** “Default update set exists for each application scope.” **Fix:** Say a default update set is available for the selected application scope; don’t imply every scope always has a separate default set already created.
+- **Line 368:** “Update sets move configuration, not data.” **Fix:** “Generally move configuration, not task or process data”; catalog definitions and related configuration can be captured, while submitted orders and catalog tasks are not. [Tracked customizations](https://www.servicenow.com/docs/r/application-development/system-update-sets/customizations-tracked-update-sets.html)
+- **Line 331:** Business rules run on query. **Fix:** Distinguish query business rules from the common Display, Before, After, and Async types; this list may imply every business rule can use all listed operations.
+- **Line 317–328:** “UI policy … in the browser”; “data policy … on the server”; UI policy is presented as the no-code choice. **Fix:** Explain that data policies can also be configured to act as UI policies on the client, and that UI policies may run scripts. The present contrast is a useful shortcut, but too categorical. [Convert a UI policy to a data policy](https://www.servicenow.com/docs/r/platform-administration/t_ConvertAUIPolicyToADataPolicy.html)
+
+## 2. Blueprint coverage gaps
+
+Coverage is judged against the blueprint’s listed subtopics; the blueprint says its list is not exhaustive. “Thinly covers” means the topic appears but needs more detail or precision.
+
+| Domain and weight | Subtopic | Coverage |
+|---|---|---|
+| **1. Platform Overview and Navigation — 7%** | ServiceNow Platform overview | Covers |
+| | Platform capabilities and services | Covers |
+| | The ServiceNow Instance | Covers |
+| | Next Experience Unified Navigation | Thinly covers — navigation elements appear, but key terms and behaviors are sparse |
+| **2. Instance Configuration — 10%** | Installing applications and plugins | Thinly covers — limited installation details and prerequisites |
+| | Personalizing/customizing the instance | Covers |
+| | Common user interfaces in the Platform | Covers |
+| **3. Configuring Applications for Collaboration — 20%** | Lists, Filters, and Tags | Covers |
+| | List and Form anatomy | Covers |
+| | Form Configuration | Covers |
+| | Form templates and saving options | Thinly covers — save/submit/update/insert distinctions are oversimplified |
+| | Advanced Form Configuration | Thinly covers — views, dictionary overrides, formatters, and UI actions get brief treatment |
+| | Task Management | Thinly covers — useful terms, but workflows and task behavior are simplified |
+| | Visual Task Boards (VTBs) | Covers |
+| | Visualizations, Dashboards, and Platform Analytics | Thinly covers — Platform Analytics and Performance Analytics distinction needs more precision |
+| | Notifications | Thinly covers — key components covered, with limited delivery/troubleshooting detail |
+| **4. Self Service & Automation — 20%** | Knowledge Management | Thinly covers — concepts covered, but limited administration and lifecycle detail |
+| | Service Catalog | Covers |
+| | Workflow Studio | Thinly covers — definitions are present, but terminology and legacy distinction need correction |
+| | Virtual Agent | Thinly covers — basic concepts covered, limited configuration detail |
+| **5. Database Management and Platform Security — 30%** | Data Schema | Covers |
+| | Application/Access Control | Thinly covers — ACL ordering and decision-type explanation need correction |
+| | Importing Data | Thinly covers — staging, transform maps, and coalesce covered; exceptions and transform behavior are missing |
+| | CMDB and CSDM | Thinly covers — fundamentals are present, but CSDM terminology and domains are imprecise |
+| | Security Center | Thinly covers — only a brief description |
+| | Shared Responsibility Model | Thinly covers — patching responsibility is stated too absolutely |
+| **6. Data Migration and Integration — 13%** | UI Policies | Thinly covers — browser/server distinction is too absolute |
+| | Business Rules | Thinly covers — types listed, but some behavior and terminology need nuance |
+| | System update sets | Thinly covers — basic lifecycle appears; capture scope and default-set claims need qualification |
+| | Scripting in ServiceNow | Thinly covers — core APIs listed, little on script context or scope-specific behavior |
+
+## 3. Diagram checks
+
+- **Table extension (line 211):** Generally correct: Incident, Problem, and Change Request extend Task and inherit fields. The diagram is simplified; it should not suggest inherited records are stored as independent child rows in the way its later text might imply.
+- **ACL flow (lines 244–256):** **Incorrect as written.** Table ACLs precede field ACLs, and the field match sequence is right. But “any one that fails means access denied” misstates the interaction of Deny-Unless and Allow-If. Replace the decision steps with a short, accurate description of how each decision type affects access.
+- **Update set movement (lines 346–358):** Broadly correct lifecycle: complete in source, retrieve/import, preview, commit. “Resolve every preview problem first” is too absolute; identify and resolve applicable preview problems, and don’t imply every configuration change is captured.
+- **Import flow (lines 278–291):** Correct basic sequence and normal coalesce result. Qualify “match updates / no match inserts” because transforms can ignore rows or alter behavior.
+- **Flow basics (lines 175–185):** Correct basic trigger/action/logic/data-pill depiction. Keep the subflow explanation, but avoid implying Flow Designer/Workflow Studio replaced or removed existing legacy workflows.
+
+## 4. Misleading exam advice and release-specific claims
+
+- **Line 314:** “Names changed across versions, so learn the idea.” CSDM has defined domain names, including Foundation, Design, Build, Manage Technical Services, and Sell/Consume. The notes’ “service delivery and consumption” phrasing mixes lifecycle language with domain names. Use the official domain names and note release-dependent model revisions. [CSDM data domains](https://www.servicenow.com/docs/r/xanadu/servicenow-platform/common-service-data-model-csdm/csdm-conceptual-model.html)
+- **Line 174 and flashcard line 478:** “Workflow Studio … replaced the older Workflow Editor” is misleading. The current builder is Workflow Studio; the legacy editor remains a distinct legacy technology.
+- **Line 197 and cheat sheet line 412:** The statement about record triggers not firing for update set or XML import changes is too categorical to memorize without context.
+- **Line 400 and flashcard line 453:** “Save stays. Submit / Update returns to the list.” Treat this as common UI behavior, not a universal platform rule; form actions, UI, and configuration can affect navigation.
+- **Line 391:** “Plugins … Needs the admin role.” Too absolute: activation can require specific roles, access, and plugin prerequisites; avoid memorizing admin as the only possible requirement.
+- **Line 126:** “Performance Analytics … Needs a license.” Licensing is product and entitlement dependent; make this a release/product-specific note rather than a universal rule.
+- Blueprint caution: its listed sub-skills “should NOT be considered an all-inclusive list.” The notes’ “core” and “favorite exam contrast” claims should not be treated as predictions of exam emphasis. The blueprint recommends official training and documentation as preparation.
+
+## 5. Top 10 fixes in priority order
+
+1. Correct the ACL diagram and prose, especially Deny-Unless versus Allow-If.
+2. Qualify the coalesce “no match inserts” rule and mention transform options/scripts that can skip or alter rows.
+3. Replace “Workflow Studio replaced Workflow Editor” with precise current-versus-legacy terminology.
+4. Correct the CSDM domain names; distinguish domains from lifecycle stages.
+5. Qualify update set capture claims: supported tracked customizations, not all configuration; exclude task/process data.
+6. Rewrite the blanket statement about record triggers and update set/XML-import changes with precise scope.
+7. Soften the shared-responsibility statement about who applies upgrades and patches.
+8. Clarify how UI policies, data policies, and client scripts overlap and differ.
+9. Qualify “Save stays; Submit/Update returns to list” and distinguish inserting a new record from updating an existing one.
+10. Add nuance to business rule types and the claim that all rules run on query or on every listed operation.
+tokens used
+44,776
+## 1. Factual or terminology errors
+
+- **Lines 251–253:** “In each level: Deny-Unless ACLs first / any one that fails means access denied … Then Allow-If ACLs / at least one matching rule must pass.” **Fix:** A failing Deny-Unless ACL denies access; passing one only avoids that denial and does not itself grant access. Allow-If ACLs can grant access when their requirements pass. Don’t treat all matching ACLs as a single “any failure denies” check. [ServiceNow ACL evaluation](https://www.servicenow.com/docs/r/platform-security/access-control/exploring-access-control-list.html)
+- **Line 258:** “the user must have one of the listed roles (an empty list passes)” **Fix:** The role check passes if the user has a required role, or if no roles are specified; the ACL’s other configured checks must also pass. An empty or invalid ACL is not an unconditional grant. [ServiceNow ACL evaluation](https://www.servicenow.com/docs/r/platform-security/access-control/exploring-access-control-list.html)
+- **Line 264:** “If the user fails every matching rule, access is denied. If nothing matches, access is granted.” **Fix:** Clarify that the engine checks matching ACLs in their defined processing order, and that unmatched access can be subject to default and wildcard ACL behavior. This wording is too broad for exam notes. [ACL types and processing order](https://www.servicenow.com/docs/r/platform-security/access-control/acl-rule-types.html)
+- **Lines 298, 511:** “No match inserts a new one.” **Fix:** That is the usual coalesce behavior, but an onBefore transform script can ignore insert rows, and transform options affect handling of empty coalesce values. Say “normally inserts unless transform logic/options skip or change the row.” [Coalesce behavior](https://www.servicenow.com/docs/r/xanadu/integrate-applications/system-import-sets/c_ImportSetCoalesce.html)
+- **Lines 197, 412:** “Record triggers do not fire for records changed by applying an update set or importing XML.” **Fix:** Name the specific trigger behavior and scope carefully; this is too absolute as a general statement about all record changes and automation.
+- **Lines 174, 478:** “Workflow Studio … replaced the older Workflow Editor.” / “Replaces the Workflow Editor.” **Fix:** Workflow Studio is the current unified builder for flows, subflows, and actions; the legacy Workflow Editor is a separate legacy technology. “Replaced” can imply existing workflows were removed. [Workflow Studio flows](https://www.servicenow.com/docs/r/build-workflows/workflow-studio/flows.html)
+- **Line 273:** “Applying upgrades and patches” is entirely the customer’s responsibility. **Fix:** Separate ServiceNow’s provision of platform upgrades/patches from customer responsibilities for instance configuration, integrations, and MID Servers; this sentence overstates the customer’s platform-patching role.
+- **Line 340:** “Do not call current.update() in a before rule. Saving happens anyway.” **Fix:** The advice is sound, but say the platform saves the current record after a before rule; calling `current.update()` can cause recursion or duplicate processing.
+- **Line 359:** “Changes to configuration (forms, rules, scripts, tables) are captured in it.” **Fix:** Update sets capture supported tracked customizations, not every configuration change. Some items require other deployment methods. ServiceNow says update sets exclude task/process data and have table-specific tracking. [Tracked customizations](https://www.servicenow.com/docs/r/application-development/system-update-sets/customizations-tracked-update-sets.html)
+- **Line 366:** “Default update set exists for each application scope.” **Fix:** Say a default update set is available for the selected application scope; don’t imply every scope always has a separate default set already created.
+- **Line 368:** “Update sets move configuration, not data.” **Fix:** “Generally move configuration, not task or process data”; catalog definitions and related configuration can be captured, while submitted orders and catalog tasks are not. [Tracked customizations](https://www.servicenow.com/docs/r/application-development/system-update-sets/customizations-tracked-update-sets.html)
+- **Line 331:** Business rules run on query. **Fix:** Distinguish query business rules from the common Display, Before, After, and Async types; this list may imply every business rule can use all listed operations.
+- **Line 317–328:** “UI policy … in the browser”; “data policy … on the server”; UI policy is presented as the no-code choice. **Fix:** Explain that data policies can also be configured to act as UI policies on the client, and that UI policies may run scripts. The present contrast is a useful shortcut, but too categorical. [Convert a UI policy to a data policy](https://www.servicenow.com/docs/r/platform-administration/t_ConvertAUIPolicyToADataPolicy.html)
+
+## 2. Blueprint coverage gaps
+
+Coverage is judged against the blueprint’s listed subtopics; the blueprint says its list is not exhaustive. “Thinly covers” means the topic appears but needs more detail or precision.
+
+| Domain and weight | Subtopic | Coverage |
+|---|---|---|
+| **1. Platform Overview and Navigation — 7%** | ServiceNow Platform overview | Covers |
+| | Platform capabilities and services | Covers |
+| | The ServiceNow Instance | Covers |
+| | Next Experience Unified Navigation | Thinly covers — navigation elements appear, but key terms and behaviors are sparse |
+| **2. Instance Configuration — 10%** | Installing applications and plugins | Thinly covers — limited installation details and prerequisites |
+| | Personalizing/customizing the instance | Covers |
+| | Common user interfaces in the Platform | Covers |
+| **3. Configuring Applications for Collaboration — 20%** | Lists, Filters, and Tags | Covers |
+| | List and Form anatomy | Covers |
+| | Form Configuration | Covers |
+| | Form templates and saving options | Thinly covers — save/submit/update/insert distinctions are oversimplified |
+| | Advanced Form Configuration | Thinly covers — views, dictionary overrides, formatters, and UI actions get brief treatment |
+| | Task Management | Thinly covers — useful terms, but workflows and task behavior are simplified |
+| | Visual Task Boards (VTBs) | Covers |
+| | Visualizations, Dashboards, and Platform Analytics | Thinly covers — Platform Analytics and Performance Analytics distinction needs more precision |
+| | Notifications | Thinly covers — key components covered, with limited delivery/troubleshooting detail |
+| **4. Self Service & Automation — 20%** | Knowledge Management | Thinly covers — concepts covered, but limited administration and lifecycle detail |
+| | Service Catalog | Covers |
+| | Workflow Studio | Thinly covers — definitions are present, but terminology and legacy distinction need correction |
+| | Virtual Agent | Thinly covers — basic concepts covered, limited configuration detail |
+| **5. Database Management and Platform Security — 30%** | Data Schema | Covers |
+| | Application/Access Control | Thinly covers — ACL ordering and decision-type explanation need correction |
+| | Importing Data | Thinly covers — staging, transform maps, and coalesce covered; exceptions and transform behavior are missing |
+| | CMDB and CSDM | Thinly covers — fundamentals are present, but CSDM terminology and domains are imprecise |
+| | Security Center | Thinly covers — only a brief description |
+| | Shared Responsibility Model | Thinly covers — patching responsibility is stated too absolutely |
+| **6. Data Migration and Integration — 13%** | UI Policies | Thinly covers — browser/server distinction is too absolute |
+| | Business Rules | Thinly covers — types listed, but some behavior and terminology need nuance |
+| | System update sets | Thinly covers — basic lifecycle appears; capture scope and default-set claims need qualification |
+| | Scripting in ServiceNow | Thinly covers — core APIs listed, little on script context or scope-specific behavior |
+
+## 3. Diagram checks
+
+- **Table extension (line 211):** Generally correct: Incident, Problem, and Change Request extend Task and inherit fields. The diagram is simplified; it should not suggest inherited records are stored as independent child rows in the way its later text might imply.
+- **ACL flow (lines 244–256):** **Incorrect as written.** Table ACLs precede field ACLs, and the field match sequence is right. But “any one that fails means access denied” misstates the interaction of Deny-Unless and Allow-If. Replace the decision steps with a short, accurate description of how each decision type affects access.
+- **Update set movement (lines 346–358):** Broadly correct lifecycle: complete in source, retrieve/import, preview, commit. “Resolve every preview problem first” is too absolute; identify and resolve applicable preview problems, and don’t imply every configuration change is captured.
+- **Import flow (lines 278–291):** Correct basic sequence and normal coalesce result. Qualify “match updates / no match inserts” because transforms can ignore rows or alter behavior.
+- **Flow basics (lines 175–185):** Correct basic trigger/action/logic/data-pill depiction. Keep the subflow explanation, but avoid implying Flow Designer/Workflow Studio replaced or removed existing legacy workflows.
+
+## 4. Misleading exam advice and release-specific claims
+
+- **Line 314:** “Names changed across versions, so learn the idea.” CSDM has defined domain names, including Foundation, Design, Build, Manage Technical Services, and Sell/Consume. The notes’ “service delivery and consumption” phrasing mixes lifecycle language with domain names. Use the official domain names and note release-dependent model revisions. [CSDM data domains](https://www.servicenow.com/docs/r/xanadu/servicenow-platform/common-service-data-model-csdm/csdm-conceptual-model.html)
+- **Line 174 and flashcard line 478:** “Workflow Studio … replaced the older Workflow Editor” is misleading. The current builder is Workflow Studio; the legacy editor remains a distinct legacy technology.
+- **Line 197 and cheat sheet line 412:** The statement about record triggers not firing for update set or XML import changes is too categorical to memorize without context.
+- **Line 400 and flashcard line 453:** “Save stays. Submit / Update returns to the list.” Treat this as common UI behavior, not a universal platform rule; form actions, UI, and configuration can affect navigation.
+- **Line 391:** “Plugins … Needs the admin role.” Too absolute: activation can require specific roles, access, and plugin prerequisites; avoid memorizing admin as the only possible requirement.
+- **Line 126:** “Performance Analytics … Needs a license.” Licensing is product and entitlement dependent; make this a release/product-specific note rather than a universal rule.
+- Blueprint caution: its listed sub-skills “should NOT be considered an all-inclusive list.” The notes’ “core” and “favorite exam contrast” claims should not be treated as predictions of exam emphasis. The blueprint recommends official training and documentation as preparation.
+
+## 5. Top 10 fixes in priority order
+
+1. Correct the ACL diagram and prose, especially Deny-Unless versus Allow-If.
+2. Qualify the coalesce “no match inserts” rule and mention transform options/scripts that can skip or alter rows.
+3. Replace “Workflow Studio replaced Workflow Editor” with precise current-versus-legacy terminology.
+4. Correct the CSDM domain names; distinguish domains from lifecycle stages.
+5. Qualify update set capture claims: supported tracked customizations, not all configuration; exclude task/process data.
+6. Rewrite the blanket statement about record triggers and update set/XML-import changes with precise scope.
+7. Soften the shared-responsibility statement about who applies upgrades and patches.
+8. Clarify how UI policies, data policies, and client scripts overlap and differ.
+9. Qualify “Save stays; Submit/Update returns to list” and distinguish inserting a new record from updating an existing one.
+10. Add nuance to business rule types and the claim that all rules run on query or on every listed operation.

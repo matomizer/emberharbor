@@ -1,0 +1,1894 @@
+{
+ "id": "ab731",
+ "title": "Microsoft AB-731: AI Transformation Leader",
+ "examFacts": {
+  "durationMinutes": 45,
+  "questionCount": null,
+  "questionCountNote": "Microsoft does not state a question count on the official page, so the mock uses about 40 questions to fit 45 minutes (approx).",
+  "passScore": "700 on a scale (from the official study guide)",
+  "updated": "Skills measured as of July 22, 2026",
+  "sources": [
+   "https://learn.microsoft.com/en-us/credentials/certifications/exams/ab-731/",
+   "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-731"
+  ]
+ },
+ "mock": {
+  "minutes": 45,
+  "questions": 40,
+  "approx": true,
+  "passPct": 85
+ },
+ "domains": [
+  {
+   "id": "d1",
+   "short": "Business value",
+   "name": "Business value of generative AI",
+   "weight": [
+    35,
+    40
+   ]
+  },
+  {
+   "id": "d2",
+   "short": "Microsoft AI apps",
+   "name": "Benefits and capabilities of Microsoft's AI apps and services",
+   "weight": [
+    35,
+    40
+   ]
+  },
+  {
+   "id": "d3",
+   "short": "Adoption strategy",
+   "name": "Implementation and adoption strategy",
+   "weight": [
+    20,
+    25
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": "m1",
+   "domain": "d1",
+   "title": "Generative AI basics and business value",
+   "minutes": 10,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "What generative AI is"
+    },
+    {
+     "type": "p",
+     "text": "Generative AI **creates new content** (text, images, code, summaries) from patterns it learned in training data. Predictive machine learning usually **predicts or classifies**: a label, a score, a forecast. Other types of AI include computer vision, natural language processing, conversational AI and anomaly detection. Generative AI is built on machine learning too, but its output is new content."
+    },
+    {
+     "type": "h",
+     "text": "When it adds business value"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Drafting and rewriting at volume (emails, reports, replies)",
+      "Summarizing long material (meetings, documents)",
+      "Searching and answering questions over company content",
+      "Automating repetitive knowledge work, with people reviewing results"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Challenges to name on the exam"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Fabrications** (hallucinations): fluent but invented content",
+      "**Reliability**: answers can vary, so validate important output",
+      "**Bias**: unbalanced data gives unfair results"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Match the tool to the need. A fixed-label task may only need a simple classifier. Exact math (like payroll) belongs in conventional software."
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "domain": "d1",
+   "title": "Models, tokens and cost",
+   "minutes": 8,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Pretrained and fine-tuned"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Pretrained model**: trained on broad data, ready to use",
+      "**Fine-tuned model**: a pretrained model trained further on a smaller, task-specific dataset"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Tokens and cost"
+    },
+    {
+     "type": "p",
+     "text": "Models read and write in **tokens** (small pieces of text). On pay-as-you-go plans, more tokens in and out means more cost. Other cost drivers: the model you choose (bigger models usually cost more), how many requests are made, and extra services such as search. Keep prompts focused, while still giving enough context to get a good answer."
+    },
+    {
+     "type": "h",
+     "text": "ROI"
+    },
+    {
+     "type": "p",
+     "text": "ROI compares **measured value** (time saved, faster cycles, quality, revenue) with **total cost** (licences, usage, training, change effort). Pilot, measure, then scale."
+    },
+    {
+     "type": "flow",
+     "steps": [
+      "Define the goal",
+      "Measure a baseline",
+      "Pilot with a group",
+      "Compare value to cost",
+      "Scale or adjust"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "domain": "d1",
+   "title": "Prompts, grounding and RAG",
+   "minutes": 10,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Prompt engineering"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Be specific: task, context, audience, format",
+      "**Few-shot**: include examples in the prompt",
+      "**Step by step**: ask the model to reason in steps",
+      "Prompts change output quality without retraining"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Grounding"
+    },
+    {
+     "type": "p",
+     "text": "**Grounding** ties answers to specific, trusted data (for example, your HR policies) so answers draw on that data and not only on what the model remembers. Grounding improves relevance but does not guarantee every answer is correct."
+    },
+    {
+     "type": "h",
+     "text": "RAG: retrieval-augmented generation"
+    },
+    {
+     "type": "flow",
+     "steps": [
+      "User asks a question",
+      "Search finds relevant content",
+      "Content added to the prompt",
+      "Model answers using it"
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Good when content changes often: update the documents and make sure the search index refreshes, instead of retraining the model",
+      "Needs good source data: outdated or duplicate files give weak answers",
+      "Business requirements for grounding: trusted and current sources, access control so people only see what they may see, and a way to validate answers"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "RAG vs fine-tuning: RAG keeps answers current by updating the source. Fine-tuning changes how the model behaves or writes."
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "domain": "d1",
+   "title": "Data, machine learning lifecycle and security",
+   "minutes": 10,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Data matters"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Data type**: structured (tables) and unstructured (emails, documents, images)",
+      "**Data quality**: accurate, current, not duplicated",
+      "**Representative**: covers the people and cases the AI will meet"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "When machine learning adds value"
+    },
+    {
+     "type": "p",
+     "text": "Forecasting, scoring, anomaly detection and similar prediction jobs over historical data."
+    },
+    {
+     "type": "h",
+     "text": "ML lifecycle"
+    },
+    {
+     "type": "flow",
+     "steps": [
+      "Define problem",
+      "Prepare data",
+      "Train",
+      "Evaluate",
+      "Deploy",
+      "Monitor and improve"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "You evaluate before you deploy, so you know the model is good enough. **Drift** means performance slowly falls over time as data or behaviour changes, which is why you monitor and update after deployment."
+    },
+    {
+     "type": "h",
+     "text": "Security considerations"
+    },
+    {
+     "type": "p",
+     "text": "**Why secure AI matters:** AI systems handle sensitive data and can be misused. Security protects data, keeps trust and supports compliance."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Application security**: protect the app and its connections",
+      "**Data security**: users only see what they are permitted to see",
+      "**Authentication**: users sign in, access is controlled"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "domain": "d2",
+   "title": "The Copilot family and where it helps",
+   "minutes": 10,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Map the need to the experience"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Outlook**: draft, summarize and manage email",
+      "**Word**: draft, rewrite, summarize documents",
+      "**Excel**: explore data, formulas, charts",
+      "**PowerPoint**: build decks from content",
+      "**Teams**: meeting recaps and action items"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Copilot Chat and the Microsoft 365 Copilot license"
+    },
+    {
+     "type": "p",
+     "text": "**Copilot Chat** is a chat experience on web and mobile. The **Microsoft 365 Copilot license** adds grounding in work data (through Microsoft Graph) and Copilot inside the Microsoft 365 apps. **Copilot Studio** is where you build custom agents. Exact features can vary by plan and change over time, so confirm current details on Microsoft Learn."
+    },
+    {
+     "type": "callout",
+     "text": "Naming: Microsoft 365 Copilot was renamed Microsoft Copilot. Unless a question is about licensing, read \"Microsoft 365 Copilot\" as Microsoft Copilot (from the official exam page)."
+    }
+   ]
+  },
+  {
+   "id": "m6",
+   "domain": "d2",
+   "title": "Copilot Studio, Graph, Researcher, Analyst and extending Copilot",
+   "minutes": 10,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Copilot Studio"
+    },
+    {
+     "type": "p",
+     "text": "A **low-code** tool to build and manage custom agents that use your data and actions. Good for business-team builders and FAQ-style assistants. Foundry is the **pro-code**, full-control path."
+    },
+    {
+     "type": "h",
+     "text": "Microsoft Graph"
+    },
+    {
+     "type": "p",
+     "text": "Gives Copilot access to Microsoft 365 work context (emails, files, meetings, calendar) **within the user permissions**. If a user cannot open a file, Copilot should not surface it to them."
+    },
+    {
+     "type": "h",
+     "text": "Researcher and Analyst"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Researcher**: thorough, multi-step research reports",
+      "**Analyst**: analysing and reasoning over data"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "These one-line descriptions are the author summary. The study guide only says to know when to use each."
+    },
+    {
+     "type": "h",
+     "text": "Build, buy or extend"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Buy**: use Copilot as it comes when it meets the need",
+      "**Extend**: add data and actions to Copilot (Microsoft 365 Copilot extensibility framework, for example connectors)",
+      "**Build**: custom app with full control, developers using Microsoft Foundry (Copilot Studio is the low-code route)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Integrated solution benefit: existing identity, permission and compliance controls keep applying."
+    }
+   ]
+  },
+  {
+   "id": "m7",
+   "domain": "d2",
+   "title": "Microsoft Foundry and Foundry Tools",
+   "minutes": 8,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Microsoft Foundry"
+    },
+    {
+     "type": "p",
+     "text": "Microsoft platform to **build, deploy and manage** AI apps and agents, with a choice of models. Benefits named in the guide: scalability and security."
+    },
+    {
+     "type": "h",
+     "text": "Foundry Tools to recognise"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Azure Vision in Foundry Tools**: analyse images, read text from images",
+      "**Azure AI Search**: index and retrieve content, a core piece of RAG",
+      "**Microsoft Foundry**: the platform to build and operate AI solutions"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Matching a model to a need"
+    },
+    {
+     "type": "p",
+     "text": "Pick the model that meets the quality bar at a sensible cost and speed. Simple, high-volume tasks may not need the largest model."
+    }
+   ]
+  },
+  {
+   "id": "m8",
+   "domain": "d3",
+   "title": "Responsible AI and governance",
+   "minutes": 10,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "The principles (Microsoft six, built from the terms the guide lists)"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Fairness**: treat groups equitably",
+      "**Reliability and safety**: work consistently and safely",
+      "**Privacy and security**: protect data and systems",
+      "**Inclusiveness**: work for people of all abilities and backgrounds",
+      "**Transparency**: people know when AI is used and how it works",
+      "**Accountability**: people stay answerable for outcomes"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Governance"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Set policies: acceptable use, data handling, human oversight, approvals",
+      "**AI council**: cross-functional group for strategy, oversight and alignment. A typical mix is business, IT, security, legal and HR, which is common practice and not a fixed rule"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m9",
+   "domain": "d3",
+   "title": "Planning AI adoption across the organisation",
+   "minutes": 10,
+   "blocks": [
+    {
+     "type": "h",
+     "text": "People side"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Adoption team**: plans rollout, training, support and measurement",
+      "**Champions program**: enthusiastic employees who help peers",
+      "**Barriers**: fear, low skills, unclear use cases, data concerns. Answer with communication, role-based training and champions"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Impacts to check before rollout"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Data and security**: tighten oversharing, because Copilot works within permissions",
+      "**Privacy**: what personal or sensitive data could be processed, and is it allowed",
+      "**Cost**: licences and usage, and how they grow as adoption grows"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Before launch"
+    },
+    {
+     "type": "p",
+     "text": "Test against the responsible AI principles (fairness, safety, privacy and so on) and have a review group sign off."
+    },
+    {
+     "type": "h",
+     "text": "Licensing and subscriptions (named in the study guide)"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Copilot: **pay-as-you-go** (pay for what is used), **monthly** (a recurring licence charge), or **included** with a Microsoft 365 subscription (some capability comes with it at no extra purchase)",
+      "Foundry Tools: **pay-as-you-go** or **commitment tiers** (you agree to a level of usage in advance, usually for more predictable cost)"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Confirm current plan details on Microsoft pages. The guide names the types but not the exact terms."
+    },
+    {
+     "type": "flow",
+     "steps": [
+      "Pilot with a small group",
+      "Measure and learn",
+      "Fix barriers and permissions",
+      "Expand in waves"
+     ]
+    }
+   ]
+  }
+ ],
+ "quickReview": [
+  {
+   "domain": "d1",
+   "title": "Business value of generative AI (35 to 40%)",
+   "points": [
+    "Gen AI **creates** content. Traditional ML **predicts or classifies**.",
+    "Fine-tuned = pretrained model trained more on task data.",
+    "Tokens drive cost: longer prompts and answers cost more.",
+    "ROI = measured value vs total cost.",
+    "Risks: fabrications, reliability (varies), bias.",
+    "Prompts: be specific, few-shot examples, step by step.",
+    "Grounding = tie answers to trusted data. RAG = retrieve, add to prompt, answer.",
+    "RAG keeps answers current. Fine-tune changes behaviour.",
+    "Data: quality, type, representative. Bad data in, bad answers out.",
+    "ML lifecycle: define, prepare, train, evaluate, deploy, monitor.",
+    "Security: app, data (permissions), authentication."
+   ]
+  },
+  {
+   "domain": "d2",
+   "title": "Microsoft's AI apps and services (35 to 40%)",
+   "points": [
+    "Copilot in Outlook, Word, Excel, PowerPoint, Teams = daily work help.",
+    "License adds work-data grounding (Graph) and in-app Copilot. Chat = web and mobile.",
+    "Copilot Studio = low-code custom agents.",
+    "Graph = work context, respects user permissions.",
+    "Researcher = deep multi-source reports. Analyst = data analysis.",
+    "Buy (as is), extend (add data and actions), build (Foundry, full control).",
+    "Foundry = build, deploy, manage AI apps. Azure AI Search = index and retrieve (RAG). Azure Vision = images and text in images.",
+    "Match model to need: smaller can be enough.",
+    "Exam note: read \"Microsoft 365 Copilot\" as Microsoft Copilot unless licensing."
+   ]
+  },
+  {
+   "domain": "d3",
+   "title": "Implementation and adoption strategy (20 to 25%)",
+   "points": [
+    "Responsible AI: fairness, reliability and safety, privacy and security, inclusiveness, transparency, accountability.",
+    "Governance: policies for use, data, oversight, approvals.",
+    "AI council: cross-functional strategy and oversight.",
+    "Adoption team plans rollout and training. Champions help peers.",
+    "Barriers: fear, skills, unclear use cases. Fix with comms, training, champions.",
+    "Before rollout: fix oversharing, because Copilot follows permissions.",
+    "Copilot licences: pay-as-you-go, monthly, included with Microsoft 365.",
+    "Foundry Tools: pay-as-you-go or commitment tiers.",
+    "Roll out: pilot, measure, expand."
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "f1",
+   "domain": "d1",
+   "front": "Generative AI",
+   "back": "Creates new content (text, images, code) from learned patterns."
+  },
+  {
+   "id": "f2",
+   "domain": "d1",
+   "front": "Traditional ML",
+   "back": "Predicts or classifies: labels, scores, forecasts."
+  },
+  {
+   "id": "f3",
+   "domain": "d1",
+   "front": "Fine-tuned model",
+   "back": "Pretrained model trained further on task-specific data."
+  },
+  {
+   "id": "f4",
+   "domain": "d1",
+   "front": "Token",
+   "back": "A small piece of text. More tokens in and out means more cost."
+  },
+  {
+   "id": "f5",
+   "domain": "d1",
+   "front": "Fabrication",
+   "back": "Confident but invented output (hallucination)."
+  },
+  {
+   "id": "f6",
+   "domain": "d1",
+   "front": "Grounding",
+   "back": "Tying answers to specific trusted data."
+  },
+  {
+   "id": "f7",
+   "domain": "d1",
+   "front": "RAG",
+   "back": "Retrieve relevant content, add to the prompt, model answers from it."
+  },
+  {
+   "id": "f8",
+   "domain": "d1",
+   "front": "Few-shot prompting",
+   "back": "Show examples in the prompt."
+  },
+  {
+   "id": "f9",
+   "domain": "d1",
+   "front": "Representative data",
+   "back": "Covers the people and cases the AI will meet."
+  },
+  {
+   "id": "f10",
+   "domain": "d1",
+   "front": "ML lifecycle",
+   "back": "Define, prepare data, train, evaluate, deploy, monitor."
+  },
+  {
+   "id": "f11",
+   "domain": "d1",
+   "front": "Drift",
+   "back": "Model performance slowly falls as data or behaviour changes. Monitor and update."
+  },
+  {
+   "id": "f12",
+   "domain": "d2",
+   "front": "Copilot Studio",
+   "back": "Low-code tool to build custom agents."
+  },
+  {
+   "id": "f13",
+   "domain": "d2",
+   "front": "Microsoft Graph",
+   "back": "Work context for Copilot (mail, files, meetings), within permissions."
+  },
+  {
+   "id": "f14",
+   "domain": "d2",
+   "front": "Researcher",
+   "back": "Deep, multi-source research reports."
+  },
+  {
+   "id": "f15",
+   "domain": "d2",
+   "front": "Analyst",
+   "back": "Analysing and reasoning over data."
+  },
+  {
+   "id": "f16",
+   "domain": "d2",
+   "front": "Buy / Extend / Build",
+   "back": "Use as is / add data and actions / custom app with Foundry."
+  },
+  {
+   "id": "f17",
+   "domain": "d2",
+   "front": "Microsoft Foundry",
+   "back": "Platform to build, deploy and manage AI apps and agents."
+  },
+  {
+   "id": "f18",
+   "domain": "d2",
+   "front": "Azure AI Search",
+   "back": "Indexes and retrieves content, key for RAG."
+  },
+  {
+   "id": "f19",
+   "domain": "d2",
+   "front": "Azure Vision",
+   "back": "Analyses images and reads text from images."
+  },
+  {
+   "id": "f20",
+   "domain": "d3",
+   "front": "Fairness",
+   "back": "Treat groups equitably."
+  },
+  {
+   "id": "f21",
+   "domain": "d3",
+   "front": "Reliability and safety",
+   "back": "Works consistently and safely, even on odd inputs."
+  },
+  {
+   "id": "f22",
+   "domain": "d3",
+   "front": "Privacy and security",
+   "back": "Protect personal data and systems."
+  },
+  {
+   "id": "f23",
+   "domain": "d3",
+   "front": "Inclusiveness",
+   "back": "Works for people of all abilities and backgrounds."
+  },
+  {
+   "id": "f24",
+   "domain": "d3",
+   "front": "Transparency",
+   "back": "Users know when AI is used and how it reaches results."
+  },
+  {
+   "id": "f25",
+   "domain": "d3",
+   "front": "Accountability",
+   "back": "People stay answerable for AI outcomes."
+  },
+  {
+   "id": "f26",
+   "domain": "d3",
+   "front": "AI council",
+   "back": "Cross-functional group for strategy, oversight and alignment."
+  },
+  {
+   "id": "f27",
+   "domain": "d3",
+   "front": "Champions program",
+   "back": "Enthusiastic employees who help peers adopt AI."
+  },
+  {
+   "id": "f28",
+   "domain": "d3",
+   "front": "Copilot licence types",
+   "back": "Pay-as-you-go, monthly, included with Microsoft 365."
+  },
+  {
+   "id": "f29",
+   "domain": "d3",
+   "front": "Foundry Tools billing",
+   "back": "Pay-as-you-go or commitment tiers."
+  }
+ ],
+ "questions": [
+  {
+   "id": "q001",
+   "domain": "d1",
+   "difficulty": "easy",
+   "stem": "What best describes how generative AI differs from a traditional predictive machine learning model?",
+   "options": [
+    "It needs no data to be trained",
+    "It creates new content such as text, images or code based on patterns it learned",
+    "It can only sort items into fixed categories",
+    "It only works with numbers in spreadsheets"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Generative AI produces new content. A traditional predictive model usually outputs a label, a score or a forecast."
+  },
+  {
+   "id": "q002",
+   "domain": "d1",
+   "difficulty": "easy",
+   "stem": "A support team only needs to sort incoming emails into five fixed categories. What is the most sensible starting point?",
+   "options": [
+    "Sorting emails is not possible for AI",
+    "A simpler classification model can be enough, so a generative model is not required",
+    "Only a generative model can sort emails",
+    "Sorting emails always needs a fine-tuned model"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Match the tool to the need. For a fixed set of labels a simpler classifier can work well and may cost less. A generative model could also do it, but it is not required."
+  },
+  {
+   "id": "q003",
+   "domain": "d1",
+   "difficulty": "easy",
+   "stem": "What is a fine-tuned model?",
+   "options": [
+    "A model that only answers yes or no",
+    "A pretrained model that was trained further on a smaller, task-specific dataset",
+    "A model that cannot be changed after release",
+    "A model built from scratch with no data"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Fine-tuning adjusts a pretrained model with extra, focused data so it fits a specific task, style or domain better."
+  },
+  {
+   "id": "q004",
+   "domain": "d1",
+   "difficulty": "easy",
+   "stem": "In many generative AI services, usage is measured in tokens. What does this mean for cost?",
+   "options": [
+    "Tokens are only counted for images",
+    "Cost grows with the amount of text sent in and generated out",
+    "Cost is the same no matter how much text is used",
+    "Tokens are only used for security"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Tokens are small pieces of text. Longer prompts and longer answers use more tokens, which usually raises cost on pay-as-you-go plans."
+  },
+  {
+   "id": "q005",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "A team uses a pay-as-you-go model. Which change is most likely to increase the cost of each request?",
+   "options": [
+    "Sending much longer prompts and asking for much longer answers",
+    "Removing unneeded text from the prompt",
+    "Writing a shorter and clearer prompt",
+    "Asking the model to keep answers brief"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "More input and output tokens mean more cost per request. Short, clear prompts help control spend."
+  },
+  {
+   "id": "q006",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "A leader wants to judge the return on investment (ROI) of a Copilot pilot. Which approach is best?",
+   "options": [
+    "Only look at the licence price",
+    "Ask one executive if they liked it",
+    "Count how many people attended the kickoff meeting",
+    "Compare measured time saved or quality gains with the licence and rollout costs"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "ROI compares business value (such as hours saved, faster cycle time, quality) to the total cost, including licences, training and change effort."
+  },
+  {
+   "id": "q007",
+   "domain": "d1",
+   "difficulty": "easy",
+   "stem": "A model confidently cites a report that does not exist. What is this problem called?",
+   "options": [
+    "A fabrication, often called a hallucination",
+    "Bias in the training data",
+    "Model drift",
+    "Token overflow"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Generative models can produce fluent but invented content. Grounding in trusted data and human review reduce the risk."
+  },
+  {
+   "id": "q008",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Which action best reduces the risk of fabricated answers in a business assistant?",
+   "options": [
+    "Ground answers in trusted company data and keep a person reviewing important output",
+    "Turn off all sign-in requirements",
+    "Make the prompt as short as possible",
+    "Ask the model to always sound confident"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Grounding gives the model reliable source material, and human review catches mistakes in high-impact work."
+  },
+  {
+   "id": "q009",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "A resume summarizer tends to rate candidates from some groups lower because past hiring data was uneven. Which risk is this?",
+   "options": [
+    "A network outage",
+    "A licensing problem",
+    "Bias in the data and model output",
+    "Token overflow"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Bias can come from unbalanced or historical data. Representative data, testing across groups and human oversight help."
+  },
+  {
+   "id": "q010",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "The same prompt gives slightly different answers on different days. What is the best business takeaway?",
+   "options": [
+    "Prompts do not matter",
+    "Outputs can vary, so important results need validation and clear review steps",
+    "The model is always right the first time",
+    "The tool is broken and unusable"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Generative AI is not fully predictable. For high-stakes tasks, add checks, grounding and human review."
+  },
+  {
+   "id": "q011",
+   "domain": "d1",
+   "difficulty": "easy",
+   "stem": "Which scenario shows a good fit for the scalability and automation benefits of generative AI?",
+   "options": [
+    "Drafting first versions of personalised customer replies at volume, then having staff review them",
+    "Replacing all legal review with no oversight",
+    "Calculating final payroll to the exact cent with no checks",
+    "Making a decision that must be fully repeatable every time with no human check"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Generative AI helps most when many similar drafting, summarizing or search tasks can be sped up, with people checking the results."
+  },
+  {
+   "id": "q012",
+   "domain": "d1",
+   "difficulty": "easy",
+   "stem": "What is the main impact of good prompt engineering?",
+   "options": [
+    "It guarantees the answer is true",
+    "Clearer, more useful output without retraining the model",
+    "It permanently changes the model weights",
+    "It removes the need for any data"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "A better prompt (clear task, context, format) improves results. It does not retrain the model or guarantee accuracy."
+  },
+  {
+   "id": "q013",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Including two or three worked examples inside a prompt to show the model the style you want is called what?",
+   "options": [
+    "Grounding",
+    "Fine-tuning",
+    "Few-shot prompting",
+    "Model retirement"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Few-shot prompting gives examples in the prompt so the model can copy the pattern."
+  },
+  {
+   "id": "q014",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Which prompt technique asks the model to work through a problem in steps before giving its answer?",
+   "options": [
+    "Few-shot prompting",
+    "Step-by-step reasoning prompts",
+    "Fine-tuning",
+    "Grounding"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Asking for step-by-step reasoning can help structure the answer for multi-part problems. The steps are not proof that the answer is correct, so still verify important conclusions."
+  },
+  {
+   "id": "q015",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "A company wants an assistant to use its own HR policy documents as the reference for answers. Which concept is needed?",
+   "options": [
+    "Grounding the model in those documents",
+    "Training a brand new model from scratch",
+    "Removing all context from prompts",
+    "Writing a longer greeting message"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Grounding gives the model specific trusted data to base answers on. RAG is the usual technique for it. Grounding improves relevance but does not guarantee every answer is correct, so keep validation in place."
+  },
+  {
+   "id": "q016",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Which description matches retrieval-augmented generation (RAG)?",
+   "options": [
+    "Compress the model to a smaller size",
+    "Retrain the whole model every night",
+    "Find relevant information from a data source at question time and add it to the prompt so the model answers from it",
+    "Block the model from using any data"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "RAG retrieves relevant content and gives it to the model along with the question, grounding the answer."
+  },
+  {
+   "id": "q017",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Company policies change every week and answers must stay current. Which approach fits best?",
+   "options": [
+    "Turn the AI off during changes",
+    "Email the policy changes to everyone each week",
+    "Fine-tune a new model after every policy change",
+    "Use RAG over the policy library and keep the documents and search index updated"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "With RAG you update the source documents (and make sure the search index refreshes) so answers use the latest policy. Retraining for every change is slow and costly."
+  },
+  {
+   "id": "q018",
+   "domain": "d1",
+   "difficulty": "easy",
+   "stem": "A grounded assistant gives poor answers because the document library has outdated and duplicated files. What is the most likely cause?",
+   "options": [
+    "Low data quality in the source content",
+    "Too many users",
+    "Prompts are too clear",
+    "The model is too fast"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Data quality directly affects AI quality. Outdated or duplicate content leads to weak or conflicting answers."
+  },
+  {
+   "id": "q019",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Why does a representative dataset matter?",
+   "options": [
+    "So no one needs to review results",
+    "So the model is larger",
+    "So the AI works fairly and accurately for the people and cases it will actually meet",
+    "So the data takes less storage"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "If data leaves out groups or situations, the AI may perform poorly or unfairly for them."
+  },
+  {
+   "id": "q020",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Which is an important data security consideration for an AI system that uses company files?",
+   "options": [
+    "Passwords should be shared to save time",
+    "Sensitive files should be copied to personal accounts",
+    "All files should be shared with everyone",
+    "Users should only get answers drawn from content they are permitted to see"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Access controls must carry through to AI results so the AI does not reveal data to the wrong people."
+  },
+  {
+   "id": "q021",
+   "domain": "d1",
+   "difficulty": "easy",
+   "stem": "Which is an authentication requirement for an AI application?",
+   "options": [
+    "The app hides who used it from administrators",
+    "Everyone uses one shared anonymous account",
+    "No sign-in because it is only AI",
+    "Users sign in so only authorised people can use it"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Authentication confirms who the user is. It is a basic part of application security."
+  },
+  {
+   "id": "q022",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "A retailer wants a model trained on several years of historical sales records to predict next quarter demand. Which type of AI adds value?",
+   "options": [
+    "Image generation",
+    "Speech synthesis",
+    "A chat greeting",
+    "Machine learning for prediction"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Forecasting patterns in historical numbers is a classic machine learning use. Generative AI is not the first tool for it."
+  },
+  {
+   "id": "q023",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "In the lifecycle of a machine learning solution, what comes right after training the model?",
+   "options": [
+    "Evaluate how well it performs",
+    "Deploy it before testing",
+    "Delete all test data",
+    "Retire the model"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "A common flow is define the problem, prepare data, train, evaluate, deploy, then monitor and improve. You evaluate before deploying so you know it is good enough."
+  },
+  {
+   "id": "q024",
+   "domain": "d1",
+   "difficulty": "hard",
+   "stem": "After a model is deployed, performance slowly drops because customer behaviour has changed. What should the team do?",
+   "options": [
+    "Tell users to expect lower quality forever",
+    "Monitor performance and update or retrain the model",
+    "Delete the monitoring dashboard",
+    "Ignore it because deployment is the last step"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Models can drift: performance slowly falls as data or behaviour changes over time. Monitoring and periodic updates are part of the lifecycle."
+  },
+  {
+   "id": "q025",
+   "domain": "d1",
+   "difficulty": "easy",
+   "stem": "A team needs short summaries of long meeting transcripts. Which solution type fits?",
+   "options": [
+    "A barcode scanner",
+    "A generative AI summarization capability",
+    "A rule-based sorting script",
+    "A basic speech-to-text recorder with no summary"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Summarizing long text is a strong use of generative AI."
+  },
+  {
+   "id": "q026",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "A task needs exact, repeatable calculations with guaranteed correctness, such as final payroll amounts. What is the best guidance?",
+   "options": [
+    "Rely only on a generative model with no checks",
+    "Skip testing because AI is advanced",
+    "Use conventional rule-based software for the calculation and use AI only to assist around it",
+    "Ask the model to estimate the figures"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Generative AI is not guaranteed to be exact. Deterministic software is better where exact results are required."
+  },
+  {
+   "id": "q027",
+   "domain": "d2",
+   "difficulty": "easy",
+   "stem": "An employee wants help drafting an email in Outlook using context from their work. Which offering maps to this need?",
+   "options": [
+    "The Microsoft Foundry model catalog",
+    "Azure AI Search only",
+    "Copilot in Outlook",
+    "Copilot in Excel"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Copilot in Outlook helps draft, summarize and manage email, using the user work context."
+  },
+  {
+   "id": "q028",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Which statement best describes how the Microsoft 365 Copilot license relates to Copilot Chat on its own?",
+   "options": [
+    "It only works offline",
+    "It is the same in every way",
+    "It removes all security controls",
+    "The license adds grounding in work data and Copilot inside the Microsoft 365 apps"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Copilot Chat is a chat experience on web and mobile. The Microsoft 365 Copilot license adds grounding in work data (through Microsoft Graph) and Copilot inside the Microsoft 365 apps. Exact features can vary by plan and change over time, so confirm current details on Microsoft Learn."
+  },
+  {
+   "id": "q029",
+   "domain": "d2",
+   "difficulty": "easy",
+   "stem": "A manager wants to summarize a long document and rewrite one section in a friendlier tone. Where does Copilot help?",
+   "options": [
+    "Copilot in Teams meeting recaps only",
+    "Copilot in Word",
+    "Copilot in Excel only",
+    "Azure Vision in Foundry Tools"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Copilot in Word drafts, rewrites and summarizes text."
+  },
+  {
+   "id": "q030",
+   "domain": "d2",
+   "difficulty": "easy",
+   "stem": "An analyst wants help spotting trends and building charts from a table of data inside a spreadsheet. Which fits best?",
+   "options": [
+    "Copilot in Teams meeting recaps only",
+    "Copilot in OneNote only",
+    "Copilot in Outlook",
+    "Copilot in Excel"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Copilot in Excel helps explore data, suggest formulas and visualize trends."
+  },
+  {
+   "id": "q031",
+   "domain": "d2",
+   "difficulty": "easy",
+   "stem": "A team wants a first draft of a slide deck based on an existing document. Which fits best?",
+   "options": [
+    "Microsoft Graph alone",
+    "Copilot in Excel",
+    "Copilot in PowerPoint",
+    "Azure AI Search"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Copilot in PowerPoint can help create and refine presentations from source content."
+  },
+  {
+   "id": "q032",
+   "domain": "d2",
+   "difficulty": "easy",
+   "stem": "After a meeting, a leader wants a recap and a list of action items. Which fits best?",
+   "options": [
+    "Copilot in PowerPoint",
+    "Copilot in Excel",
+    "Azure Vision in Foundry Tools",
+    "Copilot in Teams"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Copilot in Teams can summarize meetings and highlight follow-ups."
+  },
+  {
+   "id": "q033",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A business team wants to build a custom agent with low-code tools and connect it to their own data and actions. Which offering fits?",
+   "options": [
+    "Microsoft Copilot Studio",
+    "Azure Vision in Foundry Tools",
+    "A static web page",
+    "Copilot in Word only"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Copilot Studio is the low-code place to build and manage custom agents."
+  },
+  {
+   "id": "q034",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "What role does Microsoft Graph play for Copilot?",
+   "options": [
+    "It provides access to Microsoft 365 work context such as emails, files, meetings and calendar, within user permissions",
+    "It is a charting tool for slides",
+    "It replaces all security settings",
+    "It trains foundation models from scratch"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Microsoft Graph provides the work context Copilot uses to make answers relevant to the user. Access follows the permissions the user already has, so Graph does not bypass security."
+  },
+  {
+   "id": "q035",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A user does not have permission to open a confidential file. What is the expected behaviour when that user asks Copilot a question?",
+   "options": [
+    "Copilot deletes the file",
+    "Copilot respects existing permissions and should not surface that file to them",
+    "Copilot shows the file because it is smart",
+    "Copilot asks the user to share their password"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Copilot works within the access the user already has. This is why permissions and data hygiene matter before rollout."
+  },
+  {
+   "id": "q036",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Which is a risk-mitigation benefit of using Copilot inside the existing Microsoft 365 environment?",
+   "options": [
+    "Users can bypass sign-in",
+    "Existing identity, permission and compliance controls continue to apply",
+    "Data is public by default",
+    "No controls are needed any more"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "An integrated solution builds on the identity, security and compliance setup the organisation already manages."
+  },
+  {
+   "id": "q037",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A leader needs a thorough, multi-source research report that combines work files and web information. Which Copilot capability is the best match?",
+   "options": [
+    "Copilot in Outlook only",
+    "Copilot in Teams meeting recaps only",
+    "Researcher",
+    "Analyst"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Researcher is aimed at thorough, multi-step research reports. Analyst is aimed at analysing and reasoning over data. Common trap: picking Analyst because the word \"report\" sounds like data work."
+  },
+  {
+   "id": "q038",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A finance team wants help analysing a dataset to reach insights. Which Copilot capability fits best?",
+   "options": [
+    "Researcher",
+    "Analyst",
+    "Copilot in Teams meeting recaps only",
+    "Copilot in Outlook only"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Analyst focuses on analysing and reasoning over data. Researcher focuses on gathering and synthesizing information for reports."
+  },
+  {
+   "id": "q039",
+   "domain": "d2",
+   "difficulty": "hard",
+   "stem": "A company wants Copilot to also answer questions from its CRM system. Using the build, buy or extend framing, which is the best fit?",
+   "options": [
+    "Do nothing and accept no CRM answers",
+    "Build a new language model from scratch",
+    "Buy a different tool and stop using Copilot",
+    "Extend Copilot by connecting that data source"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Extending uses the Microsoft 365 Copilot extensibility framework (for example connectors) to add data to Copilot without rebuilding everything. Common trap: choosing build, which is far more work than the need requires."
+  },
+  {
+   "id": "q040",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A company only needs standard drafting, summarizing and meeting recaps in daily apps. Using build, buy or extend, what is the likely choice?",
+   "options": [
+    "Buy: use Copilot as it comes",
+    "Extend with a custom data pipeline first",
+    "Build a full pro-code app in Foundry first",
+    "Build a custom model from scratch"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "When ready-made capability meets the need, buying is usually fastest and cheapest to adopt."
+  },
+  {
+   "id": "q041",
+   "domain": "d2",
+   "difficulty": "hard",
+   "stem": "A company has developers who need a unique customer-facing app with their own model choices and full control over the logic. Which approach fits?",
+   "options": [
+    "Build with Microsoft Foundry",
+    "Use Microsoft Graph as the chat app",
+    "Use Copilot in Word",
+    "Use Copilot in Outlook"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Foundry is the platform for building and managing custom AI applications and agents with full control (a pro-code path). Copilot Studio is the low-code path for custom agents."
+  },
+  {
+   "id": "q042",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A firm wants to read the printed text in scanned page images. Which Foundry Tools capability fits?",
+   "options": [
+    "Copilot in Excel",
+    "Azure Vision in Foundry Tools",
+    "Copilot in Teams",
+    "Azure AI Search only"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Azure Vision capabilities analyse images and can read text in them. Azure AI Search indexes and retrieves content but does not read text from images on its own."
+  },
+  {
+   "id": "q043",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Which service helps index and retrieve company content so a generative AI app can ground its answers?",
+   "options": [
+    "Azure Vision in Foundry Tools",
+    "Azure AI Search",
+    "Copilot in Teams",
+    "Microsoft Foundry model deployment"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Azure AI Search indexes content and supports retrieval, a key part of RAG solutions."
+  },
+  {
+   "id": "q044",
+   "domain": "d2",
+   "difficulty": "easy",
+   "stem": "What is Microsoft Foundry mainly used for?",
+   "options": [
+    "Building, deploying and managing AI applications and agents with a choice of models",
+    "Managing employee payroll",
+    "Replacing Microsoft 365 apps",
+    "Editing photos"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Foundry is Microsoft platform for developing and operating AI apps, agents and models."
+  },
+  {
+   "id": "q045",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A team has a simple task: label short customer comments as positive or negative at very high volume. How should they choose a model?",
+   "options": [
+    "Choose a model that meets the quality need at the lowest reasonable cost and speed",
+    "Always pick the biggest model",
+    "Pick the model with the longest name",
+    "Pick at random"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Match the model to the need. Smaller, cheaper models can be enough for simple tasks, while complex reasoning may need a larger one."
+  },
+  {
+   "id": "q046",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Why might a company choose Foundry and Foundry Tools over wiring together unmanaged public AI tools?",
+   "options": [
+    "Because it removes the need for policies",
+    "Better scalability, security and governance for business use",
+    "Because it needs no setup",
+    "Because it is always free"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Managed enterprise platforms can offer scale and security controls such as access management and monitoring that casual public tools may not provide. The benefit still depends on configuration and governance."
+  },
+  {
+   "id": "q047",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A leader wants everyone to have a ready-made assistant inside their daily Office apps with no development work. Which fits best?",
+   "options": [
+    "Microsoft Foundry model deployment",
+    "Microsoft 365 Copilot",
+    "Azure AI Search only",
+    "A custom-built web app"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Microsoft 365 Copilot is the ready-to-use option for everyday work in Microsoft 365 apps."
+  },
+  {
+   "id": "q048",
+   "domain": "d2",
+   "difficulty": "easy",
+   "stem": "An exam question uses the name \"Microsoft 365 Copilot\" but does not mention licensing. How should you read it?",
+   "options": [
+    "As Microsoft Copilot",
+    "As a completely different product",
+    "As a hardware device",
+    "As Copilot Studio only"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "The official exam page says that unless a question refers to licensing, treat Microsoft 365 Copilot references as Microsoft Copilot."
+  },
+  {
+   "id": "q049",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A company wants a customer-facing website chatbot that answers FAQs from its knowledge content, built by a business team with low-code tools. Which fits?",
+   "options": [
+    "Calendar sharing",
+    "Copilot in Outlook",
+    "Copilot Studio",
+    "Copilot in Excel"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Copilot Studio supports low-code agent building, including agents that use company knowledge."
+  },
+  {
+   "id": "q050",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "Which benefit comes from using one integrated Microsoft AI solution rather than many disconnected tools?",
+   "options": [
+    "More consistent governance, identity and compliance controls",
+    "Guaranteed zero errors",
+    "No need for training",
+    "No licence costs"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Fewer disconnected tools can make it easier to apply the same identity, permission and compliance controls everywhere. The benefit depends on configuration and governance."
+  },
+  {
+   "id": "q051",
+   "domain": "d3",
+   "difficulty": "easy",
+   "stem": "Why is responsible AI important for business leaders?",
+   "options": [
+    "It makes AI slower on purpose",
+    "It is only a technical detail",
+    "It removes the need for oversight",
+    "It protects people, builds trust and reduces legal and reputation risk"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Responsible AI helps ensure AI is used safely and fairly, which supports trust and adoption."
+  },
+  {
+   "id": "q052",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "Which is an example of establishing governance principles for AI use?",
+   "options": [
+    "Letting every team set its own rules with no shared standard",
+    "Hiding AI use from customers",
+    "Setting policies for acceptable use, data handling, human oversight and approvals",
+    "Skipping training"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Governance defines the rules, roles and checks for how AI may be used."
+  },
+  {
+   "id": "q053",
+   "domain": "d3",
+   "difficulty": "easy",
+   "stem": "What is the purpose of an AI council?",
+   "options": [
+    "To write code for every project",
+    "To guide strategy, oversight and cross-functional alignment",
+    "To handle only help desk tickets",
+    "To replace all managers"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "An AI council brings leaders together to set direction and keep AI work aligned and responsible."
+  },
+  {
+   "id": "q054",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "Which group of members would best make up an AI council?",
+   "options": [
+    "A cross-functional mix such as business, IT, security, legal and HR leaders",
+    "Only the IT help desk",
+    "Only external vendors",
+    "Only one executive assistant"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "AI affects many functions, so the council should include several perspectives. The exact mix is typical practice rather than a fixed Microsoft rule."
+  },
+  {
+   "id": "q055",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "Which responsible AI principle is about telling users they are interacting with AI and explaining how it reaches results?",
+   "options": [
+    "Cost control",
+    "Reliability",
+    "Transparency",
+    "Inclusiveness"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Transparency means people understand when and how AI is used and how outputs are produced."
+  },
+  {
+   "id": "q056",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "Which responsible AI principle says people remain answerable for AI systems and their outcomes?",
+   "options": [
+    "Fairness",
+    "Inclusiveness",
+    "Latency",
+    "Accountability"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Accountability means humans and organisations are responsible for AI behaviour and results."
+  },
+  {
+   "id": "q057",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "Designing an AI tool so it works for people with different abilities and backgrounds reflects which principle?",
+   "options": [
+    "Accountability",
+    "Cost reduction",
+    "Privacy and security",
+    "Inclusiveness"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Inclusiveness aims to empower and engage everyone, including people with different needs."
+  },
+  {
+   "id": "q058",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "Which principle focuses on treating all groups of people equitably in AI results?",
+   "options": [
+    "Reliability and safety",
+    "Transparency",
+    "Fairness",
+    "Licensing"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Fairness is about avoiding unjust differences in how AI affects different groups."
+  },
+  {
+   "id": "q059",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "Protecting personal data and keeping AI systems resistant to attack belongs mainly to which principle?",
+   "options": [
+    "Privacy and security",
+    "Fairness",
+    "Inclusiveness",
+    "Marketing"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Privacy and security covers protecting data and securing systems."
+  },
+  {
+   "id": "q060",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "An AI system should keep working safely even with unexpected inputs. Which principle is this?",
+   "options": [
+    "Accountability",
+    "Reliability and safety",
+    "Inclusiveness",
+    "Transparency"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Reliability and safety is about consistent, safe operation, including in unusual situations."
+  },
+  {
+   "id": "q061",
+   "domain": "d3",
+   "difficulty": "easy",
+   "stem": "What does an AI adoption team typically do?",
+   "options": [
+    "Only writes marketing slogans",
+    "Manages the data centre cooling",
+    "Plans the rollout, training and measurement of AI use",
+    "Replaces the legal team"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "An adoption team coordinates communication, training, support and tracking so the change actually sticks."
+  },
+  {
+   "id": "q062",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "Staff are unsure how AI helps their role and worry about their jobs. Which response best addresses this barrier?",
+   "options": [
+    "Mandatory use with no explanation",
+    "Banning all questions",
+    "Hiding the rollout plan",
+    "Clear communication, role-based training and visible champions"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Common barriers include fear, low skills and unclear use cases. Communication, training and peer support help."
+  },
+  {
+   "id": "q063",
+   "domain": "d3",
+   "difficulty": "easy",
+   "stem": "What is an AI champions program?",
+   "options": [
+    "Enthusiastic employees who help peers, share tips and give feedback",
+    "A list of banned tools",
+    "A group that approves all prompts",
+    "A vendor sales team"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Champions model good use, answer questions and feed back what is working."
+  },
+  {
+   "id": "q064",
+   "domain": "d3",
+   "difficulty": "hard",
+   "stem": "Before rolling out Copilot, a security review finds many files shared far too widely. What is the best next step?",
+   "options": [
+    "Review and tighten permissions and data governance first",
+    "Delete all files",
+    "Disable sign-in",
+    "Roll out anyway and hope for the best"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Copilot works within user permissions, so over-shared content can be surfaced. Fixing access and data hygiene reduces privacy and security risk."
+  },
+  {
+   "id": "q065",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "A team prefers predictable spending on Foundry Tools and expects steady, high usage. Which subscription model fits better than pure pay-as-you-go?",
+   "options": [
+    "A free trial forever",
+    "A commitment tier",
+    "No subscription at all",
+    "Paying only after each user complaint"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Foundry Tools can be bought as pay-as-you-go or with commitment tiers. Committing to steady usage can improve cost predictability."
+  },
+  {
+   "id": "q066",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "A team wants to try Copilot with spending based on use, rather than buying a seat for everyone up front. Which licence approach fits?",
+   "options": [
+    "No licence at all",
+    "Pay-as-you-go",
+    "A one-off lifetime purchase",
+    "A fixed seat for every employee regardless of use"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Copilot licensing includes pay-as-you-go, monthly and included-with-Microsoft-365 options, so teams can match spend to use."
+  },
+  {
+   "id": "q067",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Besides prompt length, which choice can also raise the running cost of a generative AI solution?",
+   "options": [
+    "Using a smaller model for simple requests",
+    "Caching answers to repeated questions",
+    "Sending fewer requests",
+    "Using a larger, more capable model for every request, even simple ones"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Cost drivers include tokens in and out, the model chosen and how many requests are made. A bigger model for simple tasks costs more than needed."
+  },
+  {
+   "id": "q068",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Which is an example of unstructured data that a generative AI assistant can work with?",
+   "options": [
+    "A database of customer IDs",
+    "A table with fixed columns of order numbers",
+    "Email threads and meeting transcripts",
+    "A spreadsheet of numeric totals only"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Unstructured data has no fixed table layout, such as emails, documents and transcripts. Generative AI can work with this kind of text."
+  },
+  {
+   "id": "q069",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "Which prompt is most likely to give a useful result?",
+   "options": [
+    "Make it good.",
+    "Email.",
+    "You are a customer success manager. Write a 100-word friendly email to a new client explaining three onboarding steps.",
+    "Write about our product."
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Good prompts state the task, context, audience, format and tone. Vague prompts leave the model guessing."
+  },
+  {
+   "id": "q070",
+   "domain": "d1",
+   "difficulty": "medium",
+   "stem": "A company wants staff to get answers from its policy library, and also needs next quarter demand forecasts. Which pairing fits best?",
+   "options": [
+    "Generative AI for both with no data connection",
+    "Generative AI with RAG for the policy questions, and a machine learning forecasting model for demand",
+    "A forecasting model for the policy questions, and generative AI for demand",
+    "Conventional spreadsheets for both with no AI"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "Pick the tool for each job: grounded generative AI for question answering over documents, and predictive ML for forecasting from historical data."
+  },
+  {
+   "id": "q071",
+   "domain": "d2",
+   "difficulty": "medium",
+   "stem": "A leader asks how Copilot Chat differs from building a custom agent in Copilot Studio. Which is most accurate?",
+   "options": [
+    "Copilot Chat is a ready-to-use chat experience, while Copilot Studio is used to build custom agents with your own knowledge and actions",
+    "Copilot Chat needs coding, Copilot Studio does not",
+    "They are the same tool with different names",
+    "Copilot Studio only works on mobile"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Chat is the out-of-the-box chat experience. Studio is the low-code place to build and manage custom agents."
+  },
+  {
+   "id": "q072",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "A voice assistant understands some accents much worse than others. Which principle is most directly at risk, and what is a sensible action?",
+   "options": [
+    "Fairness or inclusiveness: test with representative speakers and improve the training data",
+    "Accountability: rename the product",
+    "Transparency: add a longer legal disclaimer",
+    "Privacy: encrypt the audio and take no other action"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Uneven performance across groups is a fairness and inclusiveness issue. Testing with representative users and improving data are direct fixes."
+  },
+  {
+   "id": "q073",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "Before scaling Copilot to all staff, which question belongs in a privacy impact review?",
+   "options": [
+    "Which building has the most meeting rooms?",
+    "What colour is the login page?",
+    "How many slides are in our current decks?",
+    "What personal or sensitive data could the AI process, and do our policies allow it?"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Impacts to data, security, privacy and cost should be reviewed before rollout. Privacy review asks what personal data is involved and whether it is allowed."
+  },
+  {
+   "id": "q074",
+   "domain": "d3",
+   "difficulty": "medium",
+   "stem": "Which action best helps ensure an AI solution meets responsible AI standards before launch?",
+   "options": [
+    "Test for fairness, safety and privacy issues and have a review group sign off",
+    "Test only on the developers own sample data",
+    "Launch first and wait for complaints",
+    "Remove the documentation to keep things simple"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Responsible AI is checked before launch through testing against the principles and a formal review, not left to complaints."
+  }
+ ],
+ "disclaimer": "Notes and questions are original study material written from the official skills outline. The guide names topics but gives few definitions, so the explanations are the author summaries. Product names and licensing change, so confirm details on Microsoft Learn."
+}

@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shoulders"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json">
+<title>Boulder Shoulders</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px -apple-system,system-ui,sans-serif;background:#111;color:#eee;padding:env(safe-area-inset-top) 14px 40px}
+h1{font-size:26px;margin:14px 0 8px}.tabs,.mode{display:flex;gap:6px;margin:8px 0}
+button{font:inherit;border:0;border-radius:10px;padding:10px 12px;background:#2a2a2a;color:#eee}
+.on{background:#e8a33d;color:#111;font-weight:700}
+.ex{background:#1c1c1c;border-radius:14px;padding:12px;margin:10px 0}.ex h2{font-size:17px;margin:0 0 2px}.ex small{color:#aaa}
+.set{display:flex;align-items:center;gap:8px;margin-top:8px}
+.chk{width:44px;height:44px;border-radius:10px;background:#333;font-size:22px;flex:none;padding:0}.chk.done{background:#3fae5a}
+.set input{width:70px;padding:9px;border-radius:8px;border:1px solid #333;background:#111;color:#eee;font:inherit}
+.reset{width:100%;margin:14px 0;background:#b33;font-weight:700}
+.foot{color:#ccc;font-size:14px;border-top:1px solid #333;padding-top:10px;line-height:1.4}
+.h{background:#1c1c1c;border-radius:12px;padding:10px;margin:8px 0;font-size:14px}img{width:100%;border-radius:12px}
+</style></head><body>
+<h1>Boulder Shoulders</h1>
+<div class="tabs"><button data-v="w" class="on">Workout</button><button data-v="h">History</button><button data-v="g">Guide</button></div>
+<div id="w"><div class="mode"><button data-m="full">Full (Mon)</button><button data-m="quick">Quick add-on (Wed/Fri)</button></div>
+<div id="list"></div><button class="reset" id="reset">Reset / New session</button>
+<div class="foot">Stop 1-3 reps short of failure. Light weight, strict form. No curls or flyes (protect the biceps tendon). Stop if the elbow crease goes above 2/10 or the shoulder pinches.</div></div>
+<div id="h" hidden></div><div id="g" hidden><img src="guide.jpg" alt="Exercise guide"></div>
+<script>
+const EX=[["cable","Cable Lateral Raise (single arm)","4 x 12-20",4,1],["machine","Machine Lateral Raise","3 x 15-20",3,0],["pec","Reverse Pec Deck","3 x 15-20",3,1],["face","Rope Face Pull","3 x 15-20",3,0],["land","Neutral-Grip Landmine Press","2-3 x 10-12",3,0]];
+let S=JSON.parse(localStorage.bs||'{"mode":"full","sets":{}}'),H=JSON.parse(localStorage.bsh||'[]');
+const save=()=>{localStorage.bs=JSON.stringify(S);localStorage.bsh=JSON.stringify(H)};
+const cur=()=>EX.filter(e=>S.mode=='full'||e[4]);
+function draw(){document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m==S.mode));
+list.innerHTML=cur().map(([id,n,r,c])=>`<div class="ex"><h2>${n}</h2><small>${r}</small>${[...Array(c)].map((_,i)=>{const k=id+i,s=S.sets[k]||{};
+return `<div class="set"><button class="chk ${s.d?'done':''}" data-k="${k}">${s.d?'✓':i+1}</button><input inputmode="decimal" placeholder="lb" data-k="${k}" data-f="w" value="${s.w||''}"><input inputmode="numeric" placeholder="reps" data-k="${k}" data-f="r" value="${s.r||''}"></div>`}).join('')}</div>`).join('');
+h.innerHTML=H.length?H.map(x=>`<div class="h"><b>${x.date}</b> · ${x.mode=='full'?'Full':'Quick'} · ${x.done} sets<br>${x.notes}</div>`).join(''):'<p>No sessions yet.</p>'}
+list.onclick=e=>{const k=e.target.dataset.k;if(!k||!e.target.classList.contains('chk'))return;S.sets[k]={...S.sets[k],d:!(S.sets[k]||{}).d};save();draw()};
+list.oninput=e=>{const{k,f}=e.target.dataset;if(!k)return;S.sets[k]={...S.sets[k],[f]:e.target.value};save()};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();draw()});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x==b));['w','h','g'].forEach(v=>document.getElementById(v).hidden=v!=b.dataset.v)});
+reset.onclick=()=>{const done=Object.values(S.sets).filter(s=>s.d).length;
+if(done){const notes=cur().map(([id,n,,c])=>{const p=[...Array(c)].map((_,i)=>S.sets[id+i]).filter(s=>s&&s.d).map(s=>(s.w||'')+(s.r?'x'+s.r:'')||'✓');return p.length?n.split(' (')[0]+': '+p.join(', '):''}).filter(Boolean).join('<br>');
+H.unshift({date:new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'}),mode:S.mode,done,notes})}
+else if(!confirm('No sets checked. Clear anyway?'))return;S.sets={};save();draw()};
+if(!localStorage.bs){const d=new Date().getDay();S.mode=(d==3||d==5)?'quick':'full'}
+draw();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>

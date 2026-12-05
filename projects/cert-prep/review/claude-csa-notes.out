@@ -1,0 +1,168 @@
+I reviewed the notes against the Jan 2026 blueprint (KB0011554 v11.0) from my own knowledge of ServiceNow docs and training. I didn't fetch live docs and didn't modify any files. Items marked **(verify)** are ones I'm not fully certain of. Check them against the current product docs before you change the notes.
+
+## 1. Factual and terminology errors
+
+**Schema (d5-schema)**
+- Wrong: "Extending a table does not copy records. Each child table holds its own rows."
+  - Fix: Platform tables use single-table inheritance. Incident rows are stored in the `task` table and tagged with `sys_class_name`. Querying `task` returns incident, problem and change rows together.
+  - Fix: The child table adds its own columns, and the parent holds the rows.
+- Missing: custom fields on any table also get a `u_` prefix. The notes only mention table prefixes.
+
+**ACL (d5-acl, flashcards, cheat sheet)**
+- Wrong: "If nothing matches, access is granted."
+  - Fix: On current instances the default is deny. The `glide.sm.default_mode` property controls this, and older or upgraded instances may differ.
+- Imprecise: "Deny-Unless ACLs are checked before Allow-If ACLs."
+  - The docs describe evaluation from the most specific match to the most general. They also say Allow-If needs at least one passing rule and Deny-Unless needs all to pass.
+  - A separate "Deny-Unless phase first" is not clearly what the docs say **(verify)**.
+- Missing: the notes never say that evaluation proceeds specific to general, or what happens when a more specific rule fails and a more general one passes.
+- Imprecise: "Wildcards: incident.* covers every incident field."
+  - A table-level (record) ACL has field `None`, written `incident.None`, and `incident.*` is a field-level ACL for all fields.
+  - The notes blur "table-level" and "table.*".
+  - The six-item field order (`table.field, parent.field, *.field, table.*, parent.*, *.*`) should be checked against the "Access control rule evaluation order" doc **(verify)**.
+- Incomplete: "create, read, write or delete". Other operations exist, such as `execute`, `report_view` and `list_edit`.
+
+**Update sets (d6-updatesets and diagram)**
+- Absolute: "Resolve every preview problem first." Admins can accept or skip remote updates and commit anyway.
+  - Fix: "Review each preview problem and resolve or deliberately skip it."
+- Incomplete: states. Dev side is "In progress, Complete, Ignore". The notes omit Ignore.
+- Vague: "Not captured: most data."
+  - Fix: Updates are captured per customization record (`sys_update_xml`) in the update set that is current for that application scope. Task records and most table data are not tracked.
+  - Fix: Some data-like config tables are tracked. Say this precisely.
+- Wrong or unsupported: "Record triggers do not fire for records changed by applying an update set or importing XML." This appears in the Flow section, cheat sheet and flashcards.
+  - It isn't official training content and is overly absolute. Remove it or verify it.
+- Incomplete: "default update set exists for each application scope". Add that the current update set is chosen per user, and that changes made in a scoped app are captured in that scope's update set.
+
+**Import sets (d5-import)**
+- Absolute: "The data always goes through a staging table first." and "Raw data never goes straight to the target table."
+  - Fix: This is true for Import Set loads. Direct imports, such as Import XML and the Table API, bypass staging.
+- Incomplete: "Coalesce: Match on a unique target field."
+  - Coalesce is a checkbox on field maps. Several coalesce fields combine with AND.
+- Unverified: "If more than one record matches, only the first is updated." **(verify)**
+- Missing: transform map options, such as "Run business rules" and "Enforce mandatory fields". Also missing: onStart, onAfter, onComplete, onReject and onForeignInsert scripts.
+- Imprecise: "Data lands as raw text rows." Staging columns are created from the first load, and types are mostly strings.
+
+**Workflow Studio (d4-flow)**
+- Imprecise: "It replaced the older Workflow Editor."
+  - Workflow Studio is the builder environment that hosts Flow Designer capabilities, along with Integration Hub, playbooks, decision tables and more.
+  - The legacy Workflow Editor is deprecated but still exists.
+- Likely wrong or oversimplified: "Flows normally run as the user who triggers them." **(verify)**
+  - Run As is "User who initiates session" or "System user". The default depends on the trigger, and scheduled flows have no session user.
+- Likely non-standard: "Flow roles can grant extra access to the flow only." The flashcard says the same. **(verify)**
+  - Don't rely on "flow role" as a term. The official concepts are the Run As setting and the flow_designer, action_designer and flow_operator roles.
+- Imprecise: "Publish (activate) it so it runs." Publish and Activate are separate steps for triggered flows.
+- Overclaim: "You build with clicks, not code." Script steps exist.
+
+**Catalog (d4-catalog)**
+- Wrong: "What gets created when someone orders: Request > RITM > Catalog task(s)." The request and RITM are always created. Catalog tasks exist only if the fulfillment flow or workflow creates them.
+- Imprecise: "Fulfillment is usually done with a flow that triggers on the catalog item." Say the item's fulfillment is a flow, or a legacy workflow on older items.
+- Missing: the Self Service application, which the blueprint's own Sample Item #1 tests.
+
+**Task (d3-task)**
+- Imprecise: "My Groups Work shows tasks assigned to your groups."
+  - The blueprint's Sample Item #2 says "tasks assigned to a user's group, but **not yet assigned to an individual user**."
+  - Fix: The notes should match that wording.
+
+**Policies and scripts (d6-uipolicy)**
+- Absolute: "Data policy: enforces rules on the server, so it applies to imports and web services too." and "A data policy is the one that also guards imports."
+  - Data policies have "Apply to import sets" and "Apply to SOAP" options. Business rules also run during transforms unless "Run business rules" is off.
+- Missing: a data policy can double as a UI policy ("Use as UI policy on client").
+
+**Reports (d3-viz)**
+- Absolute: "A report shows data as of now. Trends over time are what Performance Analytics adds." Trend-type reports exist in basic reporting.
+- Vague: "Performance Analytics ... needs a license." Entitlement varies by SKU, so say "license-dependent".
+- Legacy: "Dashboards and homepages." Homepages are legacy.
+
+**Knowledge (d4-knowledge)**
+- Incomplete: "Access to an article is controlled by user criteria on the knowledge base."
+  - There are also article-level Can Read and Cannot Read criteria.
+- Incomplete: "Draft, Review, Published." The notes omit Pending Retirement, Retired and Outdated.
+
+**CSDM and shared responsibility**
+- Unreliable: the CSDM domain list "foundation data, design, build, service delivery and consumption" doesn't match any single published CSDM version exactly. **(verify)**
+  - Learn the current white paper's domains, plus Business Service, Service Offering, Technical Service and Business Application.
+- Misleading: "Customer is responsible for applying upgrades and patches." ServiceNow executes family upgrades and patches. The customer schedules them and validates their own customizations.
+  - Missing from the customer column: customer-built code, data classification and encryption key choices.
+
+**Minor**
+- "Context menu: the form header menu has actions like Save and Copy." The header menu has Save, Insert, Copy URL and Copy sys_id. Say "Copy URL / Copy sys_id" rather than "Copy".
+- "Servers and computers are classes that extend a base CI table." Server extends Computer, which extends Hardware, which extends `cmdb_ci`. They are not siblings.
+- "Mandatory ones cannot be disabled" for notifications. The platform term is not clearly "mandatory". Check "Force delivery" and the notification subscription settings. **(verify)**
+
+## 2. Blueprint coverage
+
+| Domain / sub-topic | Coverage |
+|---|---|
+| **D1** Platform overview, capabilities | Thin. No AI platform or Now Assist, release families, or multi-instance architecture terms. |
+| D1 Instance | Covered. |
+| D1 Next Experience Unified Navigation | Covered. |
+| **D2** Installing apps and plugins | Covered. Missing Store entitlement, dependencies and plugin-versus-app distinctions. |
+| D2 Personalize and customize | Covered. |
+| D2 Common UIs | Covered. Mobile is only a one-liner. |
+| **D3** Lists, filters, tags | Covered. Missing list layout (admin) versus personalize, and quick filters. |
+| D3 List and form anatomy | Covered. |
+| D3 Form configuration | Thin on Form Layout versus Form Design, dictionary overrides and field attributes. |
+| D3 Templates and saving | Covered but short. |
+| D3 Advanced form config | Thin. UI policy detail is deferred to D6, and form views, formatters and annotations get one line each. |
+| D3 Task management | Covered. Missing parent/child tasks and time-worked fields. |
+| D3 VTB | Covered. |
+| D3 Visualizations, dashboards, Platform Analytics | Covered. Thin on building reports. |
+| D3 Notifications | Covered. Missing email templates, scripts and subscriptions. |
+| **D4** Knowledge | Covered. Missing retired/outdated states and article-level criteria. |
+| D4 Service Catalog | Thin. Missing cart/checkout, catalog item creation, Catalog Builder and Employee Center. |
+| D4 Workflow Studio | Covered. Missing custom Action Designer content, flow variables and Run As accuracy. |
+| D4 Virtual Agent | Thin. Missing Virtual Agent Designer details, predefined topics, and agent chat terminology. |
+| **D5** Data schema | Covered but contains the storage error. Missing dot-walking, glide list, many-to-many, reference qualifiers and schema/table creation steps. |
+| D5 Application/Access Control | Covered with ACL errors. Missing `incident.None` terminology and ACL debugging. |
+| D5 Importing data | Thin. Missing transform map options and the full script set. |
+| D5 CMDB and CSDM | Thin. CSDM is hand-wavy, and CI Class Manager, IRE detail and Service Graph Connectors are absent. |
+| D5 Security Center | Thin, a few bullets. **(verify)** |
+| D5 Shared responsibility | Covered, with the upgrade/patch wording issue. |
+| **D6** UI policies | Covered. Missing UI policy versus client script execution order and when to prefer each. |
+| D6 Business rules | Covered. The Query rule type is only mentioned in a sentence. |
+| D6 Update sets | Covered, with the issues above. |
+| D6 Scripting | Thin. Missing `g_form`/`g_user`, `GlideAggregate`, and the Jelly and AngularJS distractors from Sample Item #5. |
+| D6 "Integration" | **Missed.** The domain is titled Data Migration and Integration. The notes have nothing on REST/SOAP, web services or the MID Server beyond one mention. |
+
+## 3. Diagram checks
+
+You said four diagrams, but five are included.
+
+- **Table extension:** the diagram is mostly fine. It omits that the parent table physically stores child rows, so it supports the wrong prose claim. Add a `sys_class_name` line. "problem adds known error" is okay if you mean the known_error flag.
+- **ACL flow:** partly correct.
+  - Table then field and the role/condition/script rule are right.
+  - It misses specific-to-general evaluation with a pass ending evaluation, the default-deny outcome, and `table.None`.
+  - Step 3, "Deny-Unless first, any fail means denied", needs verification.
+- **Update set:** the sequence is correct. "Resolve every preview problem first" is too absolute. It also omits Ignore and the batch preview/commit step.
+- **Import flow:** the order is correct. Coalesce actually happens per row inside the transform, and field maps and scripts belong in the same step. "Raw data never goes straight to target" is too absolute.
+- **Flow basics:** correct. The approval-then-email path sits under the If, which is fine. It could add the "Service Catalog" trigger name and a note that Ask for Approval is an action.
+
+## 4. Misleading exam advice and release-specific claims
+
+- "Know the order: data source, load, import set table, transform map, target table." This is fine, but pair it with "coalesce is evaluated per row".
+- Flashcard: "Data policy ... also applies to imports and web services." Learners will over-apply this. Teach the checkboxes.
+- "Admin does not always bypass an ACL." This is correct, but pair it with the admin-override and security_admin elevation details.
+- "Use a flow for no-code automation, a business rule for server script." It is fine, but "no code" is overstated.
+- "My Groups Work" wording could cost the Sample Item #2 point.
+- Release-sensitive items to caveat or soften:
+  - Default-deny ACL behavior
+  - Workflow Studio naming and the Workflow Editor state
+  - Platform Analytics versus Performance Analytics
+  - Homepages and Service Portal versus Employee Center
+  - CSDM versions
+  - Live agent versus Agent Chat terminology
+  - Flow Run As defaults
+  - The "platform" product name, which is now commonly "ServiceNow AI Platform". **(verify)**
+- The notes never state that the blueprint says its sub-skills are "NOT ... all-inclusive". Add a caveat so learners don't treat the notes as complete.
+
+## 5. Top 10 fixes, in priority order
+
+1. Correct the table inheritance claim: child rows live in the parent table, tagged by `sys_class_name`.
+2. Fix the ACL default: no matching rule means deny. Add specific-to-general evaluation, `table.None`, and verify the field-order and Deny-Unless phase claims.
+3. Fix the catalog flow: only Request and RITM are guaranteed. Catalog tasks come from fulfillment.
+4. Rewrite the Workflow Studio facts: Run As, publish versus activate, the Workflow Editor status, and drop or replace "flow roles".
+5. Remove or verify "Record triggers do not fire for update set or XML import changes".
+6. Qualify the data policy and import absolutes: the Apply to import sets and SOAP checkboxes, direct import paths, and business rules running during transforms.
+7. Align "My Groups Work" with the blueprint sample: group-assigned, not yet assigned to an individual.
+8. Fix the update set absolutes ("resolve every problem"), add the Ignore state, and say precisely what is and isn't tracked.
+9. Add the missing content: dot-walking, integration basics (REST, web services, MID Server), the Self Service application, the Jelly and AngularJS distractors, and the import transform scripts.
+10. Rework CSDM and shared responsibility: verified domain names, the service types, and the correct upgrade and patch split.

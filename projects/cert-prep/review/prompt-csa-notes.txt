@@ -1,0 +1,8 @@
+You are a ServiceNow platform expert reviewing study notes for the ServiceNow Certified System Administrator (CSA) mainline exam. The blueprint is in sources/csa-blueprint-2026-01.txt (read it). The notes are in review/csa-notes-input.md (read it all). Do not modify any files.
+
+Report in these sections, concise and specific (quote the exact wrong line, then the fix):
+1. Factual or terminology errors (anything that conflicts with current official ServiceNow docs and training). Pay special attention to: the ACL evaluation order and the Deny-Unless/Allow-If statements, field ACL match order, update set states and what is captured, import set / transform map / coalesce behavior, Workflow Studio (formerly Flow Designer) definitions, request/RITM/catalog task, business rule types, UI policy vs data policy vs client script, CMDB and CSDM statements, save/submit/update/insert behavior, and any overly absolute claims.
+2. Blueprint coverage gaps: for each of the six domains and each sub-topic listed in the blueprint, say whether the notes cover it, thinly cover it, or miss it.
+3. Diagram checks: do the four diagrams (table extension, ACL flow, update set movement, import flow, flow basics) describe the process correctly? (Their text is included in the input as [DIAGRAM] lines.)
+4. Misleading exam advice and release-specific claims that may not hold across release families.
+5. Top 10 fixes in priority order.
