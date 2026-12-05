@@ -14,5 +14,6 @@ Copy `hello-world` when you want a fresh start.
 - `projects/boulder-shoulders` — shoulder workout check-off app
 - `projects/cert-prep` — cert prep PWA (https://cert-prep-r12sr7q2.surge.sh)
 - `projects/museum-app` — museum inventory PWA (https://bsa-museum-inventory.surge.sh); public catalog matching the live site
-- `projects/museum-inventory` — inventory parser; public catalog only (no private cost files)
+- `projects/museum-inventory` — inventory parser, sanitized sheet export, and public catalog (no private cost files)
+- `projects/santa-booking-site` — Real Bearded Santa booking page (https://realbeardedsanta.surge.sh)
 - `projects/workout-tracker` — Lift Log training PWA

@@ -1,0 +1,24 @@
+**Incline angle**
+- Rodríguez-Ridao 2020 compared 0/15/30/45/60° barbell presses. Clavicular activation was highest around 30–45°, and 15° was close to flat. Anterior deltoid rose steadily with angle, so beyond about 30° you mostly add delt.
+- Earlier work agrees that incline shifts activation toward the upper pec: Glass & Armstrong 1997, Trebs 2010. Differences are modest.
+- Practical range: 15–30°.
+
+**Grip, implement, flies**
+- Wider grip shifts load to the pec and a narrower one to the triceps (Lauver 2016). Differences are small.
+- Barbell, dumbbell and Smith presses show similar pec EMG (Welsch 2005, Saeterbakken 2011). Dumbbells mainly add stabiliser demand and range of motion.
+- Fly versus press EMG is similar for the sternal pec. Low-to-high cable work is plausible for the clavicular head based on fibre direction, but I know of no strong EMG data. Treat it as a reasonable choice, not a proven one.
+
+**"Inner chest"**
+- Neuromuscular compartments exist (Fung 2009), but there's no good evidence that you can selectively train the area near the sternum.
+- Squeezing or adduction work doesn't have proven medial specificity. Hypertrophy likely follows stretch, range of motion and load, as with regional hypertrophy in other muscles. That's an extrapolation.
+- Bottom line: inner-chest isolation is mostly bro-science. Cable crossovers with a strong end-range contraction are fine as a supplement.
+
+**Evidence versus bro-science**
+- Supported: modest incline, full range of motion, enough volume.
+- Weak: the claim that specific fly variations or hand positions hit specific regions.
+
+**Your right shoulder**
+- Avoid 45° or steeper inclines, since they load the anterior shoulder more.
+- Avoid wide grips and deep stretches in flies. Deep end-range horizontal abduction stresses the anterior labrum and capsule.
+- Choose 15–30° with neutral-grip dumbbells and elbows around 45–60° from the torso. Stop the lowering phase where it's still pain-free. Cable crossovers with a limited stretch are safer than dumbbell flies.
+- Since it flares at specific angles, log which angles hurt and show that to a physio.

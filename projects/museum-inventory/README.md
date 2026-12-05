@@ -1,13 +1,11 @@
 # Museum inventory parser
 
-`parse.py` reads a local CSV export of the inventory sheet and writes public and private JSON (the private file includes cost and source fields).
+`parse.py` (project root) reads a local CSV export and writes public and private JSON. It uses relative paths and writes to `out/` (gitignored). `clean/parse.py` is the original script with box paths, kept for reference.
 
-`sample/inventory_public.json` is the same public catalog the live app at https://bsa-museum-inventory.surge.sh serves. The original sheet, CSVs, and private cost files are not in this repo.
+This folder includes a sanitized copy of the original sheet export (`BSA_Museum_Inventory.xlsx`, `Sheet1.csv`, `backup_sheet.csv`) with cost, value, and acquisition-source columns removed. Parser outputs in `clean/` are the public catalog only. `summary.md` and `clean/report.md` describe structure, not costs. Private cost and acquisition files are not in this repo.
 
-To run the parser later, point `SRC` at a local sheet export (not committed here) and run:
+`sample/inventory_public.json` and `clean/inventory_public.json` match the public catalog the live app serves.
 
 ```bash
 python3 parse.py
 ```
-
-Output goes to `out/`. That folder is gitignored because it can contain private cost fields. Never commit `out/` or any file with costs or acquisition sources.

@@ -1,0 +1,65 @@
+Warning: Basic terminal detected (TERM=dumb). Visual rendering will be limited. For the best experience, use a terminal emulator with truecolor support.
+Warning: 256-color support not detected. Using a terminal with at least 256-color support is recommended for a better visual experience.
+Attempt 1 failed. Retrying with backoff... Error: exception TypeError: fetch failed sending request
+    at file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:267745:13
+    at async Models.generateContentStream (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:268766:16)
+    at async file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:312686:19
+    at async file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:288953:23
+    at async retryWithBackoff (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:309072:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:334134:28)
+    at async GeminiChat.streamWithRetries (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:333829:29)
+    at async Turn.run (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:334873:24)
+    at async GeminiClient.processTurn (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:348818:22)
+    at async GeminiClient.sendMessageStream (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:348915:14)
+Attempt 2 failed. Retrying with backoff... Error: exception TypeError: fetch failed sending request
+    at file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:267745:13
+    at async Models.generateContentStream (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:268766:16)
+    at async file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:312686:19
+    at async file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:288953:23
+    at async retryWithBackoff (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:309072:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:334134:28)
+    at async GeminiChat.streamWithRetries (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:333829:29)
+    at async Turn.run (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:334873:24)
+    at async GeminiClient.processTurn (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:348818:22)
+    at async GeminiClient.sendMessageStream (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:348915:14)
+Attempt 3 failed. Retrying with backoff... Error: exception TypeError: fetch failed sending request
+    at file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:267745:13
+    at async Models.generateContentStream (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:268766:16)
+    at async file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:312686:19
+    at async file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:288953:23
+    at async retryWithBackoff (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:309072:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:334134:28)
+    at async GeminiChat.streamWithRetries (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:333829:29)
+    at async Turn.run (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:334873:24)
+    at async GeminiClient.processTurn (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:348818:22)
+    at async GeminiClient.sendMessageStream (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:348915:14)
+Attempt 1 failed. Retrying with backoff... Error: exception TypeError: fetch failed sending request
+    at file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:267745:13
+    at async Models.generateContentStream (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:268766:16)
+    at async file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:312686:19
+    at async file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:288953:23
+    at async retryWithBackoff (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:309072:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:334134:28)
+    at async GeminiChat.streamWithRetries (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:333829:29)
+    at async Turn.run (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:334873:24)
+    at async GeminiClient.processTurn (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:348818:22)
+    at async GeminiClient.sendMessageStream (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:348915:14)
+Attempt 1 failed. Retrying with backoff... Error: exception TypeError: fetch failed sending request
+    at file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:267745:13
+    at async Models.generateContentStream (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:268766:16)
+    at async file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:312686:19
+    at async file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:288953:23
+    at async retryWithBackoff (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:309072:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:334134:28)
+    at async GeminiChat.streamWithRetries (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:333829:29)
+    at async Turn.run (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:334873:24)
+    at async GeminiClient.processTurn (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:348818:22)
+    at async GeminiClient.sendMessageStream (file:///home/box/.local/lib/node_modules/@google/gemini-cli/bundle/chunk-DKZARV6U.js:348915:14)
+**Bugs & iPhone PWA Issues**
+- **Export/Import failure:** `<a download>` does not work in iOS standalone PWAs (breaks backup if `navigator.share` is dismissed/unsupported). Re-importing the same file fails because `input.value` isn't cleared.
+- **Notch overlap:** `#tabs` uses `top: 0; position: sticky;`, sliding behind the notch/Dynamic Island under `black-translucent` status bar. Set `top: env(safe-area-inset-top)`.
+- **Data loss risk:** iOS WebKit aggressively evicts `localStorage` under storage pressure or inactivity; migrate to IndexedDB with `navigator.storage.persist()`.
+
+**Injury Safety**
+- **Right shoulder (incline micro-tear):** Prescribing **Incline DB press** directly stresses the torn tissue. **Overhead triceps extensions** and **low-to-high cable flyes** force anterior shoulder impingement and capsule shear.
+- **Left bicep tendon:** Direct **cable and hammer curls** during active tendon healing risk re-injury. **Single-arm DB rows** lack cautions—require straps to eliminate heavy passive bicep traction.

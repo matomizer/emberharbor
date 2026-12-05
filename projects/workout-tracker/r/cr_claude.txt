@@ -1,0 +1,12 @@
+**Bugs / iPhone PWA**
+1. `render()` rebuilds the DOM on every tap, so the Warm-up `<details>` collapses after each checkbox. Preserve its open state.
+2. `sw.js`: the cache list is missing `icon-180.png`, which `index.html` uses as the apple-touch-icon. There's no `skipWaiting` or `clients.claim`, and no cleanup of old caches. `cache.put` on non-GET or opaque requests throws unhandled. Bump the cache name on each release.
+3. `imp()` accepts any JSON with no validation or confirmation and overwrites all data. `JSON.parse` of `localStorage` at startup can crash the whole app if the data is corrupt. Wrap both in try/catch.
+4. Export through `a.click()` on a blob is flaky in iOS standalone mode. Use the share sheet (`navigator.share` with a file). iOS can also evict `localStorage`, so back up regularly.
+5. The `+`/`−` buttons bake the stale value into `onclick`. Rapid taps are fine only because of the full re-render.
+
+**Safety**
+- Mon warm-up has "Scap pull-ups / dead hangs", which loads the left bicep tendon despite the "no chin-ups" note. Replace with band-assisted scapular work.
+- Thu seated overhead press comes two days after Tue incline, with the right shoulder torn. Make it optional or landmine-only, and add a pain gate.
+- Cable flyes and crossovers (Tue, Thu) load the shoulder and the long head of the biceps at end range. Cap the stretch depth.
+- There's no pain check-in. The 5 lb `+` steps and the 80%×3 ramp have no deload logic. Add a 0–10 pain flag that blocks progression.

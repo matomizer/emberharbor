@@ -20,9 +20,7 @@ Theme: navy `#0b1020`, white text, violet accent `#8b5cf6`, mint `#2ee6a6` for p
 
 Study content is "study in progress". Exams are targets, not booked or earned credentials. The site is tech-only: no Santa content.
 
-## Public-copy note
-
-Personal follow-ups (appointments, job-application packet details, and similar) were removed from the Outstanding tab in this public copy. The live site may still have the older list until it is redeployed from this copy.
+The Outstanding tab in `projects/bits-app/` matches the live site.
 
 ## Open issues (as of the Nov 1, 2026 handoff)
 

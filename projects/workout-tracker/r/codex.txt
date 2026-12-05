@@ -1,0 +1,41 @@
+Reading additional input from stdin...
+OpenAI Codex v0.162.1
+--------
+workdir: /workspace/workout-tracker/r
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a16f36-befe-7c00-ae63-df6a3331318f
+--------
+user
+Concise evidence review (max 250 words, cite studies by author/year): best exercises for upper chest (clavicular pec major) and 'inner chest' near sternum/SC joint. Cover EMG evidence for incline angle (e.g. Rodriguez-Ridao 2020: 30 vs 45 vs 15), grip width, dumbbell vs barbell, fly variations, low-to-high cable crossovers, adduction/squeeze work; what is evidence vs bro-science (e.g. 'inner chest' can't be isolated). Flag risks for a lifter with a right shoulder labral/rotator micro tear that flares at some incline angles.
+codex
+I’ll check the cited incline study and the relevant exercise EMG and shoulder-injury literature, then keep the review within 250 words and distinguish acute EMG findings from claims about muscle growth.
+web search: 
+web search: Rodriguez-Ridao 2020 incline bench press angle 15 30 45 clavicular pectoralis EMG ...
+web search: 
+web search: Saeterbakken 2011 barbell dumbbell bench press electromyographic pectoralis major comparison ...
+codex
+### Evidence review (229 words)
+
+- **Upper chest:** Rodríguez-Ridao et al. (2020) compared 0°, 15°, 30°, 45° and 60° barbell bench press in 30 trained adults. Clavicular pec EMG peaked at **30°**; 15° and 45° were not the peak, and steeper angles shifted work toward the anterior deltoid. This supports trying a modest incline, not chasing one “magic” angle. Acute EMG does not prove greater long-term growth. [Rodríguez-Ridao et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC7579505/)
+
+- **Grip and implement:** Narrow versus normal grip shows broadly similar clavicular EMG in the available studies; wider grip may raise overall pec activity but can increase shoulder loading. Barbell and dumbbell presses produce similar pec EMG, while dumbbells generally allow less load. Choose the grip and implement that let you train comfortably and progress; there is no proven upper-chest winner. [EMG review](https://www.mdpi.com/2076-3417/13/8/5203); [Saeterbakken et al.](https://doi.org/10.1123/jab.2010-0051)
+
+- **Fly/crossover and “inner chest”:** Flyes and cable crossovers train pec horizontal adduction, but evidence that low-to-high cables, crossing hands past midline, or squeeze/peak-contraction work selectively builds the clavicular fibers or “inner chest” is weak. There is no separate inner-chest muscle to isolate; sternum-side fullness reflects overall pec development and anatomy. [Anatomy review](https://www.ncbi.nlm.nih.gov/books/NBK525991/)
+
+- **Shoulder caution:** With a labral/rotator-cuff tear that flares at certain inclines, skip painful angles and loads; don’t force 30°. Use a pain-free range and have a sports clinician or physical therapist guide pressing modifications. Bench pressing can load shoulder stabilizers. [Bench-press shoulder-load review](https://pmc.ncbi.nlm.nih.gov/articles/PMC11224528/)
+tokens used
+19,753
+### Evidence review (229 words)
+
+- **Upper chest:** Rodríguez-Ridao et al. (2020) compared 0°, 15°, 30°, 45° and 60° barbell bench press in 30 trained adults. Clavicular pec EMG peaked at **30°**; 15° and 45° were not the peak, and steeper angles shifted work toward the anterior deltoid. This supports trying a modest incline, not chasing one “magic” angle. Acute EMG does not prove greater long-term growth. [Rodríguez-Ridao et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC7579505/)
+
+- **Grip and implement:** Narrow versus normal grip shows broadly similar clavicular EMG in the available studies; wider grip may raise overall pec activity but can increase shoulder loading. Barbell and dumbbell presses produce similar pec EMG, while dumbbells generally allow less load. Choose the grip and implement that let you train comfortably and progress; there is no proven upper-chest winner. [EMG review](https://www.mdpi.com/2076-3417/13/8/5203); [Saeterbakken et al.](https://doi.org/10.1123/jab.2010-0051)
+
+- **Fly/crossover and “inner chest”:** Flyes and cable crossovers train pec horizontal adduction, but evidence that low-to-high cables, crossing hands past midline, or squeeze/peak-contraction work selectively builds the clavicular fibers or “inner chest” is weak. There is no separate inner-chest muscle to isolate; sternum-side fullness reflects overall pec development and anatomy. [Anatomy review](https://www.ncbi.nlm.nih.gov/books/NBK525991/)
+
+- **Shoulder caution:** With a labral/rotator-cuff tear that flares at certain inclines, skip painful angles and loads; don’t force 30°. Use a pain-free range and have a sports clinician or physical therapist guide pressing modifications. Bench pressing can load shoulder stabilizers. [Bench-press shoulder-load review](https://pmc.ncbi.nlm.nih.gov/articles/PMC11224528/)

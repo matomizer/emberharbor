@@ -4,6 +4,6 @@ Weekly push-pull training PWA with warm-ups, per-exercise notes, and export/impo
 
 The live Surge domain was not stored in the project files. Confirm it before redeploying.
 
-Deploy: copy this folder to `/tmp/workout-tracker`, then `cd /tmp && npx surge /tmp/workout-tracker <domain>`.
+Deploy: copy the site files (not `r/` or `shot-*.png`) to `/tmp/workout-tracker`, then `cd /tmp && npx surge /tmp/workout-tracker <domain>`.
 
-Test screenshots and third-party review notes were left out of this public copy. The workout text still includes personal recovery cautions (shoulder and biceps). Confirm whether those should stay in a public repo.
+`shot-*.png` are test screenshots. `r/` has design and review notes.

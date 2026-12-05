@@ -1,0 +1,9 @@
+**Mostly agree, with changes:**
+
+1. **ID scheme: disagree on embedding year.** Years are often unknown or corrected later, which would break IDs and any printed tags or links. Use `CAT-NNNN` (sequential per category) and keep year as a separate field. Never reuse IDs. Keep `legacy_id`.
+2. **Sheet as source of truth: fine for Phase 1,** but add data validation dropdowns (category, condition, status). Parse condition words out of descriptions into a real column, and flag them for manual review rather than trusting regex.
+3. **Costs:** split into `cost_amount` (numeric), `cost_note` (N/C, Free, Est.), and `qty`. Expand "Nx $price" carefully: one row with quantity, not N rows, unless items are individually tagged.
+4. **Section headers:** convert them to category/subcategory in a one-time script, and keep the original header text as `section_raw`.
+5. **Missing fields:** photos and location matter most. Add them to the sheet now. Store photos as filenames or URLs, not embedded images.
+6. **Hosting:** published CSV is fine, but it's public, so don't expose `acquired_cost` or `acquired_source`. Use a separate public tab or a build step that strips private columns.
+7. **Phase 2:** Shopify or Square is probably less work than a custom store. Supabase only pays off if you want custom features.

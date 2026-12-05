@@ -1,0 +1,12 @@
+`NJ-1935-001` only if `1935` is a meaningful, reliable grouping; otherwise use a year-independent sequence like `CAT-000001`. Avoid encoding mutable category or date assumptions in IDs.
+
+The fields are a solid start. Add `section` to preserve the existing headers and consider `date_acquired` separately from artifact `year`. Define controlled values for `status` and `condition`; keep `for_sale` derived from status if possible.
+
+Phase 1 is sensible for a small collection, but treat the published CSV as public: omit cost and any sensitive data, and keep a backup/export of the Sheet. For Phase 2, choose Supabase for custom inventory workflows or Shopify/Square if sales and checkout are the priority.
+tokens used
+2,602
+Mostly agree. Keep `legacy_id` as-is, add a stable internal ID, and use `NJ-1935-001` only if `1935` is a meaningful, reliable grouping; otherwise use a year-independent sequence like `CAT-000001`. Avoid encoding mutable category or date assumptions in IDs.
+
+The fields are a solid start. Add `section` to preserve the existing headers and consider `date_acquired` separately from artifact `year`. Define controlled values for `status` and `condition`; keep `for_sale` derived from status if possible.
+
+Phase 1 is sensible for a small collection, but treat the published CSV as public: omit cost and any sensitive data, and keep a backup/export of the Sheet. For Phase 2, choose Supabase for custom inventory workflows or Shopify/Square if sales and checkout are the priority.
